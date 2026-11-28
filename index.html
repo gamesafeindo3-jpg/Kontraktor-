@@ -1505,5 +1505,113 @@ finLoad();finSetNow();finSetType('out');finLoadDraft();finRenderAll();
 document.querySelectorAll('#finFormCard input').forEach(el=>el.addEventListener('input',finSaveDraft));
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
+<!-- LAYAR LOGIN PENGGUNA -->
+<div id="kk-login-box" style="position:fixed;inset:0;background:#0f172a;color:#fff;display:flex;align-items:center;justify-content:center;z-index:99999;font-family:sans-serif;padding:20px;">
+  <div style="background:#1e293b;padding:26px;border-radius:14px;max-width:360px;width:100%;">
+    <h3 style="margin:0 0 8px;">KK Kalkulator Kontraktor</h3>
+    <p style="margin:0 0 16px;font-size:13px;color:#94a3b8;">Masukkan password / kode akses Anda:</p>
+
+    <input id="kk-kode-input" type="password" placeholder="Tempel kode akses di sini..."
+      style="width:100%;box-sizing:border-box;padding:11px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#fff;margin-bottom:12px;" />
+
+    <button onclick="kkMasuk()"
+      style="width:100%;padding:11px;border:none;border-radius:8px;background:#2563eb;color:#fff;font-weight:bold;cursor:pointer;">
+      Masuk
+    </button>
+
+    <p id="kk-pesan-error" style="margin:12px 0 0;font-size:13px;color:#f87171;"></p>
+  </div>
+</div>
+
+<!-- BAR STATUS PENGGUNA SETELAH LOGIN -->
+<div id="kk-bar-aktif" style="display:none;background:#1e293b;color:#e2e8f0;padding:8px 14px;font-size:12px;justify-content:space-between;align-items:center;font-family:sans-serif;">
+  <span id="kk-info-aktif"></span>
+  <button onclick="kkKeluar()" style="background:#dc2626;color:#fff;border:none;padding:4px 10px;border-radius:6px;cursor:pointer;">Keluar</button>
+</div>
+
+<script>
+// GANTI TEKS DI BAWAH INI DENGAN KATA RAHASIA ANDA SENDIRI (JANGAN DIBOCORKAN)
+const KUNCI_RAHASIA_ADMIN = "GANTI_DENGAN_KUNCI_RAHASIA_ANDA_2026";
+
+async function buatKodePengaman(teks) {
+  const data = new TextEncoder().encode(teks + KUNCI_RAHASIA_ADMIN);
+  const hash = await crypto.subtle.digest("SHA-256", data);
+  return Array.from(new Uint8Array(hash))
+    .map(b => b.toString(16).padStart(2, "0"))
+    .join("")
+    .slice(0, 10)
+    .toUpperCase();
+}
+
+// Format kode: NAMA|YYYY-MM-DD|KODEPENGAMAN
+async function cekKodeAkses(kode) {
+  const bagian = kode.trim().split("|");
+  if (bagian.length !== 3) {
+    return { sah: false, pesan: "Format kode akses tidak sesuai." };
+  }
+
+  const [namaUser, tanggalHabis, tandaTangan] = bagian;
+  const tandaTanganBenar = await buatKodePengaman(`${namaUser}|${tanggalHabis}`);
+
+  if (tandaTangan !== tandaTanganBenar) {
+    return { sah: false, pesan: "Kode akses salah." };
+  }
+
+  const hariIni = new Date();
+  const batasAkhir = new Date(`${tanggalHabis}T23:59:59`);
+
+  if (isNaN(batasAkhir.getTime())) {
+    return { sah: false, pesan: "Tanggal masa berlaku tidak valid." };
+  }
+
+  if (hariIni > batasAkhir) {
+    return { sah: false, pesan: `Masa berlaku akses sudah habis (${tanggalHabis}).` };
+  }
+
+  return { sah: true, namaUser, tanggalHabis };
+}
+
+async function kkMasuk() {
+  const input = document.getElementById("kk-kode-input").value;
+  const errorEl = document.getElementById("kk-pesan-error");
+  errorEl.textContent = "Memeriksa...";
+
+  const hasil = await cekKodeAkses(input);
+  if (!hasil.sah) {
+    errorEl.textContent = hasil.pesan;
+    return;
+  }
+
+  localStorage.setItem("kk_kode_tersimpan", input.trim());
+  bukaAplikasi(hasil);
+}
+
+function bukaAplikasi(hasil) {
+  document.getElementById("kk-login-box").style.display = "none";
+  const bar = document.getElementById("kk-bar-aktif");
+  bar.style.display = "flex";
+  document.getElementById("kk-info-aktif").textContent =
+    `Pengguna: ${hasil.namaUser} | Aktif s/d: ${hasil.tanggalHabis}`;
+}
+
+function kkKeluar() {
+  localStorage.removeItem("kk_kode_tersimpan");
+  location.reload();
+}
+
+(async function cekSaatDibuka() {
+  const tersimpan = localStorage.getItem("kk_kode_tersimpan");
+  if (!tersimpan) return;
+
+  const hasil = await cekKodeAkses(tersimpan);
+  if (hasil.sah) {
+    bukaAplikasi(hasil);
+  } else {
+    localStorage.removeItem("kk_kode_tersimpan");
+    document.getElementById("kk-pesan-error").textContent = hasil.pesan;
+  }
+})();
+</script>
+        
 </body>
 </html>

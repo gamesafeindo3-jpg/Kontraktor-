@@ -1507,7 +1507,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigato
 </script>
 <!-- LAYAR LOGIN PENGGUNA -->
 <div id="kk-login-box" style="position:fixed;inset:0;background:#0f172a;color:#fff;display:flex;align-items:center;justify-content:center;z-index:99999;font-family:sans-serif;padding:20px;">
-  <div style="background:#1e293b;padding:26px;border-radius:14px;max-width:360px;width:100%;">
+  <div style="background:#1e293b;padding:26px;border-radius:14px;max-width:360px;width:100%;box-shadow:0 10px 25px rgba(0,0,0,0.4);">
     <h3 style="margin:0 0 8px;">KK Kalkulator Kontraktor</h3>
     <p style="margin:0 0 16px;font-size:13px;color:#94a3b8;">Masukkan password / kode akses Anda:</p>
 
@@ -1523,52 +1523,96 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigato
   </div>
 </div>
 
-  <!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <title>Pembuat Kode Akses KK Kontraktor</title>
-</head>
-<body style="font-family:sans-serif;max-width:400px;margin:40px auto;padding:20px;">
-  <h2>Buat Kode Akses Pengguna</h2>
+<!-- BAR STATUS PENGGUNA SETELAH LOGIN -->
+<div id="kk-bar-aktif" style="display:none;background:#1e293b;color:#e2e8f0;padding:8px 14px;font-size:12px;justify-content:space-between;align-items:center;font-family:sans-serif;">
+  <span id="kk-info-aktif"></span>
+  <button onclick="kkKeluar()" style="background:#dc2626;color:#fff;border:none;padding:4px 10px;border-radius:6px;cursor:pointer;">Keluar</button>
+</div>
 
-  <label>Nama / ID Pengguna (tanpa spasi):</label><br>
-  <input id="nama" placeholder="contoh: ANDI_KONTRAKTOR" style="width:100%;padding:8px;margin:6px 0 14px;"><br>
+<script>
+const KUNCI_RAHASIA_ADMIN = "KK_KONTRAKTOR_79X4M2P8Q1_2026";
 
-  <label>Berlaku Sampai Tanggal:</label><br>
-  <input id="tgl" type="date" style="width:100%;padding:8px;margin:6px 0 14px;"><br>
+async function buatKodePengaman(teks) {
+  const data = new TextEncoder().encode(teks + KUNCI_RAHASIA_ADMIN);
+  const hash = await crypto.subtle.digest("SHA-256", data);
+  return Array.from(new Uint8Array(hash))
+    .map(b => b.toString(16).padStart(2, "0"))
+    .join("")
+    .slice(0, 10)
+    .toUpperCase();
+}
 
-  <button onclick="generate()" style="padding:10px 16px;background:#2563eb;color:#fff;border:none;border-radius:6px;cursor:pointer;">
-    Buat Kode
-  </button>
+async function cekKodeAkses(kode) {
+  const bagian = kode.trim().split("|");
+  if (bagian.length !== 3) {
+    return { sah: false, pesan: "Format kode akses tidak sesuai." };
+  }
 
-  <p><strong>Kode untuk dikirim ke pengguna:</strong></p>
-  <input id="hasil" readonly style="width:100%;padding:10px;background:#f1f5f9;font-weight:bold;">
+  const namaUser = bagian[0].trim().toUpperCase();
+  const tanggalHabis = bagian[1].trim();
+  const tandaTangan = bagian[2].trim().toUpperCase();
+  const tandaTanganBenar = await buatKodePengaman(`${namaUser}|${tanggalHabis}`);
 
-  <script>
-    // HARUS SAMA PERSIS DENGAN DI index.html
-    const KUNCI_RAHASIA_ADMIN = "UMAM";
+  if (tandaTangan !== tandaTanganBenar) {
+    return { sah: false, pesan: "Kode akses salah." };
+  }
 
-    async function generate() {
-      const nama = document.getElementById("nama").value.trim().toUpperCase();
-      const tgl = document.getElementById("tgl").value;
+  const hariIni = new Date();
+  const batasAkhir = new Date(`${tanggalHabis}T23:59:59`);
 
-      if (!nama || !tgl) {
-        alert("Lengkapi nama pengguna dan tanggal berlaku!");
-        return;
-      }
+  if (isNaN(batasAkhir.getTime())) {
+    return { sah: false, pesan: "Tanggal masa berlaku tidak valid." };
+  }
 
-      const data = new TextEncoder().encode(`${nama}|${tgl}` + KUNCI_RAHASIA_ADMIN);
-      const hash = await crypto.subtle.digest("SHA-256", data);
-      const tandaTangan = Array.from(new Uint8Array(hash))
-        .map(b => b.toString(16).padStart(2, "0"))
-        .join("")
-        .slice(0, 10)
-        .toUpperCase();
+  if (hariIni > batasAkhir) {
+    return { sah: false, pesan: `Masa berlaku akses sudah habis (${tanggalHabis}).` };
+  }
 
-      document.getElementById("hasil").value = `${nama}|${tgl}|${tandaTangan}`;
-    }
-  </script>
+  return { sah: true, namaUser, tanggalHabis };
+}
+
+async function kkMasuk() {
+  const input = document.getElementById("kk-kode-input").value;
+  const errorEl = document.getElementById("kk-pesan-error");
+  errorEl.textContent = "Memeriksa...";
+
+  const hasil = await cekKodeAkses(input);
+  if (!hasil.sah) {
+    errorEl.textContent = hasil.pesan;
+    return;
+  }
+
+  localStorage.setItem("kk_kode_tersimpan", input.trim());
+  bukaAplikasi(hasil);
+}
+
+function bukaAplikasi(hasil) {
+  document.getElementById("kk-login-box").style.display = "none";
+  const bar = document.getElementById("kk-bar-aktif");
+  bar.style.display = "flex";
+  document.getElementById("kk-info-aktif").textContent =
+    `Pengguna: ${hasil.namaUser} | Aktif s/d: ${hasil.tanggalHabis}`;
+}
+
+function kkKeluar() {
+  localStorage.removeItem("kk_kode_tersimpan");
+  location.reload();
+}
+
+(async function cekSaatDibuka() {
+  const tersimpan = localStorage.getItem("kk_kode_tersimpan");
+  if (!tersimpan) return;
+
+  const hasil = await cekKodeAkses(tersimpan);
+  if (hasil.sah) {
+    bukaAplikasi(hasil);
+  } else {
+    localStorage.removeItem("kk_kode_tersimpan");
+    document.getElementById("kk-pesan-error").textContent = hasil.pesan;
+  }
+})();
+</script>
+ 
 </body>
 </html>
 

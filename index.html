@@ -1531,17 +1531,16 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigato
 
 <script>
 // GANTI TEKS DI BAWAH INI DENGAN KATA RAHASIA ANDA SENDIRI (JANGAN DIBOCORKAN)
-const KUNCI_RAHASIA_ADMIN = "GANTI_DENGAN_KUNCI_RAHASIA_ANDA_2026";
+const UMAM_GAGAH_BANGET = "GANTI_DENGAN_KUNCI_RAHASIA_ANDA_2026";
 
 async function buatKodePengaman(teks) {
-  const data = new TextEncoder().encode(teks + KUNCI_RAHASIA_ADMIN);
+  const data = new TextEncoder().encode(teks + UMAM_GAGAH_BANGET);
   const hash = await crypto.subtle.digest("SHA-256", data);
   return Array.from(new Uint8Array(hash))
     .map(b => b.toString(16).padStart(2, "0"))
     .join("")
     .slice(0, 10)
     .toUpperCase();
-}
 
 // Format kode: NAMA|YYYY-MM-DD|KODEPENGAMAN
 async function cekKodeAkses(kode) {

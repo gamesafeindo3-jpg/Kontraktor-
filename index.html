@@ -2017,27 +2017,25 @@ kkRenderProjects();kkDashRefresh();
   ============================================================
   PENGATURAN AKUN
   ============================================================
-  username : nama pengguna
-  password : password masing-masing pengguna
-  expired  : password berlaku sampai tanggal tersebut
-             (sampai pukul 23:59:59)
+  Setiap kali halaman/aplikasi dibuka, login akan diminta lagi.
+  Password setiap pengguna bisa berbeda dan memiliki tanggal expired.
 
-  GANTI bagian ini untuk membuat akun baru.
+  GANTI bagian ini untuk membuat/mengubah akun.
 */
 const AKUN_LOGIN = {
   "admin": {
     password: "Admin123",
-    expired: "2027-11-30"
+    expired: "2027-12-31"
   },
 
   "user1": {
     password: "User123",
-    expired: "2026-11-29"
+    expired: "2026-12-31"
   },
 
   "user2": {
     password: "User456",
-    expired: "2027-01-29"
+    expired: "2027-01-31"
   }
 };
 
@@ -2058,30 +2056,16 @@ function masukKeAplikasi(){
   layarLogin.style.display = "none";
 }
 
-function keluarLogin(){
-  localStorage.removeItem("kk_login_user");
-  localStorage.removeItem("kk_login_expired");
+function tampilkanLogin(){
   layarLogin.style.display = "flex";
   document.getElementById("userInput").value = "";
   document.getElementById("passInput").value = "";
+  pesanLogin.style.display = "none";
+  infoLogin.textContent = "Silakan masuk untuk menggunakan aplikasi";
 }
 
-function cekLoginTersimpan(){
-  const username = localStorage.getItem("kk_login_user");
-  const expired = localStorage.getItem("kk_login_expired");
-
-  if(!username || !AKUN_LOGIN[username]){
-    return;
-  }
-
-  if(expired && Date.now() <= batasExpired(expired)){
-    masukKeAplikasi();
-  }else{
-    localStorage.removeItem("kk_login_user");
-    localStorage.removeItem("kk_login_expired");
-    infoLogin.textContent = "Sesi login sudah expired. Silakan masuk kembali.";
-    tampilError("Masa berlaku akun/password sudah habis.");
-  }
+function keluarLogin(){
+  tampilkanLogin();
 }
 
 function loginKK(){
@@ -2112,29 +2096,18 @@ function loginKK(){
     return;
   }
 
-  localStorage.setItem("kk_login_user", username);
-  localStorage.setItem("kk_login_expired", akun.expired);
-
+  /*
+    TIDAK menyimpan status login di localStorage.
+    Jadi saat aplikasi/halaman dibuka kembali, password selalu diminta lagi.
+  */
   masukKeAplikasi();
 }
 
-/* Cek otomatis ketika aplikasi dibuka */
-cekLoginTersimpan();
-
 /*
-  Contoh membuat akun lain:
-
-  "andi": {
-    password: "Andi789",
-    expired: "2027-03-15"
-  }
-
-  Contoh:
-  "staff": {
-    password: "Staff2027",
-    expired: "2027-06-30"
-  }
+  Jangan pernah memulihkan login dari localStorage.
+  Setiap pembukaan halaman harus melalui login.
 */
+tampilkanLogin();
 </script>
 <!-- SELESAI LOGIN USERNAME + PASSWORD + EXPIRED -->
  

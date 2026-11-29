@@ -1532,6 +1532,74 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigato
   })();
 </script>
 <!-- SELESAI KODE KONTAK DEVELOPER -->
+ <!-- MULAI LOGIN MULTI-PASSWORD SIMPEL -->
+<div id="layarLogin" style="position: fixed; inset: 0; background: #0f172a; z-index: 99999; display: flex; align-items: center; justify-content: center; padding: 20px; font-family: sans-serif;">
+  <div style="background: #ffffff; padding: 28px 24px; border-radius: 16px; width: 100%; max-width: 340px; text-align: center;">
+    <h2 style="margin: 0 0 6px 0; font-size: 20px; color: #0f172a;">KK Kontraktor</h2>
+    <p id="infoLogin" style="margin: 0 0 18px 0; font-size: 13px; color: #64748b;">Masukkan password</p>
+
+    <input type="password" id="passInput" placeholder="Password..." style="width: 100%; box-sizing: border-box; padding: 12px; font-size: 16px; border: 1px solid #cbd5e1; border-radius: 10px; margin-bottom: 12px; text-align: center;">
+
+    <button onclick="loginKK()" style="width: 100%; background: #2563eb; color: #fff; border: none; padding: 13px; font-size: 15px; font-weight: 600; border-radius: 10px;">
+      Masuk
+    </button>
+
+    <p id="pesanSalah" style="color: #ef4444; font-size: 13px; margin: 12px 0 0 0; display: none;"></p>
+  </div>
+</div>
+
+<script>
+  // FORMAT: "pasword": "YYYY-MM-DD" (tanggal expired)
+  const AKUN_PASSWORD = {
+    "Umam200113": "2026-11-30",
+    "piki1": "2026-11-30",
+    "timA":   "2027-01-10"
+  };
+
+  const layar = document.getElementById("layarLogin");
+  const salah = document.getElementById("pesanSalah");
+  const info = document.getElementById("infoLogin");
+
+  function cekBatas(tgl) {
+    return new Date(tgl + "T23:59:59").getTime();
+  }
+
+  function tampilPesan(teks) {
+    salah.textContent = teks;
+    salah.style.display = "block";
+  }
+
+  // Cek otomatis saat buka aplikasi
+  const tersimpan = localStorage.getItem("kk_pass_aktif");
+  if (tersimpan && AKUN_PASSWORD[tersimpan]) {
+    if (Date.now() <= cekBatas(AKUN_PASSWORD[tersimpan])) {
+      layar.style.display = "none";
+    } else {
+      localStorage.removeItem("kk_pass_aktif");
+      info.textContent = "Password sudah expired";
+      tampilPesan("Masa berlaku password sudah habis.");
+    }
+  }
+
+  function loginKK() {
+    const p = document.getElementById("passInput").value.trim();
+    const tglExp = AKUN_PASSWORD[p];
+
+    if (!tglExp) {
+      tampilPesan("Password salah.");
+      return;
+    }
+
+    if (Date.now() > cekBatas(tglExp)) {
+      tampilPesan("Password ini sudah expired (" + tglExp + ").");
+      return;
+    }
+
+    localStorage.setItem("kk_pass_aktif", p);
+    layar.style.display = "none";
+  }
+</script>
+<!-- SELESAI LOGIN MULTI-PASSWORD SIMPEL -->
  
 </body>
 </html>

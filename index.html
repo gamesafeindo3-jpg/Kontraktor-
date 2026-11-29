@@ -1887,5 +1887,277 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigato
   })();
 </script>
 <!-- SELESAI KODE KONTAK DEVELOPER -->
+ <!-- ================= LOGIN KK KONTRAKTOR ================= -->
+<div id="layarLogin" style="
+position:fixed;
+inset:0;
+background:#0f172a;
+z-index:99999;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+font-family:Arial,sans-serif;
+">
+
+  <div style="
+  background:white;
+  width:100%;
+  max-width:360px;
+  padding:28px 24px;
+  border-radius:18px;
+  box-shadow:0 20px 50px rgba(0,0,0,.25);
+  text-align:center;
+  ">
+
+    <h2 style="margin:0 0 6px;color:#0f172a;">
+      KK Kontraktor
+    </h2>
+
+    <p id="infoLogin" style="
+    color:#64748b;
+    font-size:13px;
+    margin:0 0 20px;
+    ">
+      Silakan login untuk masuk
+    </p>
+
+    <!-- USERNAME -->
+    <input
+      type="text"
+      id="usernameInput"
+      placeholder="Username"
+      autocomplete="username"
+      style="
+      width:100%;
+      box-sizing:border-box;
+      padding:13px;
+      margin-bottom:10px;
+      border:1px solid #cbd5e1;
+      border-radius:10px;
+      font-size:15px;
+      "
+    >
+
+    <!-- PASSWORD -->
+    <input
+      type="password"
+      id="passwordInput"
+      placeholder="Password"
+      autocomplete="current-password"
+      style="
+      width:100%;
+      box-sizing:border-box;
+      padding:13px;
+      margin-bottom:12px;
+      border:1px solid #cbd5e1;
+      border-radius:10px;
+      font-size:15px;
+      "
+    >
+
+    <button
+      onclick="loginKK()"
+      style="
+      width:100%;
+      border:0;
+      background:#2563eb;
+      color:white;
+      padding:13px;
+      border-radius:10px;
+      font-size:15px;
+      font-weight:bold;
+      cursor:pointer;
+      "
+    >
+      MASUK
+    </button>
+
+    <p id="pesanSalah" style="
+    color:#dc2626;
+    font-size:13px;
+    margin:12px 0 0;
+    display:none;
+    "></p>
+
+  </div>
+</div>
+
+
+<script>
+/* =========================================================
+   DATA AKUN
+   GANTI USERNAME, PASSWORD DAN TANGGAL EXPIRED DI SINI
+   ========================================================= */
+
+const AKUN_LOGIN = {
+
+  admin: {
+    password: "Umam200113",
+    expired: "2027-12-31"
+  },
+
+  piki: {
+    password: "piki123",
+    expired: "2026-11-30"
+  },
+
+  bagus: {
+    password: "bagus123",
+    expired: "2026-11-30"
+  }
+   
+ sony: {
+  password: "sony123",
+  expired: "2026-11-30"
+},
+
+karyawan2: {
+  password: "Karyawan456",
+  expired: "2027-08-31"
+ }
+
+};
+
+
+/* =========================================================
+   JANGAN UBAH BAGIAN BAWAH INI
+   ========================================================= */
+
+const layarLogin = document.getElementById("layarLogin");
+const pesanSalah = document.getElementById("pesanSalah");
+const infoLogin = document.getElementById("infoLogin");
+
+
+function waktuExpired(tanggal) {
+  return new Date(
+    tanggal + "T23:59:59"
+  ).getTime();
+}
+
+
+function tampilError(pesan) {
+
+  pesanSalah.textContent = pesan;
+  pesanSalah.style.display = "block";
+
+}
+
+
+function loginKK() {
+
+  const username =
+    document.getElementById("usernameInput").value.trim();
+
+  const password =
+    document.getElementById("passwordInput").value.trim();
+
+
+  const akun = AKUN_LOGIN[username];
+
+
+  /* USERNAME TIDAK ADA */
+
+  if (!akun) {
+
+    tampilError("Username tidak ditemukan.");
+
+    return;
+  }
+
+
+  /* PASSWORD SALAH */
+
+  if (password !== akun.password) {
+
+    tampilError("Password salah.");
+
+    return;
+  }
+
+
+  /* PASSWORD SUDAH EXPIRED */
+
+  if (Date.now() > waktuExpired(akun.expired)) {
+
+    tampilError(
+      "Akun sudah expired pada " + akun.expired
+    );
+
+    return;
+  }
+
+
+  /* LOGIN BERHASIL */
+
+  localStorage.setItem(
+    "kk_login_user",
+    username
+  );
+
+  localStorage.setItem(
+    "kk_login_expired",
+    akun.expired
+  );
+
+
+  layarLogin.style.display = "none";
+
+}
+
+
+/* =========================================================
+   CEK LOGIN SAAT APLIKASI DIBUKA
+   ========================================================= */
+
+(function cekLoginOtomatis() {
+
+  const username =
+    localStorage.getItem("kk_login_user");
+
+  const expired =
+    localStorage.getItem("kk_login_expired");
+
+
+  if (!username || !expired) {
+
+    return;
+  }
+
+
+  if (Date.now() <= waktuExpired(expired)) {
+
+    layarLogin.style.display = "none";
+
+  } else {
+
+    localStorage.removeItem("kk_login_user");
+    localStorage.removeItem("kk_login_expired");
+
+    layarLogin.style.display = "flex";
+
+    infoLogin.textContent =
+      "Masa login sudah habis. Silakan login kembali.";
+
+  }
+
+})();
+
+
+/* ENTER = LOGIN */
+
+document.getElementById("passwordInput")
+.addEventListener("keydown", function(e) {
+
+  if (e.key === "Enter") {
+
+    loginKK();
+
+  }
+
+});
+
+</script>
+<!-- ================= SELESAI LOGIN KK KONTRAKTOR ================= -->
 </body>
 </html>

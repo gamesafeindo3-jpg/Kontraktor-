@@ -235,6 +235,12 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
 }
 
 </style>
+
+<style id="kk-dashboard-project-css">
+.dash-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}.dash-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 4px 14px #0b355c12}.dash-label{font-size:11px;color:#667788;font-weight:700;text-transform:uppercase}.dash-value{font-size:21px;font-weight:900;margin-top:5px;word-break:break-word}.dash-sub{font-size:11px;color:#718096;margin-top:4px}.dash-section{margin-top:12px}.dash-project{border:1px solid var(--line);border-radius:13px;padding:12px;margin-top:8px;background:#fff}.dash-project-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.dash-status{font-size:10px;padding:5px 8px;border-radius:999px;background:#eef5fa;font-weight:800;white-space:nowrap}.dash-progress{height:7px;background:#edf2f6;border-radius:99px;overflow:hidden;margin-top:9px}.dash-progress>span{display:block;height:100%;background:#1677b8;border-radius:99px}.dash-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.dash-empty{padding:18px;text-align:center;color:#7a8792;border:1px dashed var(--line);border-radius:12px}.project-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.project-form-grid .full{grid-column:1/-1}.project-list{margin-top:12px}.project-toolbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center}.project-toolbar .actions{margin-top:0}.project-filter{max-width:220px}.project-modal .modal-box{max-width:520px;max-height:90vh;overflow:auto}.project-modal textarea{min-height:75px;resize:vertical}
+@media(max-width:560px){.dash-grid{grid-template-columns:1fr 1fr}.project-form-grid{grid-template-columns:1fr}.project-form-grid .full{grid-column:auto}.project-toolbar{align-items:stretch}.project-filter{max-width:none;width:100%}}
+</style>
+
 </head>
 <body>
 <header>
@@ -264,6 +270,33 @@ jyQk9yVWEbDuFB3sq33Y6tUTTktRh3KHcqjIbNuVAEHkrb4yPDYX9yiYS72gPgpDXAhLEHPRV0GQHWdu
  </div>
 </header>
 <main>
+
+<!-- TAB: DASHBOARD -->
+<section id="dashboard" class="panel">
+ <div class="card">
+  <div class="row"><div><h2>🏠 Dashboard</h2><div class="muted">Ringkasan kondisi usaha dan proyek dari data yang tersimpan di perangkat.</div></div><button type="button" class="btn secondary no-print" onclick="kkDashRefresh()">↻ Refresh</button></div>
+  <div class="dash-grid" id="kkDashCards"></div>
+  <div class="dash-section">
+   <h3 style="margin-bottom:6px">Proyek Aktif</h3>
+   <div id="kkDashProjects"></div>
+  </div>
+  <div class="dash-section">
+   <h3 style="margin-bottom:6px">Transaksi Terbaru</h3>
+   <div id="kkDashTransactions"></div>
+  </div>
+ </div>
+</section>
+
+<!-- TAB: MANAJEMEN PROYEK -->
+<section id="projects" class="panel">
+ <div class="card">
+  <div class="project-toolbar">
+   <div><h2>📋 Manajemen Proyek</h2><div class="muted">Simpan data pelanggan, nilai kontrak, progres, jadwal, dan catatan proyek.</div></div>
+   <button type="button" class="btn no-print" onclick="kkProjectOpen()">+ Tambah Proyek</button>
+  </div>
+  <div class="project-list" id="kkProjectList"></div>
+ </div>
+</section>
 
  <!-- TAB 1: KALKULATOR -->
  <section id="calc" class="panel active">
@@ -688,7 +721,9 @@ Keterangan:
 
 </main>
 <nav class="tabs bottom-nav no-print" aria-label="Menu navigasi">
- <button class="tab active" data-tab="calc">
+ <button class="tab" data-tab="dashboard"><span>🏠</span><span>Dashboard</span></button>
+ <button class="tab" data-tab="projects"><span>📋</span><span>Proyek</span></button>
+  <button class="tab active" data-tab="calc">
   <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2.5"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="12" x2="10" y2="12"/><line x1="12" y1="12" x2="14" y2="12"/><line x1="16" y1="12" x2="16" y2="16"/><line x1="8" y1="16" x2="10" y2="16"/><line x1="12" y1="16" x2="14" y2="16"/></svg>
   <span>Kalkulator</span>
  </button>
@@ -709,6 +744,27 @@ Keterangan:
   <span>Gajihan</span>
  </button>
 </nav>
+
+
+<div class="modal-backdrop project-modal" id="kkProjectModal">
+ <div class="modal-box">
+  <h3 id="kkProjectModalTitle">Tambah Proyek</h3>
+  <input type="hidden" id="kkProjectId">
+  <div class="project-form-grid" style="margin-top:10px">
+   <div class="field"><label>Nama proyek</label><input id="kkPName" placeholder="Contoh: Kolam Bapak Andi"></div>
+   <div class="field"><label>Pelanggan</label><input id="kkPCustomer" placeholder="Nama pelanggan"></div>
+   <div class="field"><label>Lokasi</label><input id="kkPLocation" placeholder="Alamat / lokasi proyek"></div>
+   <div class="field"><label>Nilai kontrak</label><input id="kkPValue" type="number" min="0" placeholder="0"></div>
+   <div class="field"><label>Tanggal mulai</label><input id="kkPStart" type="date"></div>
+   <div class="field"><label>Target selesai</label><input id="kkPEnd" type="date"></div>
+   <div class="field"><label>Status</label><select id="kkPStatus"><option>Rencana</option><option>Berjalan</option><option>Selesai</option><option>Tertunda</option></select></div>
+   <div class="field"><label>Progress (%)</label><input id="kkPProgress" type="number" min="0" max="100" value="0"></div>
+   <div class="field full"><label>Catatan</label><textarea id="kkPNotes" placeholder="Catatan pekerjaan, material, kendala, dll."></textarea></div>
+  </div>
+  <div id="kkProjectErr" class="toast-msg err"></div>
+  <div class="actions" style="justify-content:flex-end;margin-top:12px"><button type="button" class="btn secondary" onclick="kkProjectClose()">Batal</button><button type="button" class="btn" onclick="kkProjectSave()">Simpan Proyek</button></div>
+ </div>
+</div>
 
 <!-- Modal Dialog Kustom (Pengganti prompt/confirm agar aman di iFrame & Mobile) -->
 <div class="modal-backdrop" id="finModal">
@@ -923,7 +979,6 @@ Keterangan:
 
     render();
   </script>
-</script>
 <script>
 const $=id=>document.getElementById(id);
 const rupiah=n=>'Rp '+Math.round(n||0).toLocaleString('id-ID');
@@ -1860,7 +1915,25 @@ finLoad();finSetNow();finSetType('out');finLoadDraft();finRenderAll();
 document.querySelectorAll('#finFormCard input').forEach(el=>el.addEventListener('input',finSaveDraft));
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
- <!-- MULAI KODE KONTAK DEVELOPER -->
+<script>
+// ===== Dashboard & Manajemen Proyek =====
+const KK_PROJECT_KEY='kk_project_manager_v1';
+function kkProjectsLoad(){try{const x=JSON.parse(localStorage.getItem(KK_PROJECT_KEY)||'[]');return Array.isArray(x)?x:[]}catch(e){return []}}
+function kkProjectsSave(a){localStorage.setItem(KK_PROJECT_KEY,JSON.stringify(a))}
+function kkEsc(v){return String(v??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
+function kkMoney(n){return 'Rp '+Math.round(Number(n)||0).toLocaleString('id-ID')}
+function kkProjectStatus(p){return p.status||'Rencana'}
+function kkProjectOpen(id){const p=kkProjectsLoad().find(x=>x.id===id); const m=$('kkProjectModal'); if(!m)return; $('kkProjectModalTitle').textContent=p?'Edit Proyek':'Tambah Proyek'; $('kkProjectId').value=p?.id||''; $('kkPName').value=p?.name||''; $('kkPCustomer').value=p?.customer||''; $('kkPLocation').value=p?.location||''; $('kkPValue').value=p?.value||''; $('kkPStart').value=p?.start||''; $('kkPEnd').value=p?.end||''; $('kkPStatus').value=p?.status||'Rencana'; $('kkPProgress').value=p?.progress??0; $('kkPNotes').value=p?.notes||''; $('kkProjectErr').className='toast-msg err'; $('kkProjectErr').textContent=''; m.classList.add('open')}
+function kkProjectClose(){const m=$('kkProjectModal');if(m)m.classList.remove('open')}
+function kkProjectSave(){const name=$('kkPName').value.trim();if(!name){$('kkProjectErr').className='toast-msg err';$('kkProjectErr').textContent='Nama proyek wajib diisi.';return}let a=kkProjectsLoad(),id=$('kkProjectId').value||('prj_'+Date.now());let p={id,name,customer:$('kkPCustomer').value.trim(),location:$('kkPLocation').value.trim(),value:Math.max(0,Number($('kkPValue').value)||0),start:$('kkPStart').value,end:$('kkPEnd').value,status:$('kkPStatus').value,progress:Math.min(100,Math.max(0,Number($('kkPProgress').value)||0)),notes:$('kkPNotes').value.trim(),updated:new Date().toISOString()};const i=a.findIndex(x=>x.id===id);if(i>=0)a[i]=p;else a.unshift(p);kkProjectsSave(a);kkProjectClose();kkRenderProjects();kkDashRefresh()}
+function kkProjectDelete(id){const p=kkProjectsLoad().find(x=>x.id===id);if(!p||!confirm('Hapus proyek '+p.name+'?'))return;kkProjectsSave(kkProjectsLoad().filter(x=>x.id!==id));kkRenderProjects();kkDashRefresh()}
+function kkProjectFinance(id){const p=kkProjectsLoad().find(x=>x.id===id);if(!p)return;const target=finState?.projects?.find(x=>String(x.name).toLowerCase()===String(p.name).toLowerCase());if(target){finState.activeProjectId=target.id;finSave();switchToTab('finance');finRenderAll();return}if(typeof finAddProject==='function'){finAddProject(p.name);switchToTab('finance')}else switchToTab('finance')}
+function kkRenderProjects(){const el=$('kkProjectList');if(!el)return;const a=kkProjectsLoad();if(!a.length){el.innerHTML='<div class="dash-empty">Belum ada proyek. Tekan <b>+ Tambah Proyek</b> untuk mulai.</div>';return}el.innerHTML=a.map(p=>`<div class="dash-project"><div class="dash-project-top"><div><strong>${kkEsc(p.name)}</strong><div class="muted">${kkEsc(p.customer||'Tanpa pelanggan')}${p.location?' • '+kkEsc(p.location):''}</div></div><span class="dash-status">${kkEsc(kkProjectStatus(p))}</span></div><div class="dash-progress"><span style="width:${Math.min(100,Math.max(0,Number(p.progress)||0))}%"></span></div><div class="dash-sub">Progress ${Number(p.progress)||0}%${p.value?' • Nilai kontrak '+kkMoney(p.value):''}${p.end?' • Target '+new Date(p.end+'T00:00:00').toLocaleDateString('id-ID'):''}</div>${p.notes?`<div class="dash-sub" style="margin-top:7px">${kkEsc(p.notes)}</div>`:''}<div class="dash-actions no-print"><button class="btn secondary" type="button" onclick="kkProjectOpen('${p.id}')">Edit</button><button class="btn secondary" type="button" onclick="kkProjectFinance('${p.id}')">Keuangan</button><button class="btn secondary" type="button" onclick="kkProjectDelete('${p.id}')">Hapus</button></div></div>`).join('')}
+function kkFinanceData(){let st=typeof finState!=='undefined'?finState:{transactions:[],projects:[]},tx=Array.isArray(st.transactions)?st.transactions:[],inc=0,out=0;tx.forEach(t=>{const n=Number(t.amount)||0;if(t.type==='in')inc+=n;else out+=n});return {tx,inc,out,net:inc-out,projects:Array.isArray(st.projects)?st.projects:[]}}
+function kkDashRefresh(){kkRenderProjects();const c=$('kkDashCards');if(!c)return;const d=kkFinanceData(),pa=kkProjectsLoad(),active=pa.filter(p=>p.status==='Berjalan'||p.status==='Rencana').length,totalContract=pa.reduce((a,p)=>a+(Number(p.value)||0),0),receivable=Math.max(0,totalContract-d.inc);c.innerHTML=`<div class="dash-card"><div class="dash-label">Proyek aktif</div><div class="dash-value">${active}</div><div class="dash-sub">dari ${pa.length} proyek</div></div><div class="dash-card"><div class="dash-label">Nilai kontrak</div><div class="dash-value">${kkMoney(totalContract)}</div><div class="dash-sub">data manajemen proyek</div></div><div class="dash-card"><div class="dash-label">Total pemasukan</div><div class="dash-value">${kkMoney(d.inc)}</div><div class="dash-sub">semua transaksi keuangan</div></div><div class="dash-card"><div class="dash-label">Saldo bersih</div><div class="dash-value">${kkMoney(d.net)}</div><div class="dash-sub">pemasukan − pengeluaran</div></div><div class="dash-card"><div class="dash-label">Pengeluaran</div><div class="dash-value">${kkMoney(d.out)}</div><div class="dash-sub">semua transaksi keuangan</div></div><div class="dash-card"><div class="dash-label">Perkiraan tagihan</div><div class="dash-value">${kkMoney(receivable)}</div><div class="dash-sub">nilai kontrak − pemasukan</div></div>`;const pe=$('kkDashProjects');pe.innerHTML=pa.length?pa.slice(0,4).map(p=>`<div class="dash-project"><div class="dash-project-top"><strong>${kkEsc(p.name)}</strong><span class="dash-status">${kkEsc(kkProjectStatus(p))}</span></div><div class="dash-progress"><span style="width:${Math.min(100,Math.max(0,Number(p.progress)||0))}%"></span></div><div class="dash-sub">${Number(p.progress)||0}% • ${kkEsc(p.customer||'Tanpa pelanggan')}</div></div>`).join(''):'<div class="dash-empty">Belum ada proyek.</div>';const te=$('kkDashTransactions');const latest=d.tx.slice().sort((a,b)=>String(b.dateTime||b.date||'').localeCompare(String(a.dateTime||a.date||''))).slice(0,5);te.innerHTML=latest.length?latest.map(t=>`<div class="dash-project"><div class="dash-project-top"><div><strong>${kkEsc(t.desc||'Transaksi')}</strong><div class="dash-sub">${kkEsc(t.dateTime||t.date||'')}</div></div><strong>${t.type==='in'?'+':'−'}${kkMoney(t.amount)}</strong></div></div>`).join(''):'<div class="dash-empty">Belum ada transaksi.</div>'}
+kkRenderProjects();kkDashRefresh();
+</script>
+<!-- MULAI KODE KONTAK DEVELOPER -->
 <div style="font-family: sans-serif; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; max-width: 400px; margin: 24px auto 80px auto; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
   <span style="display: inline-block; background: #f1f5f9; color: #475569; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;">
     Developer KK Kontraktor
@@ -1887,267 +1960,183 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigato
   })();
 </script>
 <!-- SELESAI KODE KONTAK DEVELOPER -->
-<!-- ================= LOGIN KK KONTRAKTOR ================= -->
-<div id="layarLogin" style="
-position:fixed;
-inset:0;
-background:#0f172a;
-z-index:99999;
-display:flex;
-align-items:center;
-justify-content:center;
-padding:20px;
-font-family:Arial,sans-serif;
-">
+ <!-- MULAI LOGIN USERNAME + PASSWORD + EXPIRED -->
+<style>
+#layarLogin{
+  position:fixed;inset:0;background:#0f172a;z-index:99999;
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+}
+.login-box{
+  background:#fff;padding:26px 22px;border-radius:18px;width:100%;
+  max-width:360px;box-shadow:0 20px 50px rgba(0,0,0,.28);text-align:center;
+}
+.login-logo{
+  width:58px;height:58px;border-radius:14px;object-fit:cover;
+  margin:0 auto 10px;display:block;border:1px solid #e2e8f0;
+}
+.login-title{margin:0;color:#0f172a;font-size:21px;font-weight:900}
+.login-sub{margin:5px 0 18px;color:#64748b;font-size:13px}
+.login-input{
+  width:100%;box-sizing:border-box;padding:12px 13px;font-size:15px;
+  border:1px solid #cbd5e1;border-radius:10px;margin-bottom:10px;
+  outline:none;background:#f8fafc;
+}
+.login-input:focus{border-color:#2563eb;background:#fff}
+.login-btn{
+  width:100%;background:#2563eb;color:#fff;border:0;padding:13px;
+  font-size:15px;font-weight:800;border-radius:10px;cursor:pointer;
+}
+.login-btn:active{transform:scale(.99)}
+.login-error{color:#dc2626;font-size:13px;margin:12px 0 0;display:none}
+.login-info{color:#64748b;font-size:11px;margin:14px 0 0;line-height:1.5}
+</style>
 
-  <div style="
-  background:white;
-  width:100%;
-  max-width:360px;
-  padding:28px 24px;
-  border-radius:18px;
-  box-shadow:0 20px 50px rgba(0,0,0,.25);
-  text-align:center;
-  ">
+<div id="layarLogin">
+  <div class="login-box">
+    <img class="login-logo" src="data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/" alt="Logo">
+    <h2 class="login-title">KK Kontraktor</h2>
+    <p id="infoLogin" class="login-sub">Silakan masuk untuk menggunakan aplikasi</p>
 
-    <h2 style="margin:0 0 6px;color:#0f172a;">
-      KK Kontraktor
-    </h2>
+    <input id="userInput" class="login-input" type="text"
+           placeholder="Nama pengguna" autocomplete="username">
 
-    <p id="infoLogin" style="
-    color:#64748b;
-    font-size:13px;
-    margin:0 0 20px;
-    ">
-      Silakan login untuk masuk
-    </p>
+    <input id="passInput" class="login-input" type="password"
+           placeholder="Password" autocomplete="current-password"
+           onkeydown="if(event.key==='Enter')loginKK()">
 
-    <!-- USERNAME -->
-    <input
-      type="text"
-      id="usernameInput"
-      placeholder="Username"
-      autocomplete="username"
-      style="
-      width:100%;
-      box-sizing:border-box;
-      padding:13px;
-      margin-bottom:10px;
-      border:1px solid #cbd5e1;
-      border-radius:10px;
-      font-size:15px;
-      "
-    >
+    <button class="login-btn" onclick="loginKK()">Masuk</button>
 
-    <!-- PASSWORD -->
-    <input
-      type="password"
-      id="passwordInput"
-      placeholder="Password"
-      autocomplete="current-password"
-      style="
-      width:100%;
-      box-sizing:border-box;
-      padding:13px;
-      margin-bottom:12px;
-      border:1px solid #cbd5e1;
-      border-radius:10px;
-      font-size:15px;
-      "
-    >
-
-    <button
-      onclick="loginKK()"
-      style="
-      width:100%;
-      border:0;
-      background:#2563eb;
-      color:white;
-      padding:13px;
-      border-radius:10px;
-      font-size:15px;
-      font-weight:bold;
-      cursor:pointer;
-      "
-    >
-      MASUK
-    </button>
-
-    <p id="pesanSalah" style="
-    color:#dc2626;
-    font-size:13px;
-    margin:12px 0 0;
-    display:none;
-    "></p>
-
+    <p id="pesanSalah" class="login-error"></p>
+    <p class="login-info">Setiap pengguna dapat memiliki password dan tanggal expired yang berbeda.</p>
   </div>
 </div>
 
-
 <script>
-/* =========================================================
-   DATA AKUN
-   GANTI USERNAME, PASSWORD DAN TANGGAL EXPIRED DI SINI
-   ========================================================= */
+/*
+  ============================================================
+  PENGATURAN AKUN
+  ============================================================
+  username : nama pengguna
+  password : password masing-masing pengguna
+  expired  : password berlaku sampai tanggal tersebut
+             (sampai pukul 23:59:59)
 
+  GANTI bagian ini untuk membuat akun baru.
+*/
 const AKUN_LOGIN = {
-
-  admin: {
+  "admin": {
     password: "Admin123",
     expired: "2027-12-31"
   },
 
-  user1: {
+  "user1": {
     password: "User123",
-    expired: "2026-11-30"
+    expired: "2026-12-31"
   },
 
-  user2: {
+  "user2": {
     password: "User456",
-    expired: "2026-11-30"
+    expired: "2027-01-31"
   }
-
 };
 
-
-/* =========================================================
-   JANGAN UBAH BAGIAN BAWAH INI
-   ========================================================= */
-
 const layarLogin = document.getElementById("layarLogin");
-const pesanSalah = document.getElementById("pesanSalah");
+const pesanLogin = document.getElementById("pesanSalah");
 const infoLogin = document.getElementById("infoLogin");
 
-
-function waktuExpired(tanggal) {
-  return new Date(
-    tanggal + "T23:59:59"
-  ).getTime();
+function batasExpired(tanggal){
+  return new Date(tanggal + "T23:59:59").getTime();
 }
 
-
-function tampilError(pesan) {
-
-  pesanSalah.textContent = pesan;
-  pesanSalah.style.display = "block";
-
+function tampilError(teks){
+  pesanLogin.textContent = teks;
+  pesanLogin.style.display = "block";
 }
 
+function masukKeAplikasi(){
+  layarLogin.style.display = "none";
+}
 
-function loginKK() {
+function keluarLogin(){
+  localStorage.removeItem("kk_login_user");
+  localStorage.removeItem("kk_login_expired");
+  layarLogin.style.display = "flex";
+  document.getElementById("userInput").value = "";
+  document.getElementById("passInput").value = "";
+}
 
-  const username =
-    document.getElementById("usernameInput").value.trim();
+function cekLoginTersimpan(){
+  const username = localStorage.getItem("kk_login_user");
+  const expired = localStorage.getItem("kk_login_expired");
 
-  const password =
-    document.getElementById("passwordInput").value.trim();
+  if(!username || !AKUN_LOGIN[username]){
+    return;
+  }
 
+  if(expired && Date.now() <= batasExpired(expired)){
+    masukKeAplikasi();
+  }else{
+    localStorage.removeItem("kk_login_user");
+    localStorage.removeItem("kk_login_expired");
+    infoLogin.textContent = "Sesi login sudah expired. Silakan masuk kembali.";
+    tampilError("Masa berlaku akun/password sudah habis.");
+  }
+}
+
+function loginKK(){
+  const username = document.getElementById("userInput").value.trim();
+  const password = document.getElementById("passInput").value;
+
+  pesanLogin.style.display = "none";
+
+  if(!username || !password){
+    tampilError("Nama pengguna dan password wajib diisi.");
+    return;
+  }
 
   const akun = AKUN_LOGIN[username];
 
-
-  /* USERNAME TIDAK ADA */
-
-  if (!akun) {
-
-    tampilError("Username tidak ditemukan.");
-
+  if(!akun){
+    tampilError("Nama pengguna tidak ditemukan.");
     return;
   }
 
-
-  /* PASSWORD SALAH */
-
-  if (password !== akun.password) {
-
+  if(password !== akun.password){
     tampilError("Password salah.");
-
     return;
   }
 
-
-  /* PASSWORD SUDAH EXPIRED */
-
-  if (Date.now() > waktuExpired(akun.expired)) {
-
-    tampilError(
-      "Akun sudah expired pada " + akun.expired
-    );
-
+  if(Date.now() > batasExpired(akun.expired)){
+    tampilError("Password sudah expired pada " + akun.expired + ".");
     return;
   }
 
+  localStorage.setItem("kk_login_user", username);
+  localStorage.setItem("kk_login_expired", akun.expired);
 
-  /* LOGIN BERHASIL */
-
-  localStorage.setItem(
-    "kk_login_user",
-    username
-  );
-
-  localStorage.setItem(
-    "kk_login_expired",
-    akun.expired
-  );
-
-
-  layarLogin.style.display = "none";
-
+  masukKeAplikasi();
 }
 
+/* Cek otomatis ketika aplikasi dibuka */
+cekLoginTersimpan();
 
-/* =========================================================
-   CEK LOGIN SAAT APLIKASI DIBUKA
-   ========================================================= */
+/*
+  Contoh membuat akun lain:
 
-(function cekLoginOtomatis() {
-
-  const username =
-    localStorage.getItem("kk_login_user");
-
-  const expired =
-    localStorage.getItem("kk_login_expired");
-
-
-  if (!username || !expired) {
-
-    return;
+  "andi": {
+    password: "Andi789",
+    expired: "2027-03-15"
   }
 
-
-  if (Date.now() <= waktuExpired(expired)) {
-
-    layarLogin.style.display = "none";
-
-  } else {
-
-    localStorage.removeItem("kk_login_user");
-    localStorage.removeItem("kk_login_expired");
-
-    layarLogin.style.display = "flex";
-
-    infoLogin.textContent =
-      "Masa login sudah habis. Silakan login kembali.";
-
+  Contoh:
+  "staff": {
+    password: "Staff2027",
+    expired: "2027-06-30"
   }
-
-})();
-
-
-/* ENTER = LOGIN */
-
-document.getElementById("passwordInput")
-.addEventListener("keydown", function(e) {
-
-  if (e.key === "Enter") {
-
-    loginKK();
-
-  }
-
-});
-
+*/
 </script>
-<!-- ================= SELESAI LOGIN KK KONTRAKTOR ================= -->       
+<!-- SELESAI LOGIN USERNAME + PASSWORD + EXPIRED -->
+ 
 </body>
 </html>

@@ -2025,7 +2025,7 @@ kkRenderProjects();kkDashRefresh();
 const AKUN_LOGIN = {
   "admin": {
     password: "Admin123",
-    expired: "2027-12-31"
+    expired: "2026-11-29"
   },
 
   "user1": {
@@ -2033,9 +2033,9 @@ const AKUN_LOGIN = {
     expired: "2026-12-31"
   },
 
-  "user2": {
-    password: "User456",
-    expired: "2027-01-31"
+  "umam2": {
+    password: "Umam456",
+    expired: "2026-11-29"
   }
 };
 
@@ -2044,7 +2044,7 @@ const pesanLogin = document.getElementById("pesanSalah");
 const infoLogin = document.getElementById("infoLogin");
 
 function batasExpired(tanggal){
-  return new Date(tanggal + "T23:59:59").getTime();
+  return new Date(tanggal + "T23:32:59").getTime();
 }
 
 function tampilError(teks){

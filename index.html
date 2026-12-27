@@ -261,6 +261,59 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
 @media(max-width:560px){.dash-grid{grid-template-columns:1fr 1fr}.project-form-grid{grid-template-columns:1fr}.project-form-grid .full{grid-column:auto}.project-toolbar{align-items:stretch}.project-filter{max-width:none;width:100%}}
 </style>
 
+
+<style id="kk-simple-menu-style">
+/* Menu sederhana: tanpa kartu, garis tepi, atau kotak ikon */
+.more-menu-box{
+  border-radius:20px 20px 14px 14px;
+  padding:18px 20px;
+}
+.more-menu-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:0;
+}
+.more-menu-grid button{
+  border:0 !important;
+  border-bottom:0 !important;
+  background:transparent !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  padding:13px 4px !important;
+  grid-template-columns:38px 1fr !important;
+  column-gap:12px !important;
+}
+.more-menu-grid button:last-child{border-bottom:0 !important}
+.more-menu-grid button span{
+  width:34px !important;
+  height:34px !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  font-size:23px !important;
+}
+.more-menu-grid button b{font-size:14px !important;font-weight:700}
+.more-menu-grid button small{font-size:11px !important}
+.more-menu-grid button:active{background:#f5f9fb !important}
+@media(max-width:430px){
+  .more-menu-box{padding:14px 18px !important}
+  .more-menu-grid{grid-template-columns:1fr !important}
+}
+</style>
+
+
+<style id="kk-dashboard-quick-simple">
+/* Menu cepat dashboard: ikon dan label tanpa kotak/garis */
+.dash-quick{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:8px 5px !important}
+.dash-quick button{
+  border:0 !important;background:transparent !important;box-shadow:none !important;
+  border-radius:8px !important;padding:9px 3px !important;color:var(--navy) !important;
+  font-size:10px !important;font-weight:700 !important;min-height:70px;
+}
+.dash-quick button span{font-size:23px !important}
+.dash-quick button:active{background:#f1f7fa !important}
+@media(max-width:620px){.dash-quick{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}
+</style>
+
 </head>
 <body>
 <header>
@@ -297,12 +350,26 @@ jyQk9yVWEbDuFB3sq33Y6tUTTktRh3KHcqjIbNuVAEHkrb4yPDYX9yiYS72gPgpDXAhLEHPRV0GQHWdu
   <div><div class="dashboard-kicker">KK KALKULATOR KONTRAKTOR</div><h2>Selamat datang, Admin 👋</h2><p>Kelola proyek kolam renang, keuangan, material, RAB, dan gajihan dalam satu layar.</p></div>
   <div class="dashboard-hero-icon">🏊</div>
  </div>
+<div class="dash-section"><div class="dash-section-head"><h3>⚡ Menu Cepat</h3></div><div class="dash-quick">   
+   <button onclick="switchToTab('calc')"><span>🧮</span>Kalkulator</button>
+   <button onclick="switchToTab('matneed')"><span>🧱</span>Material</button>
+   <button onclick="switchToTab('rab')"><span>📄</span>RAB</button>
+   <button onclick="switchToTab('finance')"><span>💰</span>Keuangan</button>
+   <button onclick="switchToTab('gaji')"><span>👷</span>Gajihan</button>
+   <button onclick="switchToTab('projects')"><span>📋</span>Proyek</button>
+   <button onclick="switchToTab('dailylog')"><span>📸</span>Laporan Harian</button>
+   <button onclick="switchToTab('inventory')"><span>📦</span>Stok & PO</button>
+   <button onclick="switchToTab('billing')"><span>🧾</span>Invoice</button>
+   <button onclick="switchToTab('waterlog')"><span>💧</span>Kualitas Air</button>
+   <button onclick="switchToTab('gpsvisit')"><span>📍</span>Absensi GPS</button>
+   <button onclick="switchToTab('profitloss')"><span>📊</span>Laba Rugi</button>
+   <button onclick="switchToTab('crm')"><span>🤝</span>CRM Customer</button>
+  </div></div>
  <div class="dash-grid" id="kkDashCards"></div>
+ 
  <div class="dash-section"><div class="dash-section-head"><h3>📋 Proyek Aktif</h3><button type="button" class="btn secondary no-print" onclick="switchToTab('projects')">+ Tambah / Kelola</button></div><div class="dash-project-grid" id="kkDashProjects"></div></div>
  <div class="dash-section"><div class="dash-section-head"><h3>💳 Pembayaran & Transaksi</h3><button type="button" class="btn secondary no-print" onclick="switchToTab('finance')">Lihat Semua →</button></div><div class="dash-payments" id="kkDashTransactions"></div></div>
- <div class="dash-section"><div class="dash-section-head"><h3>⚡ Menu Cepat</h3></div><div class="dash-quick">
-  <button onclick="switchToTab('calc')"><span>🧮</span>Kalkulator</button><button onclick="switchToTab('matneed')"><span>🧱</span>Material</button><button onclick="switchToTab('rab')"><span>📄</span>RAB</button><button onclick="switchToTab('finance')"><span>💰</span>Keuangan</button><button onclick="switchToTab('gaji')"><span>👷</span>Gajihan</button><button onclick="switchToTab('projects')"><span>📋</span>Proyek</button>
- </div></div>
+ 
  <div class="dash-section">
   <div class="dash-section-head"><h3>❤️ Dukung Pengembangan</h3></div>
   <div style="background:linear-gradient(135deg,#ecfdf5,#f0fdf4);border:1px solid #bbf7d0;border-radius:16px;padding:15px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
@@ -313,6 +380,103 @@ jyQk9yVWEbDuFB3sq33Y6tUTTktRh3KHcqjIbNuVAEHkrb4yPDYX9yiYS72gPgpDXAhLEHPRV0GQHWdu
  <div class="dash-section"><div class="dash-section-head"><h3>🔔 Notifikasi & Pengingat</h3></div><div class="dash-alert" id="kkDashAlerts"></div></div>
 </section>
 
+<section id="crm" class="panel"><div class="card">
+<div class="project-toolbar"><div><h2>🤝 CRM Customer & Follow Up</h2><div class="muted">Kelola prospek, status penawaran, dan jadwal follow up.</div></div><button type="button" class="btn" onclick="kkCrmOpen()">+ Tambah Customer</button></div>
+<div class="grid" style="margin:12px 0"><div class="field"><label>Cari customer</label><input id="kkCrmSearch" placeholder="Nama, telepon, lokasi..." oninput="kkCrmRender()"></div><div class="field"><label>Filter status</label><select id="kkCrmFilter" onchange="kkCrmRender()"><option value="">Semua status</option><option>Prospek Baru</option><option>Follow Up</option><option>Survey</option><option>Penawaran</option><option>Deal</option><option>Batal</option></select></div></div>
+<div id="kkCrmSummary" class="dash-grid"></div><div id="kkCrmList" class="project-list"></div></div></section>
+
+<!-- OPERASIONAL TAMBAHAN KK -->
+<section id="dailylog" class="panel"><div class="card">
+ <div class="project-toolbar"><div><h2>🦺 Laporan Harian Lapangan</h2><div class="muted">Catat progres, dokumentasi foto, dan material yang digunakan.</div></div></div>
+ <div class="grid">
+  <div class="field"><label>Proyek</label><select id="dlProject"></select></div>
+  <div class="field"><label>Tanggal laporan</label><input id="dlDate" type="date"></div>
+  <div class="field"><label>Progress pekerjaan (%)</label><input id="dlProgress" type="number" min="0" max="100" value="0"></div>
+  <div class="field"><label>Nama mandor / pelapor</label><input id="dlReporter" placeholder="Nama pelapor"></div>
+  <div class="field full"><label>Uraian pekerjaan dan kendala</label><textarea id="dlNotes" placeholder="Pekerjaan hari ini, kendala, rencana besok..."></textarea></div>
+  <div class="field"><label>Material digunakan</label><input id="dlMaterial" placeholder="Contoh: Semen 10 sak, besi 5 batang"></div>
+  <div class="field"><label>Foto dokumentasi (maks. 3 foto)</label><input id="dlPhotos" type="file" accept="image/*" multiple></div>
+ </div>
+ <div id="dlPreview" class="grid" style="margin-top:8px"></div>
+ <div class="actions"><button class="btn" type="button" onclick="kkDailySave()">Simpan Laporan Harian</button></div>
+ <h3>Riwayat Laporan</h3><div id="dlList" class="project-list"></div>
+</div></section>
+
+<section id="inventory" class="panel"><div class="card">
+ <h2>📦 Stok Material & Purchase Order</h2><p class="muted">Kelola persediaan material, barang masuk/keluar, dan pesanan pembelian.</p>
+ <h3>Tambah / Perbarui Barang</h3><div class="grid">
+  <div class="field"><label>Nama material</label><input id="ivName" placeholder="Contoh: Semen 40 kg"></div>
+  <div class="field"><label>Satuan</label><input id="ivUnit" placeholder="sak, batang, dus, pcs"></div>
+  <div class="field"><label>Stok awal / saat ini</label><input id="ivQty" type="number" min="0" step="0.01" value="0"></div>
+  <div class="field"><label>Stok minimum</label><input id="ivMin" type="number" min="0" step="0.01" value="0"></div>
+  <div class="field"><label>Harga satuan (Rp)</label><input id="ivPrice" type="number" min="0" value="0"></div>
+ </div><div class="actions"><button class="btn" type="button" onclick="kkInvAdd()">Simpan Material</button></div>
+ <h3>Daftar Stok</h3><div id="ivList" class="project-list"></div>
+ <h3>Barang Masuk / Keluar</h3><div class="grid">
+  <div class="field"><label>Material</label><select id="ivMoveItem"></select></div>
+  <div class="field"><label>Jenis transaksi</label><select id="ivMoveType"><option value="in">Barang Masuk</option><option value="out">Barang Keluar</option></select></div>
+  <div class="field"><label>Jumlah</label><input id="ivMoveQty" type="number" min="0.01" step="0.01" value="1"></div>
+  <div class="field"><label>Keterangan / proyek</label><input id="ivMoveNote" placeholder="Nama proyek / supplier"></div>
+ </div><button class="btn" type="button" onclick="kkInvMove()">Simpan Mutasi Stok</button>
+ <h3>Purchase Order (PO)</h3><div class="grid">
+  <div class="field"><label>Supplier</label><input id="poSupplier" placeholder="Nama supplier"></div>
+  <div class="field"><label>Material / pesanan</label><input id="poItems" placeholder="Nama barang dan jumlah"></div>
+  <div class="field"><label>Total PO (Rp)</label><input id="poAmount" type="number" min="0"></div>
+  <div class="field"><label>Tanggal PO</label><input id="poDate" type="date"></div>
+  <div class="field"><label>Status</label><select id="poStatus"><option>Draft</option><option>Dipesan</option><option>Diterima</option><option>Dibatalkan</option></select></div>
+ </div><button class="btn" type="button" onclick="kkPoSave()">Simpan PO</button><div id="poList" class="project-list" style="margin-top:12px"></div>
+</div></section>
+
+<section id="billing" class="panel"><div class="card">
+ <h2>🧾 Invoice & Kwitansi</h2><p class="muted">Buat tagihan pelanggan dan cetak bukti pembayaran.</p>
+ <div class="grid">
+  <div class="field"><label>Nomor invoice</label><input id="biNumber" placeholder="Otomatis"></div>
+  <div class="field"><label>Nama customer</label><input id="biCustomer" placeholder="Nama pelanggan"></div>
+  <div class="field"><label>Proyek</label><select id="biProject"></select></div>
+  <div class="field"><label>Tanggal invoice</label><input id="biDate" type="date"></div>
+  <div class="field"><label>Jatuh tempo</label><input id="biDue" type="date"></div>
+  <div class="field"><label>Uraian tagihan / termin</label><input id="biDesc" placeholder="DP, Termin 2, pelunasan..."></div>
+  <div class="field"><label>Nominal tagihan (Rp)</label><input id="biAmount" type="number" min="1"></div>
+  <div class="field"><label>Status</label><select id="biStatus"><option>Belum Dibayar</option><option>DP / Sebagian</option><option>Lunas</option></select></div>
+  <div class="field"><label>Sudah dibayar (Rp)</label><input id="biPaid" type="number" min="0" value="0"></div>
+ </div><div class="actions"><button class="btn" type="button" onclick="kkBillSave()">Simpan Invoice</button></div>
+ <h3>Daftar Invoice</h3><div id="biList" class="project-list"></div>
+ <div id="biPrintArea"></div>
+</div></section>
+
+<section id="waterlog" class="panel"><div class="card">
+ <h2>💧 Laporan Kualitas Air Kolam</h2><p class="muted">Catat parameter air, chemical yang digunakan, dan kondisi kolam setiap kunjungan.</p>
+ <div class="grid">
+  <div class="field"><label>Customer / kolam</label><input id="wCustomer" placeholder="Nama pelanggan / kolam"></div>
+  <div class="field"><label>Tanggal pemeriksaan</label><input id="wDate" type="date"></div>
+  <div class="field"><label>pH</label><input id="wPH" type="number" min="0" max="14" step="0.1" placeholder="Contoh 7.2"></div>
+  <div class="field"><label>Free chlorine (ppm)</label><input id="wChlorine" type="number" min="0" step="0.1" placeholder="Contoh 1.5"></div>
+  <div class="field"><label>Total alkalinity (ppm)</label><input id="wAlk" type="number" min="0" step="1"></div>
+  <div class="field"><label>Chemical digunakan</label><input id="wChem" placeholder="Chlorine, soda ash, PAC..."></div>
+  <div class="field full"><label>Kondisi air / tindakan</label><textarea id="wNotes" placeholder="Air jernih/keruh, tindakan koreksi, catatan..."></textarea></div>
+ </div><button class="btn" type="button" onclick="kkWaterSave()">Simpan Pemeriksaan</button>
+ <h3>Riwayat Pemeriksaan</h3><div id="wList" class="project-list"></div>
+</div></section>
+
+<section id="gpsvisit" class="panel"><div class="card">
+ <h2>📍 Absensi GPS Teknisi</h2><p class="muted">Catat check-in/check-out kunjungan dengan koordinat lokasi dan bukti foto. Izin lokasi harus diaktifkan pada browser.</p>
+ <div class="grid">
+  <div class="field"><label>Nama teknisi</label><input id="gpsTech" placeholder="Nama teknisi"></div>
+  <div class="field"><label>Customer / lokasi kolam</label><input id="gpsCustomer" placeholder="Nama pelanggan / alamat"></div>
+  <div class="field"><label>Jenis absensi</label><select id="gpsType"><option>Check-in</option><option>Check-out</option></select></div>
+  <div class="field"><label>Foto bukti kunjungan</label><input id="gpsPhoto" type="file" accept="image/*"></div>
+ </div><div id="gpsCoords" class="muted" style="margin:10px 0">Lokasi belum diambil.</div>
+ <div class="actions"><button class="btn secondary" type="button" onclick="kkGpsLocate()">Ambil Lokasi GPS</button><button class="btn" type="button" onclick="kkGpsSave()">Simpan Absensi</button></div>
+ <h3>Riwayat Absensi</h3><div id="gpsList" class="project-list"></div>
+</div></section>
+
+<section id="profitloss" class="panel"><div class="card">
+ <h2>📊 Laba Rugi Per Proyek</h2><p class="muted">Perhitungan berdasarkan transaksi pemasukan dan pengeluaran yang sudah dicatat pada menu Keuangan. Pastikan transaksi dikaitkan dengan proyek yang benar.</p>
+ <div class="field"><label>Pilih proyek</label><select id="plProject" onchange="kkPLRender()"></select></div>
+ <div id="plSummary" class="dash-grid" style="margin:14px 0"></div>
+ <h3>Rincian Transaksi</h3><div id="plRows" class="project-list"></div>
+ <p class="muted">Catatan: laba/rugi ini adalah selisih transaksi yang tercatat, bukan otomatis menghitung nilai kontrak atau biaya yang belum dimasukkan.</p>
+</div></section>
 <!-- TAB: MANAJEMEN PROYEK -->
 <section id="projects" class="panel">
  <div class="card">
@@ -808,6 +972,14 @@ Keterangan:
  <div class="more-menu-box">
   <div class="more-menu-head"><div><strong>Menu Lainnya</strong><small>Pilih fitur yang ingin dibuka</small></div><button type="button" class="more-close" onclick="closeMoreMenu()">✕</button></div>
   <div class="more-menu-grid">
+   <button type="button" onclick="closeMoreMenu();switchToTab('crm')"><span>🤝</span><b>CRM Customer</b><small>Prospek dan follow up pelanggan</small></button>
+   <button type="button" onclick="closeMoreMenu();switchToTab('projects')"><span>📊</span><b>Monitoring Proyek</b><small>Progress, jadwal dan status pekerjaan</small></button>
+   <button type="button" onclick="closeMoreMenu();switchToTab('dailylog')"><span>🦺</span><b>Laporan Harian</b><small>Foto, progres dan material terpakai</small></button>
+   <button type="button" onclick="closeMoreMenu();switchToTab('inventory')"><span>📦</span><b>Stok Material & PO</b><small>Persediaan dan pembelian</small></button>
+   <button type="button" onclick="closeMoreMenu();switchToTab('billing')"><span>🧾</span><b>Invoice & Kwitansi</b><small>Tagihan dan pembayaran</small></button>
+   <button type="button" onclick="closeMoreMenu();switchToTab('waterlog')"><span>💧</span><b>Kualitas Air</b><small>pH, chlorine dan chemical</small></button>
+   <button type="button" onclick="closeMoreMenu();switchToTab('gpsvisit')"><span>📍</span><b>Absensi GPS</b><small>Lokasi dan bukti kunjungan</small></button>
+   <button type="button" onclick="closeMoreMenu();switchToTab('profitloss')"><span>📊</span><b>Laba Rugi Proyek</b><small>Rekap transaksi per proyek</small></button>
    <button type="button" onclick="closeMoreMenu();switchToTab('rab')"><span>📄</span><b>RAB & Penawaran</b><small>Buat RAB dan cetak PDF</small></button>
    <button type="button" onclick="closeMoreMenu();switchToTab('gaji')"><span>👷</span><b>Gajihan</b><small>Absensi dan rekap gaji</small></button>
    <button type="button" onclick="closeMoreMenu();switchToTab('matneed')"><span>🧱</span><b>Kebutuhan Material</b><small>Hitung kebutuhan material</small></button>
@@ -817,6 +989,14 @@ Keterangan:
 </div>
 
 
+<div class="modal-backdrop project-modal" id="kkCrmModal"><div class="modal-box">
+<h3 id="kkCrmTitle">Tambah Customer</h3><input type="hidden" id="kkCrmId">
+<div class="project-form-grid" style="margin-top:10px">
+<div class="field"><label>Nama customer</label><input id="kkCrmName"></div><div class="field"><label>WhatsApp / telepon</label><input id="kkCrmPhone" inputmode="tel" placeholder="08xxxxxxxxxx"></div>
+<div class="field"><label>Lokasi proyek</label><input id="kkCrmLocation"></div><div class="field"><label>Sumber prospek</label><select id="kkCrmSource"><option>Instagram Ads</option><option>WhatsApp</option><option>Referensi</option><option>Website</option><option>Walk-in</option><option>Lainnya</option></select></div>
+<div class="field"><label>Status</label><select id="kkCrmStatus"><option>Prospek Baru</option><option>Follow Up</option><option>Survey</option><option>Penawaran</option><option>Deal</option><option>Batal</option></select></div><div class="field"><label>Jadwal follow up</label><input id="kkCrmFollow" type="date"></div>
+<div class="field full"><label>Kebutuhan / catatan</label><textarea id="kkCrmNotes" placeholder="Ukuran kolam, sistem sirkulasi, anggaran..."></textarea></div></div>
+<div id="kkCrmErr" class="toast-msg err"></div><div class="actions"><button type="button" class="btn secondary" onclick="kkCrmClose()">Batal</button><button type="button" class="btn" onclick="kkCrmSave()">Simpan Customer</button></div></div></div>
 <div class="modal-backdrop project-modal" id="kkProjectModal">
  <div class="modal-box">
   <h3 id="kkProjectModalTitle">Tambah Proyek</h3>
@@ -1319,6 +1499,7 @@ function switchToTab(tabId){
  calc();calcMaterialNeeds();renderProjects();
  if(tabId==='finance')finRenderAll();
  if(tabId==='dashboard')kkDashRefresh();
+ if(typeof kkOpsInit==='function')kkOpsInit();
 }
 function openMoreMenu(){const el=$('moreMenuBackdrop');if(el)el.classList.add('open');}
 function closeMoreMenu(){const el=$('moreMenuBackdrop');if(el)el.classList.remove('open');}
@@ -1333,6 +1514,7 @@ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
  renderProjects();
  if(b.dataset.tab==='finance') finRenderAll();
  if(b.dataset.tab==='dashboard') kkDashRefresh();
+ if(typeof kkOpsInit==='function') kkOpsInit();
 });
 document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('input',()=>{
  if(el.closest('#calc')) saveCalcState();
@@ -2118,6 +2300,68 @@ calc();calcMaterialNeeds();renderProjects();rabCalcTerms();rabRenderHistory();
 finLoad();finSetNow();finSetType('out');finLoadDraft();finRenderAll();kkDashRefresh();
 document.querySelectorAll('#finFormCard input').forEach(el=>el.addEventListener('input',finSaveDraft));
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+
+<script>
+// ===== Modul Operasional Tambahan KK (local device storage) =====
+const KK_OPS_KEYS={daily:'kk_daily_reports_v1',inventory:'kk_inventory_v1',po:'kk_purchase_orders_v1',bills:'kk_invoices_v1',water:'kk_water_quality_v1',gps:'kk_gps_attendance_v1'};
+function kkOpsLoad(k){try{const x=JSON.parse(localStorage.getItem(KK_OPS_KEYS[k])||'[]');return Array.isArray(x)?x:[]}catch(e){return []}}
+function kkOpsSave(k,x){try{localStorage.setItem(KK_OPS_KEYS[k],JSON.stringify(x));return true}catch(e){alert('Penyimpanan perangkat penuh. Kurangi jumlah/foto atau ekspor data terlebih dahulu.');return false}}
+function kkOpsEsc(v){return String(v??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
+function kkOpsRp(v){return 'Rp '+Math.round(Number(v)||0).toLocaleString('id-ID')}
+function kkOpsToday(){return new Date().toISOString().slice(0,10)}
+function kkOpsProjects(){return (typeof finState!=='undefined'&&Array.isArray(finState.projects))?finState.projects:[]}
+function kkOpsFillProjects(ids){const list=kkOpsProjects();ids.forEach(id=>{const el=$(id);if(el)el.innerHTML=list.map(p=>`<option value="${kkOpsEsc(p.id)}">${kkOpsEsc(p.name)}</option>`).join('')||'<option value="">Belum ada proyek</option>'})}
+function kkOpsPhoto(file,maxW=1000,quality=.62){return new Promise(resolve=>{if(!file||!file.type.startsWith('image/'))return resolve('');const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const scale=Math.min(1,maxW/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);c.getContext('2d').drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',quality))};im.onerror=()=>resolve('');im.src=r.result};r.onerror=()=>resolve('');r.readAsDataURL(file)})}
+
+// Daily reports
+let kkDailyPhotoData=[];
+$('dlDate').value=kkOpsToday();
+$('dlPhotos').addEventListener('change',async e=>{kkDailyPhotoData=[];for(const f of Array.from(e.target.files||[]).slice(0,3)){const data=await kkOpsPhoto(f);if(data)kkDailyPhotoData.push(data)}$('dlPreview').innerHTML=kkDailyPhotoData.map(x=>`<img src="${x}" style="width:100%;max-width:130px;height:90px;object-fit:cover;border-radius:8px">`).join('')});
+function kkDailySave(){const projectId=$('dlProject').value;if(!projectId){alert('Tambahkan proyek terlebih dahulu.');return}const notes=$('dlNotes').value.trim();if(!notes){alert('Isi uraian pekerjaan terlebih dahulu.');return}const a=kkOpsLoad('daily');a.unshift({id:'dl_'+Date.now(),projectId,date:$('dlDate').value||kkOpsToday(),progress:Math.min(100,Math.max(0,Number($('dlProgress').value)||0)),reporter:$('dlReporter').value.trim(),notes,material:$('dlMaterial').value.trim(),photos:kkDailyPhotoData});if(kkOpsSave('daily',a)){try{const projects=kkProjectsLoad(),pr=projects.find(z=>z.id===projectId);if(pr){pr.progress=Math.max(Number(pr.progress)||0,Math.min(100,Math.max(0,Number($('dlProgress').value)||0)));kkProjectsSave(projects);if(typeof kkDashRefresh==='function')kkDashRefresh()}}catch(e){}kkDailyPhotoData=[];$('dlPhotos').value='';$('dlPreview').innerHTML='';$('dlNotes').value='';kkDailyRender()}}
+function kkDailyRender(){const a=kkOpsLoad('daily');$('dlList').innerHTML=a.length?a.map(x=>{const p=kkOpsProjects().find(z=>z.id===x.projectId);return `<div class="dash-project"><b>${kkOpsEsc(p?.name||'Proyek')}</b><div class="dash-sub">${kkOpsEsc(x.date)} • ${kkOpsEsc(x.reporter||'Pelapor tidak diisi')} • Progress ${x.progress}%</div><p>${kkOpsEsc(x.notes)}</p><div class="dash-sub">Material: ${kkOpsEsc(x.material||'-')}</div><div class="grid">${(x.photos||[]).map(im=>`<img src="${im}" style="width:100%;max-width:150px;height:100px;object-fit:cover;border-radius:8px">`).join('')}</div></div>`}).join(''):'<div class="dash-empty">Belum ada laporan harian.</div>'}
+
+// Inventory & PO
+function kkInvRender(){const a=kkOpsLoad('inventory');$('ivList').innerHTML=a.length?a.map(x=>`<div class="dash-project"><div class="dash-project-top"><b>${kkOpsEsc(x.name)}</b><span class="dash-status">${x.qty<=x.min?'Stok menipis':'Tersedia'}</span></div><div class="dash-sub">Stok: <b>${x.qty} ${kkOpsEsc(x.unit)}</b> • Minimum ${x.min} • Harga ${kkOpsRp(x.price)}</div><div class="dash-actions"><button class="btn secondary" onclick="kkInvDelete('${x.id}')">Hapus</button></div></div>`).join(''):'<div class="dash-empty">Belum ada material.</div>';$('ivMoveItem').innerHTML=a.map(x=>`<option value="${x.id}">${kkOpsEsc(x.name)} (${x.qty} ${kkOpsEsc(x.unit)})</option>`).join('')||'<option value="">Belum ada material</option>'}
+function kkInvAdd(){const name=$('ivName').value.trim();if(!name){alert('Nama material wajib diisi.');return}let a=kkOpsLoad('inventory'),id='iv_'+Date.now();a.push({id,name,unit:$('ivUnit').value.trim()||'pcs',qty:Math.max(0,Number($('ivQty').value)||0),min:Math.max(0,Number($('ivMin').value)||0),price:Math.max(0,Number($('ivPrice').value)||0)});if(kkOpsSave('inventory',a)){['ivName','ivUnit','ivQty','ivMin','ivPrice'].forEach(x=>$(x).value='');kkInvRender()}}
+function kkInvDelete(id){if(!confirm('Hapus item material ini?'))return;kkOpsSave('inventory',kkOpsLoad('inventory').filter(x=>x.id!==id));kkInvRender()}
+function kkInvMove(){let a=kkOpsLoad('inventory'),x=a.find(z=>z.id===$('ivMoveItem').value),qty=Number($('ivMoveQty').value)||0,type=$('ivMoveType').value;if(!x||qty<=0){alert('Pilih material dan jumlah yang benar.');return}if(type==='out'&&qty>x.qty){alert('Stok tidak mencukupi.');return}x.qty+=type==='in'?qty:-qty;if(kkOpsSave('inventory',a)){const tx=kkOpsLoad('po');tx.unshift({id:'mv_'+Date.now(),date:kkOpsToday(),name:x.name,type,qty,note:$('ivMoveNote').value});kkOpsSave('po',tx);kkInvRender();alert('Mutasi stok berhasil disimpan.')}}
+function kkPoSave(){const supplier=$('poSupplier').value.trim(),items=$('poItems').value.trim(),amount=Number($('poAmount').value)||0;if(!supplier||!items||amount<=0){alert('Lengkapi supplier, pesanan, dan total PO.');return}let a=kkOpsLoad('po');a.unshift({id:'po_'+Date.now(),supplier,items,amount,date:$('poDate').value||kkOpsToday(),status:$('poStatus').value,kind:'po'});if(kkOpsSave('po',a)){kkPoRender();$('poSupplier').value='';$('poItems').value='';$('poAmount').value=''}}
+function kkPoRender(){$('poList').innerHTML=kkOpsLoad('po').filter(x=>x.kind==='po').map(x=>`<div class="dash-project"><b>PO • ${kkOpsEsc(x.supplier)}</b><div class="dash-sub">${kkOpsEsc(x.date)} • ${kkOpsEsc(x.items)} • ${kkOpsRp(x.amount)} • ${kkOpsEsc(x.status)}</div></div>`).join('')||'<div class="dash-empty">Belum ada PO.</div>'}
+
+// Invoice & receipt
+function kkBillSave(){const customer=$('biCustomer').value.trim(),amount=Number($('biAmount').value)||0;if(!customer||amount<=0){alert('Isi customer dan nominal tagihan.');return}const a=kkOpsLoad('bills'),id='INV-'+new Date().getFullYear()+'-'+String(Date.now()).slice(-6),paid=Math.min(amount,Math.max(0,Number($('biPaid').value)||0));a.unshift({id:$('biNumber').value.trim()||id,customer,projectId:$('biProject').value,date:$('biDate').value||kkOpsToday(),due:$('biDue').value,desc:$('biDesc').value.trim(),amount,paid,status:paid>=amount?'Lunas':paid>0?'DP / Sebagian':$('biStatus').value});if(kkOpsSave('bills',a)){kkBillRender();$('biCustomer').value='';$('biDesc').value='';$('biAmount').value='';$('biPaid').value='0'}}
+function kkBillStatus(id,status){let a=kkOpsLoad('bills'),x=a.find(z=>z.id===id);if(x){x.status=status;if(status==='Lunas')x.paid=x.amount;kkOpsSave('bills',a);kkBillRender()}}
+function kkBillAddPayment(id){const a=kkOpsLoad('bills'),x=a.find(z=>z.id===id);if(!x)return;const remaining=Math.max(0,x.amount-x.paid);if(!remaining){alert('Invoice ini sudah lunas.');return}const raw=prompt('Masukkan nominal pembayaran diterima (maksimal '+kkOpsRp(remaining)+')');if(raw===null)return;const amount=Number(String(raw).replace(/[^0-9]/g,''))||0;if(amount<=0||amount>remaining){alert('Nominal pembayaran tidak valid.');return}x.paid+=amount;x.status=x.paid>=x.amount?'Lunas':'DP / Sebagian';kkOpsSave('bills',a);if(typeof finState!=='undefined'){finState.transactions.unshift({id:'tx_bill_'+Date.now(),projectId:x.projectId,type:'in',amount,dateTime:new Date().toISOString().slice(0,16),desc:'Pembayaran invoice '+x.id+' - '+x.customer});finSave();if(typeof finRenderAll==='function')finRenderAll()}kkBillRender();alert('Pembayaran berhasil dicatat dan dimasukkan ke pemasukan proyek pada menu Keuangan.')}
+function kkBillPrint(id,receipt=false){const x=kkOpsLoad('bills').find(z=>z.id===id);if(!x)return;const p=kkOpsProjects().find(z=>z.id===x.projectId);const w=window.open('','_blank');if(!w){alert('Izinkan pop-up untuk mencetak dokumen.');return}w.document.write(`<html><head><title>${receipt?'Kwitansi':'Invoice'} ${kkOpsEsc(x.id)}</title><style>body{font:14px Arial;padding:35px;color:#172b3a}h1{color:#087db8}table{width:100%;border-collapse:collapse;margin-top:25px}td,th{padding:12px;border:1px solid #ccd6df;text-align:left}.total{font-size:20px;font-weight:bold;text-align:right;margin-top:25px}</style></head><body><h1>${receipt?'KWITANSI PEMBAYARAN':'INVOICE TAGIHAN'}</h1><b>${kkOpsEsc(x.id)}</b><p>Kepada: ${kkOpsEsc(x.customer)}<br>Proyek: ${kkOpsEsc(p?.name||'-')}<br>Tanggal: ${kkOpsEsc(x.date)}<br>Jatuh tempo: ${kkOpsEsc(x.due||'-')}</p><table><tr><th>Uraian</th><th>Nominal</th></tr><tr><td>${kkOpsEsc(x.desc||'Pembayaran pekerjaan kolam renang')}</td><td>${kkOpsRp(x.amount)}</td></tr></table><p class="total">${receipt?'Telah dibayar':'Total tagihan'}: ${kkOpsRp(receipt?x.paid:x.amount)}</p><p>Sisa tagihan: ${kkOpsRp(x.amount-x.paid)}</p><p style="margin-top:60px">Hormat kami,<br><br><br>________________________</p><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}
+function kkBillRender(){$('biList').innerHTML=kkOpsLoad('bills').map(x=>`<div class="dash-project"><div class="dash-project-top"><b>${kkOpsEsc(x.id)} • ${kkOpsEsc(x.customer)}</b><span class="dash-status">${kkOpsEsc(x.status)}</span></div><div class="dash-sub">${kkOpsEsc(x.desc)} • Tagihan ${kkOpsRp(x.amount)} • Dibayar ${kkOpsRp(x.paid)} • Sisa ${kkOpsRp(x.amount-x.paid)}</div><div class="dash-actions"><button class="btn secondary" onclick="kkBillPrint('${x.id}',false)">Cetak Invoice</button><button class="btn secondary" onclick="kkBillPrint('${x.id}',true)">Cetak Kwitansi</button><button class="btn" onclick="kkBillAddPayment('${x.id}')">Catat Pembayaran</button><select onchange="kkBillStatus('${x.id}',this.value)"><option ${x.status==='Belum Dibayar'?'selected':''}>Belum Dibayar</option><option ${x.status==='DP / Sebagian'?'selected':''}>DP / Sebagian</option><option ${x.status==='Lunas'?'selected':''}>Lunas</option></select></div></div>`).join('')||'<div class="dash-empty">Belum ada invoice.</div>'}
+
+// Water quality
+function kkWaterSave(){const customer=$('wCustomer').value.trim();if(!customer){alert('Nama customer/kolam wajib diisi.');return}let a=kkOpsLoad('water');a.unshift({id:'w_'+Date.now(),customer,date:$('wDate').value||kkOpsToday(),ph:$('wPH').value,chlorine:$('wChlorine').value,alk:$('wAlk').value,chem:$('wChem').value.trim(),notes:$('wNotes').value.trim()});if(kkOpsSave('water',a)){kkWaterRender();$('wChem').value='';$('wNotes').value=''}}
+function kkWaterRender(){$('wList').innerHTML=kkOpsLoad('water').map(x=>`<div class="dash-project"><b>${kkOpsEsc(x.customer)} • ${kkOpsEsc(x.date)}</b><div class="dash-sub">pH: ${kkOpsEsc(x.ph||'-')} • Chlorine: ${kkOpsEsc(x.chlorine||'-')} ppm • Alkalinity: ${kkOpsEsc(x.alk||'-')} ppm</div><div class="dash-sub">Chemical: ${kkOpsEsc(x.chem||'-')}</div><div>${kkOpsEsc(x.notes||'')}</div></div>`).join('')||'<div class="dash-empty">Belum ada pemeriksaan air.</div>'}
+
+// GPS attendance
+let kkGpsCoords=null;
+function kkGpsLocate(){if(!navigator.geolocation){alert('Browser tidak mendukung GPS.');return}$('gpsCoords').textContent='Mengambil lokasi...';navigator.geolocation.getCurrentPosition(pos=>{kkGpsCoords={lat:pos.coords.latitude,lon:pos.coords.longitude,accuracy:pos.coords.accuracy};$('gpsCoords').textContent=`Lokasi diperoleh: ${kkGpsCoords.lat.toFixed(6)}, ${kkGpsCoords.lon.toFixed(6)} (akurasi ±${Math.round(kkGpsCoords.accuracy)} m)`},err=>{$('gpsCoords').textContent='Gagal mengambil lokasi: '+err.message},{enableHighAccuracy:true,timeout:15000,maximumAge:0})}
+async function kkGpsSave(){const tech=$('gpsTech').value.trim(),customer=$('gpsCustomer').value.trim();if(!tech||!customer||!kkGpsCoords){alert('Isi nama teknisi, lokasi customer, dan ambil GPS terlebih dahulu.');return}const photo=await kkOpsPhoto($('gpsPhoto').files[0],800,.55),a=kkOpsLoad('gps');a.unshift({id:'gps_'+Date.now(),tech,customer,type:$('gpsType').value,time:new Date().toISOString(),coords:kkGpsCoords,photo});if(kkOpsSave('gps',a)){kkGpsRender();$('gpsPhoto').value=''}}
+function kkGpsRender(){$('gpsList').innerHTML=kkOpsLoad('gps').map(x=>`<div class="dash-project"><b>${kkOpsEsc(x.tech)} • ${kkOpsEsc(x.type)}</b><div class="dash-sub">${kkOpsEsc(x.customer)} • ${new Date(x.time).toLocaleString('id-ID')}</div><div class="dash-sub">GPS: ${x.coords.lat.toFixed(6)}, ${x.coords.lon.toFixed(6)} • akurasi ±${Math.round(x.coords.accuracy)} m</div><a target="_blank" rel="noopener" href="https://www.google.com/maps?q=${x.coords.lat},${x.coords.lon}">Lihat lokasi di Google Maps</a>${x.photo?`<div><img src="${x.photo}" style="width:120px;border-radius:8px;margin-top:8px"></div>`:''}</div>`).join('')||'<div class="dash-empty">Belum ada absensi GPS.</div>'}
+
+// Project profit & loss based on actual finance ledger
+function kkPLRender(){const id=$('plProject').value;const tx=(typeof finState!=='undefined'?finState.transactions:[]).filter(t=>t.projectId===id),inc=tx.filter(t=>t.type==='in').reduce((a,t)=>a+(Number(t.amount)||0),0),out=tx.filter(t=>t.type==='out').reduce((a,t)=>a+(Number(t.amount)||0),0),net=inc-out;$('plSummary').innerHTML=[['Pemasukan',kkOpsRp(inc)],['Pengeluaran',kkOpsRp(out)],['Laba / Rugi',kkOpsRp(net)]].map((x,i)=>`<div class="dash-card ${i===2?(net>=0?'green':'red'):'blue'}"><div class="dash-label">${x[0]}</div><div class="dash-value">${x[1]}</div></div>`).join('');$('plRows').innerHTML=tx.length?tx.map(t=>`<div class="dash-project"><b>${t.type==='in'?'Pemasukan':'Pengeluaran'} • ${kkOpsRp(t.amount)}</b><div class="dash-sub">${kkOpsEsc(t.dateTime||t.date||'')} • ${kkOpsEsc(t.desc||'')}</div></div>`).join(''):'<div class="dash-empty">Belum ada transaksi keuangan untuk proyek ini.</div>'}
+function kkOpsInit(){kkOpsFillProjects(['dlProject','biProject','plProject']);$('dlDate').value=$('wDate').value=$('biDate').value=$('poDate').value=kkOpsToday();kkInvRender();kkPoRender();kkBillRender();kkDailyRender();kkWaterRender();kkGpsRender();kkPLRender()}
+document.addEventListener('DOMContentLoaded',kkOpsInit);
+</script>
+<script>
+const KK_CRM_KEY='kk_crm_customers_v1';
+function kkCrmLoad(){try{let a=JSON.parse(localStorage.getItem(KK_CRM_KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
+function kkCrmSaveAll(a){localStorage.setItem(KK_CRM_KEY,JSON.stringify(a))}
+function kkCrmOpen(id){let c=kkCrmLoad().find(x=>x.id===id);$('kkCrmTitle').textContent=c?'Edit Customer':'Tambah Customer';$('kkCrmId').value=c?.id||'';$('kkCrmName').value=c?.name||'';$('kkCrmPhone').value=c?.phone||'';$('kkCrmLocation').value=c?.location||'';$('kkCrmSource').value=c?.source||'Instagram Ads';$('kkCrmStatus').value=c?.status||'Prospek Baru';$('kkCrmFollow').value=c?.follow||'';$('kkCrmNotes').value=c?.notes||'';$('kkCrmErr').textContent='';$('kkCrmModal').classList.add('open')}
+function kkCrmClose(){$('kkCrmModal').classList.remove('open')}
+function kkCrmSave(){let name=$('kkCrmName').value.trim();if(!name){$('kkCrmErr').textContent='Nama customer wajib diisi.';return}let a=kkCrmLoad(),id=$('kkCrmId').value||('crm_'+Date.now()),c={id,name,phone:$('kkCrmPhone').value.trim(),location:$('kkCrmLocation').value.trim(),source:$('kkCrmSource').value,status:$('kkCrmStatus').value,follow:$('kkCrmFollow').value,notes:$('kkCrmNotes').value.trim()};let i=a.findIndex(x=>x.id===id);if(i>=0)a[i]=c;else a.unshift(c);kkCrmSaveAll(a);kkCrmClose();kkCrmRender()}
+function kkCrmDelete(id){let c=kkCrmLoad().find(x=>x.id===id);if(!c||!confirm('Hapus data customer '+c.name+'?'))return;kkCrmSaveAll(kkCrmLoad().filter(x=>x.id!==id));kkCrmRender()}
+function kkCrmStatus(id,status){let a=kkCrmLoad(),c=a.find(x=>x.id===id);if(c){c.status=status;kkCrmSaveAll(a);kkCrmRender()}}
+function kkCrmRender(){let all=kkCrmLoad(),q=($('kkCrmSearch')?.value||'').toLowerCase(),f=$('kkCrmFilter')?.value||'',stages=['Prospek Baru','Follow Up','Survey','Penawaran','Deal','Batal'],list=all.filter(c=>(!f||c.status===f)&&[c.name,c.phone,c.location,c.source].join(' ').toLowerCase().includes(q));$('kkCrmSummary').innerHTML=stages.slice(0,4).map((st,i)=>`<div class="dash-card ${['blue','orange','green','blue'][i]}"><div class="dash-label">${st}</div><div class="dash-value">${all.filter(c=>c.status===st).length}</div></div>`).join('');$('kkCrmList').innerHTML=list.length?list.map(c=>{let overdue=c.follow&&c.follow<new Date().toISOString().slice(0,10)&&!['Deal','Batal'].includes(c.status),phone=(c.phone||'').replace(/\D/g,'').replace(/^0/,'62'),wa=phone?'https://wa.me/'+phone+'?text='+encodeURIComponent('Halo '+c.name+', kami ingin menindaklanjuti kebutuhan kolam renang Anda.') : '';return `<div class="dash-project"><div class="dash-project-top"><div><strong>${kkEsc(c.name)}</strong><div class="muted">${kkEsc(c.phone||'Tanpa nomor')} • ${kkEsc(c.location||'Lokasi belum diisi')}</div></div><span class="dash-status">${kkEsc(c.status)}</span></div><div class="dash-sub">Sumber: ${kkEsc(c.source||'-')} • Follow up: ${c.follow||'Belum dijadwalkan'} ${overdue?' • ⚠ Terlewat':''}</div>${c.notes?`<div class="dash-sub">${kkEsc(c.notes)}</div>`:''}<div class="dash-actions no-print"><button class="btn secondary" onclick="kkCrmOpen('${c.id}')">Edit</button>${wa?`<button class="btn" onclick="window.open('${wa}','_blank')">WhatsApp</button>`:''}<select onchange="kkCrmStatus('${c.id}',this.value)">${stages.map(x=>`<option ${x===c.status?'selected':''}>${x}</option>`).join('')}</select><button class="btn secondary" onclick="kkCrmDelete('${c.id}')">Hapus</button></div></div>`}).join(''):'<div class="dash-empty">Belum ada customer. Tambahkan data customer pertama Anda.</div>'}
+document.addEventListener('DOMContentLoaded',kkCrmRender);
 </script>
 <script>
 // ===== Dashboard & Manajemen Proyek =====

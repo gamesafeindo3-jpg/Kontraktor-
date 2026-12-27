@@ -261,7 +261,6 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
 @media(max-width:560px){.dash-grid{grid-template-columns:1fr 1fr}.project-form-grid{grid-template-columns:1fr}.project-form-grid .full{grid-column:auto}.project-toolbar{align-items:stretch}.project-filter{max-width:none;width:100%}}
 </style>
 
-<style>.tabs.bottom-nav{grid-template-columns:repeat(6,minmax(0,1fr))!important}.tabs.bottom-nav .tab{min-width:0;font-size:10px!important}</style>
 </head>
 <body>
 <header>
@@ -302,7 +301,7 @@ jyQk9yVWEbDuFB3sq33Y6tUTTktRh3KHcqjIbNuVAEHkrb4yPDYX9yiYS72gPgpDXAhLEHPRV0GQHWdu
  <div class="dash-section"><div class="dash-section-head"><h3>📋 Proyek Aktif</h3><button type="button" class="btn secondary no-print" onclick="switchToTab('projects')">+ Tambah / Kelola</button></div><div class="dash-project-grid" id="kkDashProjects"></div></div>
  <div class="dash-section"><div class="dash-section-head"><h3>💳 Pembayaran & Transaksi</h3><button type="button" class="btn secondary no-print" onclick="switchToTab('finance')">Lihat Semua →</button></div><div class="dash-payments" id="kkDashTransactions"></div></div>
  <div class="dash-section"><div class="dash-section-head"><h3>⚡ Menu Cepat</h3></div><div class="dash-quick">
-  <button onclick="switchToTab('calc')"><span>🧮</span>Kalkulator</button><button onclick="switchToTab('matneed')"><span>🧱</span>Material</button><button onclick="switchToTab('rab')"><span>📄</span>RAB</button><button onclick="switchToTab('finance')"><span>💰</span>Keuangan</button><button onclick="switchToTab('gaji')"><span>👷</span>Gajihan</button><button onclick="switchToTab('projects')"><span>📋</span>Proyek</button><button onclick="bukaDukunganApp()"><span>❤️</span>Dukung</button><button type="button" onclick="switchToTab('garansi')"><span>📘</span>Buku Garansi</button>
+  <button onclick="switchToTab('calc')"><span>🧮</span>Kalkulator</button><button onclick="switchToTab('matneed')"><span>🧱</span>Material</button><button onclick="switchToTab('rab')"><span>📄</span>RAB</button><button onclick="switchToTab('finance')"><span>💰</span>Keuangan</button><button onclick="switchToTab('gaji')"><span>👷</span>Gajihan</button><button onclick="switchToTab('projects')"><span>📋</span>Proyek</button>
  </div></div>
  <div class="dash-section">
   <div class="dash-section-head"><h3>❤️ Dukung Pengembangan</h3></div>
@@ -399,6 +398,18 @@ jyQk9yVWEbDuFB3sq33Y6tUTTktRh3KHcqjIbNuVAEHkrb4yPDYX9yiYS72gPgpDXAhLEHPRV0GQHWdu
    <div class="line"></div>
    <div class="summaryrow"><span>Konstruksi dasar</span><strong id="baseConstruction">Rp 0</strong></div>
    <div class="summaryrow"><span id="circCostLabel">Tambahan sirkulasi (0%)</span><strong id="circCostVal">Rp 0</strong></div>
+  </div>
+  <div class="card no-print" id="customerOfferCard">
+   <h2>💬 Buat Pesan Penawaran Customer</h2>
+   <p class="muted">Pesan dibuat otomatis dari ukuran, sistem sirkulasi, dan harga hasil kalkulator. Silakan edit teks sebelum dikirim.</p>
+   <div class="actions" style="margin-bottom:10px">
+    <button type="button" class="btn secondary" onclick="generateCustomerOffer()">↻ Perbarui dari Kalkulator</button>
+    <button type="button" class="btn secondary" onclick="copyCustomerOffer()">Salin Pesan</button>
+    <button type="button" class="btn" onclick="sendCustomerOfferWA()">Kirim WhatsApp</button>
+   </div>
+   <label for="customerOfferText">Pesan penawaran (bisa diedit)</label>
+   <textarea id="customerOfferText" rows="22" style="width:100%;min-height:430px;line-height:1.55;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;white-space:pre-wrap"></textarea>
+   <p class="muted" id="customerOfferStatus">Pesan otomatis akan mengikuti hasil perhitungan kalkulator.</p>
   </div>
   <div class="card">
    <div class="actions no-print" style="margin-top:0"><button class="btn" onclick="saveProject()">Simpan proyek</button><button class="btn secondary" onclick="resetCalc()">Reset</button></div>
@@ -744,100 +755,45 @@ Keterangan:
     </table>
   </div>
 
-</section>
+  <div class="card" id="maintenancePayroll" style="margin-top:18px;padding:16px;border:1px solid #dce7ef;border-radius:14px;background:#fff">
+    <h2 style="margin:0 0 6px;color:#075985;font-size:18px">💧 Gaji Teknisi Perawatan Kolam Renang</h2>
+    <p style="font-size:12px;color:#64748b;margin:0 0 14px">Sistem upah campuran: upah per kunjungan + tunjangan tetap bulanan, dikurangi kasbon/potongan.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px">
+      <label style="font-size:12px">Nama teknisi<input id="mpTechName" value="Teknisi 1" style="display:block;width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin-top:4px"></label>
+      <label style="font-size:12px">Periode gaji<input id="mpPeriod" type="month" style="display:block;width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin-top:4px"></label>
+      <label style="font-size:12px">Upah per kunjungan (Rp)<input id="mpRate" type="number" min="0" value="75000" style="display:block;width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin-top:4px"></label>
+      <label style="font-size:12px">Tunjangan tetap bulanan (Rp)<input id="mpFixed" type="number" min="0" value="0" style="display:block;width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin-top:4px"></label>
+      <label style="font-size:12px">Kasbon / potongan (Rp)<input id="mpDeduction" type="number" min="0" value="0" style="display:block;width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin-top:4px"></label>
+    </div>
+    <div style="margin-top:16px;padding:12px;background:#f0f9ff;border-radius:10px">
+      <b style="font-size:14px">Catat kunjungan perawatan</b>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin-top:8px">
+        <label style="font-size:12px">Tanggal<input id="mpVisitDate" type="date" style="display:block;width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:8px;margin-top:4px"></label>
+        <label style="font-size:12px">Nama pelanggan / kolam<input id="mpCustomer" placeholder="Nama pelanggan" style="display:block;width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:8px;margin-top:4px"></label>
+        <label style="font-size:12px">Jumlah kunjungan<input id="mpVisitCount" type="number" min="1" value="1" style="display:block;width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:8px;margin-top:4px"></label>
+      </div>
+      <button type="button" onclick="mpAddVisit()" style="margin-top:10px;background:#0284c7;color:white;border:0;border-radius:8px;padding:10px 14px;font-weight:700">+ Simpan Kunjungan</button>
+    </div>
+    <div style="overflow-x:auto;margin-top:12px">
+      <table style="width:100%;border-collapse:collapse;min-width:480px;font-size:12px">
+        <thead><tr style="background:#e0f2fe"><th style="padding:8px">Tanggal</th><th>Pelanggan / Kolam</th><th>Kunjungan</th><th>Upah</th><th></th></tr></thead>
+        <tbody id="mpVisitRows"></tbody>
+      </table>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:14px">
+      <div style="background:#f8fafc;padding:10px;border-radius:9px"><small>Total kunjungan</small><div id="mpTotalVisits" style="font-size:20px;font-weight:800">0</div></div>
+      <div style="background:#f8fafc;padding:10px;border-radius:9px"><small>Upah kunjungan</small><div id="mpVisitPay" style="font-weight:800">Rp0</div></div>
+      <div style="background:#f8fafc;padding:10px;border-radius:9px"><small>Tunjangan tetap</small><div id="mpFixedPay" style="font-weight:800">Rp0</div></div>
+      <div style="background:#fff7ed;padding:10px;border-radius:9px"><small>Kasbon / potongan</small><div id="mpDeductTotal" style="font-weight:800;color:#c2410c">Rp0</div></div>
+      <div style="background:#ecfdf5;padding:10px;border-radius:9px"><small>GAJI BERSIH</small><div id="mpNetPay" style="font-size:20px;font-weight:900;color:#047857">Rp0</div></div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+      <button type="button" onclick="mpSendWA()" style="background:#16a34a;color:#fff;border:0;border-radius:8px;padding:10px 13px;font-weight:700">Kirim Rekap WA</button>
+      <button type="button" onclick="mpResetPeriod()" style="background:#e2e8f0;color:#334155;border:0;border-radius:8px;padding:10px 13px;font-weight:700">Hapus Kunjungan Periode</button>
+    </div>
+  </div>
 
-
-<section id="garansi" class="panel">
- <div class="card">
-  <div class="row"><h2>📘 Buku Garansi & Serah Terima BMA POOLS</h2><span class="muted">Formulir dapat diedit</span></div>
-  <p class="muted">Isi data proyek, pemeriksaan akhir, masa garansi, dan pihak yang menandatangani. Simpan untuk menyimpan data pada perangkat ini.</p>
-  <div class="actions no-print">
-   <button class="btn green" type="button" onclick="bmaGaransiSave()">💾 Simpan Data</button>
-   <button class="btn secondary" type="button" onclick="bmaGaransiLoad()">Muat Data Tersimpan</button>
-   <button class="btn secondary" type="button" onclick="bmaGaransiNew()">Formulir Baru</button>
-   <button class="btn" type="button" onclick="bmaGaransiPrint()">🖨️ Cetak / Simpan PDF</button>
-  </div>
- </div>
- <div id="bmaGaransiPrintArea">
-  <div class="card bma-g-page">
-   <div style="text-align:center;border-bottom:2px solid #087db8;padding-bottom:12px;margin-bottom:14px">
-    <h1 style="color:#073b68">BMA POOLS</h1><b>KONTRAKTOR KOLAM RENANG • DESIGN & BUILD</b>
-    <h2 style="margin-top:16px">BUKU GARANSI & BERITA ACARA SERAH TERIMA PEKERJAAN</h2>
-   </div>
-   <div class="grid">
-    <div class="field"><label>Nomor Dokumen</label><input id="bmaNomor" placeholder="BMA/BAST/........"></div>
-    <div class="field"><label>Tanggal Serah Terima</label><input id="bmaTglSerah" type="date"></div>
-    <div class="field"><label>Nama Customer</label><input id="bmaCustomer"></div>
-    <div class="field"><label>Nomor WhatsApp Customer</label><input id="bmaWaCustomer"></div>
-    <div class="field full"><label>Alamat Customer</label><textarea id="bmaAlamatCustomer"></textarea></div>
-    <div class="field full"><label>Lokasi Proyek</label><textarea id="bmaLokasi"></textarea></div>
-    <div class="field"><label>Ukuran Kolam</label><input id="bmaUkuran" placeholder="Panjang × lebar"></div>
-    <div class="field"><label>Kedalaman Kolam</label><input id="bmaKedalaman"></div>
-    <div class="field"><label>Volume Air</label><input id="bmaVolume"></div>
-    <div class="field"><label>Jenis Kolam</label><input id="bmaJenisKolam"></div>
-    <div class="field"><label>Jenis Finishing</label><input id="bmaFinishing"></div>
-    <div class="field"><label>Sistem Sirkulasi</label><input id="bmaSirkulasi"></div>
-    <div class="field"><label>Masa Garansi (sesuai kesepakatan)</label><input id="bmaMasaGaransi" placeholder="Contoh: 12 bulan / 5 tahun"></div>
-    <div class="field"><label>Tanggal Mulai Garansi</label><input id="bmaMulaiGaransi" type="date"></div>
-    <div class="field"><label>Tanggal Berakhir Garansi</label><input id="bmaAkhirGaransi" type="date"></div>
-   </div>
-  </div>
-  <div class="card bma-g-page">
-   <h2>BAGIAN II – BERITA ACARA SERAH TERIMA PEKERJAAN</h2>
-   <p>Telah dilakukan serah terima pekerjaan pembuatan kolam renang antara pemilik proyek dan kontraktor BMA POOLS. Kedua belah pihak menyatakan pekerjaan diselesaikan berdasarkan lingkup pekerjaan dan kesepakatan yang berlaku.</p>
-   <div class="field"><label>Lingkup Pekerjaan yang Diserahterimakan</label><textarea id="bmaLingkup" rows="6">Pekerjaan konstruksi kolam renang.\nPekerjaan waterproofing.\nPekerjaan finishing kolam renang.\nInstalasi pemipaan dan sirkulasi.\nInstalasi pompa dan filter.\nInstalasi fitting kolam renang.\nInstalasi lampu (apabila termasuk pekerjaan).\nPengujian kebocoran dan sistem sirkulasi.\nPengisian dan penjernihan air.</textarea></div>
-   <div class="field"><label>Hasil Pemeriksaan</label><select id="bmaHasil"><option>Pekerjaan diterima dengan baik</option><option>Diterima dengan catatan perbaikan</option><option>Belum dapat diterima</option></select></div>
-   <div class="field"><label>Catatan Pemeriksaan</label><textarea id="bmaCatatanSerah"></textarea></div>
-   <p>Dengan ditandatanganinya berita acara ini, kedua belah pihak menyatakan pekerjaan telah diserahterimakan sesuai lingkup pekerjaan dan kesepakatan.</p>
-  </div>
-  <div class="card bma-g-page">
-   <h2>BAGIAN III – SURAT JAMINAN / GARANSI</h2>
-   <p>BMA POOLS memberikan jaminan pekerjaan kepada pemilik proyek dengan masa garansi sesuai kesepakatan tertulis dan terhitung sejak tanggal berita acara serah terima ditandatangani.</p>
-   <div class="field"><label>Cakupan Garansi</label><textarea id="bmaCakupan" rows="6">1. Kebocoran struktur atau lapisan waterproofing akibat kegagalan pekerjaan kontraktor.\n2. Kerusakan instalasi pemipaan akibat kesalahan pemasangan.\n3. Kerusakan sistem sirkulasi akibat kesalahan instalasi.\n4. Kerusakan hasil finishing akibat kesalahan pelaksanaan.\n5. Kerusakan lain yang terbukti menjadi tanggung jawab kontraktor sesuai kontrak.</textarea></div>
-   <div class="field"><label>Pengecualian Garansi</label><textarea id="bmaPengecualian" rows="7">1. Bencana alam atau kejadian di luar kendali kontraktor.\n2. Pergerakan atau penurunan tanah akibat kondisi struktur tanah.\n3. Perubahan atau renovasi oleh pihak lain tanpa persetujuan kontraktor.\n4. Kelalaian atau penggunaan yang tidak sesuai petunjuk.\n5. Penggunaan bahan kimia berlebihan atau tidak sesuai ketentuan.\n6. Kerusakan peralatan akibat pemakaian yang tidak sesuai petunjuk produsen.\n7. Kurangnya perawatan rutin.\n8. Usia pakai normal atau keausan komponen.</textarea></div>
-   <div class="field"><label>Prosedur Klaim Garansi</label><textarea id="bmaProsedur">Pemilik proyek dapat menghubungi BMA POOLS melalui WhatsApp dengan menyampaikan nama pemilik proyek, alamat lokasi kolam renang, foto atau video kerusakan, serta penjelasan kendala. BMA POOLS akan melakukan pemeriksaan untuk menentukan penyebab kerusakan dan tindak lanjut sesuai ketentuan garansi.</textarea></div>
-   <div class="field"><label>Ketentuan Tambahan</label><textarea id="bmaKetentuan">Garansi berlaku untuk pekerjaan yang tercantum dalam dokumen kesepakatan. Garansi tidak dapat dialihkan tanpa persetujuan tertulis kontraktor. Perbaikan akibat kesalahan pekerjaan yang termasuk cakupan garansi tidak dikenakan biaya. Perbaikan di luar cakupan garansi akan dibicarakan dan disepakati terlebih dahulu.</textarea></div>
-  </div>
-  <div class="card bma-g-page">
-   <h2>BAGIAN IV – BERITA ACARA PENGUJIAN DAN OPERASIONAL</h2>
-   <p>Pemeriksaan akhir dilakukan bersama dan hasilnya dicatat di bawah ini.</p>
-   <div class="grid">
-    <div class="field"><label>Kondisi Fisik Kolam</label><input id="bmaFisik"></div><div class="field"><label>Pemeriksaan Kebocoran</label><input id="bmaBocor"></div>
-    <div class="field"><label>Pompa Kolam Renang</label><input id="bmaPompa"></div><div class="field"><label>Filter Kolam Renang</label><input id="bmaFilter"></div>
-    <div class="field"><label>Instalasi Pemipaan</label><input id="bmaPipa"></div><div class="field"><label>Sistem Sirkulasi</label><input id="bmaSistem"></div>
-    <div class="field"><label>Lampu Kolam Renang</label><input id="bmaLampu"></div><div class="field"><label>Kondisi Kejernihan Air</label><input id="bmaAir"></div>
-    <div class="field full"><label>Catatan Tambahan</label><textarea id="bmaCatatanAkhir"></textarea></div>
-   </div>
-  </div>
-  <div class="card bma-g-page">
-   <h2>BAGIAN V – PENUTUP DAN TANDA TANGAN</h2>
-   <p>Demikian berita acara serah terima dan surat garansi ini dibuat dengan sebenar-benarnya untuk digunakan sebagaimana mestinya. Kedua belah pihak telah membaca dan memahami seluruh ketentuan yang tercantum dalam dokumen ini.</p>
-   <div class="grid" style="margin-top:25px">
-    <div class="field"><b style="text-align:center">PEMILIK PROYEK</b><label>Nama</label><input id="bmaNamaPemilik"><label>Tanggal</label><input id="bmaTglPemilik" type="date"><div style="height:75px"></div><small>Tanda tangan</small></div>
-    <div class="field"><b style="text-align:center">BMA POOLS</b><label>Nama Penanggung Jawab</label><input id="bmaNamaKontraktor"><label>Tanggal</label><input id="bmaTglKontraktor" type="date"><div style="height:75px"></div><small>Tanda tangan & stempel</small></div>
-   </div>
-   <div class="line"></div>
-   <b>INFORMASI KONTAK PERUSAHAAN</b><p>BMA POOLS – KONTRAKTOR KOLAM RENANG<br>Alamat: Jl. H Tholib No. 10, Kota Administrasi Jakarta Selatan, DKI Jakarta 12150, Indonesia.<br>WhatsApp: 0882-0064-47168</p>
-   <p style="text-align:center;margin-top:25px"><b>Terima kasih telah mempercayakan pembangunan kolam renang Anda kepada BMA POOLS.</b><br>BMA POOLS – QUALITY, TRUST & PROFESSIONAL WORK.</p>
-  </div>
- </div>
 </section>
-<style>
-#garansi .bma-g-page{background:#fff;color:#172b3a}#garansi .bma-g-page h2{margin:0 0 12px;color:#073b68}#garansi .bma-g-page p{font-size:13px;line-height:1.65}#garansi .bma-g-page textarea{min-height:75px;white-space:pre-wrap}#garansi .bma-g-page label{margin-top:7px}
-@media print{body.bma-print-garansi{background:#fff!important;padding:0!important}body.bma-print-garansi>*{visibility:hidden!important}body.bma-print-garansi #garansi,body.bma-print-garansi #garansi *{visibility:visible!important}body.bma-print-garansi #garansi{display:block!important;position:absolute!important;left:0!important;top:0!important;width:100%!important}body.bma-print-garansi #garansi .no-print{display:none!important}body.bma-print-garansi #garansi .card{box-shadow:none!important;border:0!important;border-radius:0!important;break-inside:avoid-page;padding:12mm!important;margin:0!important}body.bma-print-garansi #garansi input,body.bma-print-garansi #garansi textarea,body.bma-print-garansi #garansi select{border:0!important;background:transparent!important;padding:2px!important;color:#111!important;appearance:none}body.bma-print-garansi #garansi .actions{display:none!important}}
-</style>
-<script>
-(function(){
- const ids=['bmaNomor','bmaTglSerah','bmaCustomer','bmaWaCustomer','bmaAlamatCustomer','bmaLokasi','bmaUkuran','bmaKedalaman','bmaVolume','bmaJenisKolam','bmaFinishing','bmaSirkulasi','bmaMasaGaransi','bmaMulaiGaransi','bmaAkhirGaransi','bmaLingkup','bmaHasil','bmaCatatanSerah','bmaCakupan','bmaPengecualian','bmaProsedur','bmaKetentuan','bmaFisik','bmaBocor','bmaPompa','bmaFilter','bmaPipa','bmaSistem','bmaLampu','bmaAir','bmaCatatanAkhir','bmaNamaPemilik','bmaTglPemilik','bmaNamaKontraktor','bmaTglKontraktor'];
- window.bmaGaransiSave=function(){let d={};ids.forEach(id=>{let e=document.getElementById(id);if(e)d[id]=e.value});localStorage.setItem('kk_bma_garansi_v1',JSON.stringify(d));alert('Data Buku Garansi BMA POOLS berhasil disimpan di perangkat ini.');};
- window.bmaGaransiLoad=function(){let d={};try{d=JSON.parse(localStorage.getItem('kk_bma_garansi_v1')||'{}')}catch(e){};ids.forEach(id=>{let e=document.getElementById(id);if(e&&d[id]!==undefined)e.value=d[id]});alert('Data tersimpan berhasil dimuat.');};
- window.bmaGaransiNew=function(){if(!confirm('Kosongkan formulir untuk proyek baru? Pastikan data lama sudah disimpan.'))return;ids.forEach(id=>{let e=document.getElementById(id);if(e)e.value=''});};
- window.bmaGaransiPrint=function(){document.body.classList.add('bma-print-garansi');window.print();setTimeout(()=>document.body.classList.remove('bma-print-garansi'),800);};
- document.addEventListener('DOMContentLoaded',()=>{if(localStorage.getItem('kk_bma_garansi_v1'))window.bmaGaransiLoadSilently?.()});
- window.bmaGaransiLoadSilently=function(){let d={};try{d=JSON.parse(localStorage.getItem('kk_bma_garansi_v1')||'{}')}catch(e){};ids.forEach(id=>{let e=document.getElementById(id);if(e&&d[id]!==undefined)e.value=d[id]});};
- window.bmaGaransiLoadSilently();
-})();
-</script>
 
 </main>
 <nav class="tabs bottom-nav no-print" aria-label="Menu navigasi">
@@ -845,7 +801,6 @@ Keterangan:
  <button class="tab" data-tab="calc"><span>🧮</span><span>Kalkulator</span></button>
  <button class="tab" data-tab="matneed"><span>🧱</span><span>Material</span></button>
  <button class="tab" data-tab="finance"><span>💰</span><span>Keuangan</span></button>
- <button class="tab" data-tab="garansi"><span>📘</span><span>Garansi</span></button>
  <button class="tab" id="moreMenuBtn" type="button"><span>☰</span><span>Lainnya</span></button>
 </nav>
 
@@ -857,8 +812,6 @@ Keterangan:
    <button type="button" onclick="closeMoreMenu();switchToTab('gaji')"><span>👷</span><b>Gajihan</b><small>Absensi dan rekap gaji</small></button>
    <button type="button" onclick="closeMoreMenu();switchToTab('matneed')"><span>🧱</span><b>Kebutuhan Material</b><small>Hitung kebutuhan material</small></button>
    <button type="button" onclick="closeMoreMenu();switchToTab('finance')"><span>📋</span><b>Daftar Proyek</b><small>Kelola proyek dan transaksi</small></button>
-   <button type="button" onclick="closeMoreMenu();switchToTab('garansi')"><span>📘</span><b>Buku Garansi BMA POOLS</b><small>Edit data, serah terima & cetak PDF</small></button>
-
   </div>
  </div>
 </div>
@@ -1098,6 +1051,47 @@ Keterangan:
     render();
   </script>
 <script>
+(function(){
+ const KEY='kk_maintenance_payroll_v1';
+ const el=id=>document.getElementById(id);
+ const money=n=>'Rp'+Math.round(Number(n)||0).toLocaleString('id-ID');
+ let store={periods:{}};
+ try{store=JSON.parse(localStorage.getItem(KEY)||'null')||store;}catch(e){}
+ const today=new Date();
+ const month= today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0');
+ if(el('mpPeriod'))el('mpPeriod').value=month;
+ if(el('mpVisitDate'))el('mpVisitDate').value=today.toISOString().slice(0,10);
+ function periodKey(){return el('mpPeriod').value||month;}
+ function periodData(){const k=periodKey();if(!store.periods[k])store.periods[k]={visits:[],deduction:0};return store.periods[k];}
+ function save(){localStorage.setItem(KEY,JSON.stringify(store));}
+ window.mpAddVisit=function(){
+  const date=el('mpVisitDate').value, customer=el('mpCustomer').value.trim(), count=Math.max(1,Number(el('mpVisitCount').value)||1);
+  if(!date||!customer){alert('Isi tanggal dan nama pelanggan/kolam terlebih dahulu.');return;}
+  periodData().visits.push({id:String(Date.now()),date,customer,count});
+  save();el('mpCustomer').value='';el('mpVisitCount').value=1;render();
+ };
+ window.mpDeleteVisit=function(id){periodData().visits=periodData().visits.filter(v=>v.id!==id);save();render();};
+ window.mpResetPeriod=function(){if(!confirm('Hapus seluruh catatan kunjungan pada periode ini?'))return;periodData().visits=[];save();render();};
+ function render(){
+  const d=periodData(), rate=Math.max(0,Number(el('mpRate').value)||0), fixed=Math.max(0,Number(el('mpFixed').value)||0), deduction=Math.max(0,Number(el('mpDeduction').value)||0);
+  d.deduction=deduction;
+  const visits=d.visits.reduce((a,v)=>a+v.count,0), visitPay=visits*rate, net=visitPay+fixed-deduction;
+  el('mpVisitRows').innerHTML=d.visits.map(v=>`<tr><td style="padding:8px;border-bottom:1px solid #e2e8f0">${v.date}</td><td style="padding:8px;border-bottom:1px solid #e2e8f0">${String(v.customer).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}</td><td style="padding:8px;text-align:center;border-bottom:1px solid #e2e8f0">${v.count}</td><td style="padding:8px;border-bottom:1px solid #e2e8f0">${money(v.count*rate)}</td><td style="padding:8px"><button onclick="mpDeleteVisit('${v.id}')" style="border:0;background:#fee2e2;color:#b91c1c;border-radius:6px;padding:5px 8px">Hapus</button></td></tr>`).join('')||'<tr><td colspan="5" style="padding:12px;text-align:center;color:#64748b">Belum ada kunjungan pada periode ini.</td></tr>';
+  el('mpTotalVisits').textContent=visits;el('mpVisitPay').textContent=money(visitPay);el('mpFixedPay').textContent=money(fixed);el('mpDeductTotal').textContent=money(deduction);el('mpNetPay').textContent=money(net);
+  save();
+ }
+ ['mpPeriod','mpRate','mpFixed','mpDeduction','mpTechName'].forEach(id=>el(id).addEventListener('input',render));
+ window.mpSendWA=function(){
+  const d=periodData(), name=el('mpTechName').value||'Teknisi', period=periodKey(), rate=Number(el('mpRate').value)||0, fixed=Number(el('mpFixed').value)||0, cut=Number(el('mpDeduction').value)||0;
+  const count=d.visits.reduce((a,v)=>a+v.count,0), gross=count*rate+fixed, net=gross-cut;
+  const lines=['*REKAP GAJI TEKNISI PERAWATAN KOLAM RENANG*','Teknisi: '+name,'Periode: '+period,'Jumlah kunjungan: '+count,'Upah kunjungan: '+money(count*rate),'Tunjangan tetap: '+money(fixed),'Kasbon/potongan: '+money(cut),'*GAJI BERSIH: '+money(net)+'*','','Daftar pelanggan:'];
+  d.visits.forEach((v,i)=>lines.push((i+1)+'. '+v.date+' - '+v.customer+' ('+v.count+' kunjungan)'));
+  window.open('https://wa.me/?text='+encodeURIComponent(lines.join('\n')),'_blank');
+ };
+ render();
+})();
+</script>
+<script>
 const $=id=>document.getElementById(id);
 const rupiah=n=>'Rp '+Math.round(n||0).toLocaleString('id-ID');
 const CALC_STATE_KEY='ppc_calc_state_v1';
@@ -1201,8 +1195,89 @@ function calc(){
  $('cost').textContent=rupiah(base);$('gain').textContent=rupiah(gain);$('grand').textContent=rupiah(grand);
  $('floor').textContent=floor.toFixed(2)+' m²';$('walls').textContent=walls.toFixed(2)+' m²';$('totalArea').textContent=area.toFixed(2)+' m²';
  window.projectTotals={l,w,d1,d2,dAvg,dimText,circulation,circPct,circCost,area,vol,floor,walls,rate,constructionBase,base,gain,grand,extra,profit};
+ generateCustomerOffer();
 }
 
+function terbilangRupiah(value){
+ let n=Math.floor(Math.max(0,Number(value)||0));
+ if(n===0)return 'Nol Rupiah';
+ const satu=['','Satu','Dua','Tiga','Empat','Lima','Enam','Tujuh','Delapan','Sembilan','Sepuluh','Sebelas'];
+ function bilang(x){
+  if(x<12)return satu[x];
+  if(x<20)return bilang(x-10)+' Belas';
+  if(x<100)return bilang(Math.floor(x/10))+' Puluh'+(x%10?' '+bilang(x%10):'');
+  if(x<200)return 'Seratus'+(x>100?' '+bilang(x-100):'');
+  if(x<1000)return bilang(Math.floor(x/100))+' Ratus'+(x%100?' '+bilang(x%100):'');
+  if(x<2000)return 'Seribu'+(x>1000?' '+bilang(x-1000):'');
+  if(x<1000000)return bilang(Math.floor(x/1000))+' Ribu'+(x%1000?' '+bilang(x%1000):'');
+  if(x<1000000000)return bilang(Math.floor(x/1000000))+' Juta'+(x%1000000?' '+bilang(x%1000000):'');
+  if(x<1000000000000)return bilang(Math.floor(x/1000000000))+' Miliar'+(x%1000000000?' '+bilang(x%1000000000):'');
+  return bilang(Math.floor(x/1000000000000))+' Triliun'+(x%1000000000000?' '+bilang(x%1000000000000):'');
+ }
+ return bilang(n)+' Rupiah';
+}
+function generateCustomerOffer(){
+ const p=window.projectTotals||{};
+ const price=Math.round(Number(p.grand)||0);
+ const customer=($('customer')?.value||'Bapak/Ibu').trim()||'Bapak/Ibu';
+ const dim=p.dimText||'Ukuran mengikuti hasil kalkulator';
+ const circ=p.circulation||$('circulation')?.value||'Sirkulasi Skimmer';
+ const text=`Baik ${customer}, untuk estimasi biaya pembuatan kolam renang dengan spesifikasi yang telah dibahas, harga yang kami tawarkan adalah:
+
+TOTAL INVESTASI: ${rupiah(price)},-
+(${terbilangRupiah(price)})
+
+Ukuran kolam: ${dim}
+Sistem sirkulasi: ${circ}
+
+Harga tersebut sudah ALL IN, termasuk seluruh pekerjaan konstruksi, instalasi, mesin, dan perlengkapan kolam renang hingga siap digunakan.
+
+Fasilitas yang sudah termasuk:
+✅ Penggalian dan pembuangan tanah.
+✅ Pembesian dan pengecoran struktur beton.
+✅ Waterproofing anti bocor.
+✅ Plester dan acian kolam.
+✅ Finishing keramik motif mosaic.
+✅ Sistem sirkulasi ${circ.replace(/^Sirkulasi\s*/i,'').toLowerCase()}.
+✅ Instalasi plumbing kolam renang.
+✅ Mesin pompa dan sand filter merek Hayward.
+✅ Lampu underwater.
+✅ Tangga stainless steel.
+✅ Pengisian air pertama.
+✅ Peralatan maintenance kolam.
+✅ Free water treatment selama 1 bulan.
+
+Estimasi pengerjaan: 1–2 bulan, menyesuaikan kondisi lapangan.
+
+GARANSI:
+- Struktur beton dan kebocoran: 8 tahun.
+- Mesin pompa dan filter: 2 tahun.
+- Garansi lampu LED underwater: 1 tahun.
+
+Dengan harga ${rupiah(price)}, Bapak/Ibu sudah mendapatkan paket pembuatan kolam renang secara menyeluruh hingga siap digunakan.
+
+Kami siap membantu mewujudkan kolam renang impian Bapak/Ibu dengan mengutamakan kualitas konstruksi, kerapian, dan hasil pekerjaan terbaik.
+
+DTN POOLS
+Swimming Pool Specialist Project`;
+ const area=$('customerOfferText');
+ if(area)area.value=text;
+ const status=$('customerOfferStatus');
+ if(status)status.textContent='Pesan diperbarui otomatis dari hasil kalkulator. Silakan periksa dan edit bila diperlukan.';
+}
+function copyCustomerOffer(){
+ const text=$('customerOfferText')?.value||'';
+ if(!text)return;
+ const status=$('customerOfferStatus');
+ const done=()=>{if(status)status.textContent='Pesan berhasil disalin. Silakan tempel ke WhatsApp customer.';};
+ if(navigator.clipboard?.writeText){navigator.clipboard.writeText(text).then(done).catch(()=>{ $('customerOfferText').select();document.execCommand('copy');done();});}
+ else{$('customerOfferText').select();document.execCommand('copy');done();}
+}
+function sendCustomerOfferWA(){
+ const text=$('customerOfferText')?.value||'';
+ if(!text)return;
+ window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
+}
 function renderProjects(){
  const el=$('savedMsg');
  if(!el)return;
@@ -2263,7 +2338,6 @@ tampilkanLogin();
 
 <!-- FITUR TAMBAHAN: DUKUNG PENGEMBANGAN / DONASI -->
 <style>
-#btnDukungApp{position:fixed;right:16px;bottom:16px;z-index:9990;border:0;border-radius:999px;padding:12px 16px;background:linear-gradient(135deg,#16a34a,#059669);color:#fff;font-weight:800;font-size:13px;box-shadow:0 10px 25px rgba(0,0,0,.22);cursor:pointer;display:flex;align-items:center;gap:7px}
 #modalDukungApp{position:fixed;inset:0;background:rgba(15,23,42,.74);z-index:9998;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(4px)}
 #modalDukungApp .duk-box{width:min(450px,100%);max-height:92vh;overflow:auto;background:#fff;color:#0f172a;border-radius:22px;padding:22px;box-shadow:0 25px 70px rgba(0,0,0,.35);position:relative;text-align:center}
 #modalDukungApp .duk-close{position:absolute;right:12px;top:10px;width:36px;height:36px;border:0;border-radius:50%;background:#f1f5f9;font-size:22px;cursor:pointer;color:#334155}
@@ -2281,7 +2355,7 @@ tampilkanLogin();
 @media(max-width:600px){#btnDukungApp{right:10px;bottom:10px;font-size:12px;padding:10px 13px}#modalDukungApp{padding:10px}#modalDukungApp .duk-box{padding:20px 15px}}
 </style>
 
-<button id="btnDukungApp" type="button" onclick="bukaDukunganApp()">❤️ Dukung Aplikasi</button>
+
 
 <div id="modalDukungApp" onclick="if(event.target===this)tutupDukunganApp()">
   <div class="duk-box">

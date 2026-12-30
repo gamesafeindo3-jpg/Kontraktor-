@@ -37,6 +37,34 @@ button{cursor:pointer}.btn{border:0;border-radius:11px;padding:12px 14px;font-we
 .history-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
 
+
+/* Formulir data proyek yang lebih rapi dan responsif */
+.project-data-card{padding:0;overflow:hidden}
+.project-data-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:19px 18px 17px;background:linear-gradient(135deg,#f0f8fd,#fff);border-bottom:1px solid var(--line)}
+.project-data-head h2{font-size:19px;margin:4px 0 5px;color:var(--navy)}
+.project-data-head p{font-size:12px;line-height:1.55;color:var(--muted);margin:0;max-width:520px}
+.project-kicker{font-size:10px;letter-spacing:1.3px;font-weight:900;color:var(--blue)}
+.project-head-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#dff1fb;font-size:21px;flex-shrink:0}
+.project-data-card>.project-section-title,.project-data-card>.grid,.project-data-card>.dimension-panel,.project-data-card>.field,.project-data-card>.project-depth-note,.project-data-card>.project-form-foot{margin-left:18px;margin-right:18px}
+.project-section-title{display:flex;align-items:center;gap:10px;margin-top:18px;margin-bottom:12px}
+.project-section-title>span{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:#e7f4fb;color:var(--blue);font-size:11px;font-weight:900;flex-shrink:0}
+.project-section-title b{display:block;font-size:13px;color:var(--navy)}
+.project-section-title small{display:block;font-size:11px;color:var(--muted);margin-top:1px}
+.project-data-card .project-form-grid{margin-top:0;gap:10px}
+.project-data-card input{background:#fff;border-color:#d6e3ec;border-radius:11px;min-height:45px}
+.project-data-card input:focus{box-shadow:0 0 0 3px #087db815}
+.project-divider{height:1px;background:var(--line);margin:17px 18px 0}
+.dimension-panel{padding:13px;border:1px solid #d8e9f4;background:#f7fbfe;border-radius:13px}
+.dimension-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dimension-hint{margin-top:10px;padding-top:9px;border-top:1px dashed #d2e3ee;font-size:11px;color:var(--muted)}
+.dimension-hint b{color:var(--navy);font-variant-numeric:tabular-nums}
+.project-depth-seg{grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+.project-depth-seg button{min-height:42px}
+.project-depth-fields{margin-top:11px!important}
+.project-depth-note{margin-top:10px;margin-bottom:0}
+.project-form-foot{margin-top:16px;margin-bottom:18px;padding:11px 12px;border-radius:10px;background:#eef8f4;color:#28694e;font-size:11px;line-height:1.5}
+@media(max-width:480px){.project-data-head{padding:16px 14px}.project-data-card>.project-section-title,.project-data-card>.grid,.project-data-card>.dimension-panel,.project-data-card>.field,.project-data-card>.project-depth-note,.project-data-card>.project-form-foot{margin-left:14px;margin-right:14px}.project-divider{margin-left:14px;margin-right:14px}.project-depth-seg{gap:5px}.project-depth-seg button{font-size:10px;padding:9px 4px}.dimension-fields{gap:8px}}
+
 /* ===== Styling Modul Kebutuhan Material Konstruksi ===== */
 .mat-banner{background:linear-gradient(135deg,#073b68,#087db8);color:#fff;border-radius:15px;padding:14px 16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
 .mat-banner small{opacity:.82;display:block;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
@@ -490,39 +518,41 @@ jyQk9yVWEbDuFB3sq33Y6tUTTktRh3KHcqjIbNuVAEHkrb4yPDYX9yiYS72gPgpDXAhLEHPRV0GQHWdu
 
  <!-- TAB 1: KALKULATOR -->
  <section id="calc" class="panel">
-  <div class="card">
-   <h2>1. Data proyek</h2>
-   <div class="grid">
-    <div class="field full"><label>Nama pelanggan / proyek</label><input id="customer" placeholder="Contoh: Bapak Andi - Private Pool"></div>
-    <div class="field"><label>Panjang (meter)</label><input id="length" type="number" min="0" step=".1" value="9"></div>
-    <div class="field"><label>Lebar (meter)</label><input id="width" type="number" min="0" step=".1" value="4"></div>
-    <div class="field full">
-     <label>Bentuk kedalaman lantai</label>
-     <div class="seg" role="group" aria-label="Bentuk kedalaman lantai">
-      <button type="button" id="modeFlat" class="active" onclick="setDepthMode('flat')">Kedalaman rata</button>
-      <button type="button" id="modeSlope" onclick="setDepthMode('slope')">Landai / miring</button>
-      <button type="button" id="modeStep" onclick="setDepthMode('step')">Bertingkat / 2 zona</button>
-     </div>
-    </div>
-    <div class="field full" id="flatDepthWrap">
-     <label>Kedalaman (meter)</label>
-     <input id="depth" type="number" min="0" step=".1" value="1.5">
-    </div>
-    <div class="field" id="shallowWrap" style="display:none">
-     <label>Kedalaman dangkal (meter)</label>
-     <input id="depthShallow" type="number" min="0" step=".1" value="0.8">
-    </div>
-    <div class="field" id="deepWrap" style="display:none">
-     <label>Kedalaman dalam (meter)</label>
-     <input id="depthDeep" type="number" min="0" step=".1" value="1.5">
-    </div>
-    <div class="field full" id="stepLengthWrap" style="display:none">
-     <label>Panjang zona dangkal (meter)</label>
-     <input id="shallowLength" type="number" min="0" step=".1" value="3">
-    </div>
-    <div class="field full"><label>Harga konstruksi / m² (Rp)</label><input id="rate" type="number" min="0" step="10000" value="2500000"></div>
+  <div class="card project-data-card">
+   <div class="project-data-head"><div><span class="project-kicker">FORMULIR PERHITUNGAN</span><h2>Data Proyek & Customer</h2><p>Lengkapi identitas pelanggan dan spesifikasi kolam. Data ini menjadi acuan kalkulasi serta dokumen RAB.</p></div><span class="project-head-icon">📋</span></div>
+   <div class="project-section-title"><span>01</span><div><b>Identitas Customer</b><small>Informasi pemilik dan lokasi pekerjaan</small></div></div>
+   <div class="grid project-form-grid">
+    <div class="field full"><label for="customer">Nama customer / pemilik proyek</label><input id="customer" placeholder="Contoh: Bapak Andi" autocomplete="name"></div>
+    <div class="field full"><label for="projectLocation">Alamat / lokasi proyek</label><input id="projectLocation" placeholder="Contoh: Jl. Melati, Jakarta Selatan" autocomplete="street-address"></div>
    </div>
-   <p class="muted" id="depthNote">Luas konstruksi dihitung dari lantai + empat sisi dinding kolam.</p>
+   <div class="project-divider"></div>
+   <div class="project-section-title"><span>02</span><div><b>Ukuran Kolam Renang</b><small>Masukkan dimensi dalam satuan meter</small></div></div>
+   <div class="dimension-panel">
+    <div class="dimension-fields">
+     <div class="field"><label for="length">Panjang (m)</label><input id="length" type="number" min="0" step=".1" value="9" inputmode="decimal"></div>
+     <div class="field"><label for="width">Lebar (m)</label><input id="width" type="number" min="0" step=".1" value="4" inputmode="decimal"></div>
+    </div>
+    <div class="dimension-hint">📐 Ukuran kolam: <b id="projectDimensionPreview">9 × 4 meter</b></div>
+   </div>
+   <div class="project-section-title" style="margin-top:18px"><span>03</span><div><b>Bentuk & Kedalaman Lantai</b><small>Pilih bentuk dasar kolam sesuai desain</small></div></div>
+   <div class="field full">
+    <div class="seg project-depth-seg" role="group" aria-label="Bentuk kedalaman lantai">
+     <button type="button" id="modeFlat" class="active" onclick="setDepthMode('flat')">Rata</button>
+     <button type="button" id="modeSlope" onclick="setDepthMode('slope')">Landai / miring</button>
+     <button type="button" id="modeStep" onclick="setDepthMode('step')">Bertingkat / 2 zona</button>
+    </div>
+   </div>
+   <div class="grid project-form-grid project-depth-fields">
+    <div class="field full" id="flatDepthWrap"><label for="depth">Kedalaman kolam (m)</label><input id="depth" type="number" min="0" step=".1" value="1.5" inputmode="decimal"></div>
+    <div class="field" id="shallowWrap" style="display:none"><label for="depthShallow">Kedalaman dangkal (m)</label><input id="depthShallow" type="number" min="0" step=".1" value="0.8" inputmode="decimal"></div>
+    <div class="field" id="deepWrap" style="display:none"><label for="depthDeep">Kedalaman dalam (m)</label><input id="depthDeep" type="number" min="0" step=".1" value="1.5" inputmode="decimal"></div>
+    <div class="field full" id="stepLengthWrap" style="display:none"><label for="shallowLength">Panjang zona dangkal (m)</label><input id="shallowLength" type="number" min="0" step=".1" value="3" inputmode="decimal"></div>
+   </div>
+   <p class="muted project-depth-note" id="depthNote">Luas konstruksi dihitung dari lantai + empat sisi dinding kolam.</p>
+   <div class="project-divider"></div>
+   <div class="project-section-title"><span>04</span><div><b>Dasar Harga Konstruksi</b><small>Harga acuan untuk menghitung estimasi proyek</small></div></div>
+   <div class="field"><label for="rate">Harga konstruksi per m² (Rp)</label><input id="rate" type="number" min="0" step="10000" value="2500000" inputmode="numeric"></div>
+   <div class="project-form-foot">Data ukuran dan harga akan digunakan untuk menghitung volume, kebutuhan material, estimasi biaya, dan RAB.</div>
   </div>
   <div class="card">
    <h2>2. Sistem sirkulasi kolam renang</h2>
@@ -553,6 +583,12 @@ jyQk9yVWEbDuFB3sq33Y6tUTTktRh3KHcqjIbNuVAEHkrb4yPDYX9yiYS72gPgpDXAhLEHPRV0GQHWdu
     <div class="stat"><small>Modal dasar</small><b id="cost">Rp 0</b></div>
     <div class="stat"><small>Estimasi keuntungan</small><b id="gain">Rp 0</b></div>
    </div>
+  </div>
+  <div class="card no-print" id="sendCalcToRabCard">
+   <h2>📄 Masukkan hasil kalkulator ke RAB</h2>
+   <p class="muted">Nama customer, lokasi, ukuran kolam, luas, volume air, sistem sirkulasi, dan estimasi harga akan dikirim ke dokumen RAB.</p>
+   <button type="button" class="btn" onclick="kkSendCalcToRab()">Kirim Otomatis ke RAB</button>
+   <p class="muted" id="calcRabStatus">Isi data proyek dan hitung terlebih dahulu, lalu kirim ke RAB.</p>
   </div>
   <div class="card">
    <h2>Rincian luas & biaya</h2>
@@ -920,6 +956,37 @@ function downloadHTML(){
  const a=document.createElement(&#x27;a&#x27;);a.href=URL.createObjectURL(blob);a.download=&#x27;RAB_PRESISI_QUALITY_POOL_EDITABLE.html&#x27;;a.click();URL.revokeObjectURL(a.href);
 }
 function resetNotice(){alert(&#x27;Klik teks untuk mengedit. Ubah angka pada kolom harga/jumlah untuk memperbarui subtotal dan total. Gunakan + Tambah baris untuk menambah item, × untuk menghapus. Download HTML hasil edit untuk menyimpan perubahan; Cetak / Simpan PDF untuk membuat PDF.&#x27;);}
+
+// Terima hasil kalkulator utama KK dan susun volume pekerjaan ke lembar RAB.
+window.addEventListener(&#x27;message&#x27;,function(event){
+ const msg=event.data;
+ if(!msg || msg.type!==&#x27;KK_CALC_TO_RAB&#x27; || !msg.data)return;
+ const d=msg.data, m=d.material||{};
+ const meta=document.querySelectorAll(&#x27;.meta input&#x27;);
+ const values=[`${d.length} m × ${d.width} m`,d.depth,d.floor,d.walls,d.area,d.finish||&#x27;Finishing ditentukan customer&#x27;,d.system,&#x27;Plumbing sesuai kebutuhan&#x27;];
+ values.forEach((v,i)=&gt;{if(meta[i])meta[i].value=v;});
+ const title=document.querySelector(&#x27;main h2&#x27;) || document.querySelector(&#x27;h2&#x27;);
+ if(title)title.innerHTML=&#x27;RENCANA ANGGARAN BIAYA (RAB)&lt;br&gt;PEKERJAAN KOLAM RENANG&#x27;+(d.customer?&#x27; — &#x27;+String(d.customer).replace(/[&amp;&lt;&gt;&quot;&#x27;]/g,&#x27;&#x27;):&#x27;&#x27;);
+ let basis=document.querySelector(&#x27;.basis&#x27;);
+ if(basis)basis.innerHTML=&#x27;&lt;b&gt;Data proyek:&lt;/b&gt; Customer: &#x27;+String(d.customer||&#x27;-&#x27;).replace(/[&amp;&lt;&gt;&quot;&#x27;]/g,&#x27;&#x27;)+&#x27; | Lokasi: &#x27;+String(d.location||&#x27;-&#x27;).replace(/[&amp;&lt;&gt;&quot;&#x27;]/g,&#x27;&#x27;)+&#x27; | Ukuran: &#x27;+d.length+&#x27; m × &#x27;+d.width+&#x27; m × &#x27;+d.depth+&#x27; | Volume air: &#x27;+d.volume+&#x27; | Luas lantai: &#x27;+d.floor+&#x27; | Luas dinding: &#x27;+d.walls+&#x27; | Total luas finishing: &#x27;+d.area+&#x27;.&#x27;;
+ document.querySelectorAll(&#x27;.cost-section tbody&#x27;).forEach(body=&gt;body.innerHTML=&#x27;&#x27;);
+ const body=document.querySelector(&#x27;.cost-section tbody&#x27;);
+ const rows=[
+  [&#x27;Galian tanah (dimensi luar + ruang kerja)&#x27;,m.excVol,&#x27;m³&#x27;],
+  [&#x27;Pasangan bata/hebel begesting&#x27;,m.brickVol,&#x27;m³&#x27;],
+  [&#x27;Pembesian beton&#x27;,m.rebarBars,&#x27;batang&#x27;],
+  [&#x27;Pengecoran struktur kolam + lantai kerja&#x27;,m.totalConcVol,&#x27;m³&#x27;],
+  [&#x27;Waterproofing lantai dan dinding kolam&#x27;,d.areaNum,&#x27;m²&#x27;],
+  [&#x27;Finishing lantai dan dinding + waste&#x27;,m.tileAreaGross,&#x27;m²&#x27;],
+  [&#x27;Batu bibir kolam / coping&#x27;,m.copingArea,&#x27;m²&#x27;],
+  [&#x27;Pengisian air kolam&#x27;,m.waterVol,&#x27;m³&#x27;],
+  [&#x27;Instalasi plumbing dan perlengkapan sirkulasi&#x27;,1,&#x27;ls&#x27;],
+  [&#x27;Mesin pompa, filter dan kelistrikan&#x27;,1,&#x27;ls&#x27;],
+  [&#x27;Testing, commissioning dan penjernihan awal&#x27;,1,&#x27;ls&#x27;]
+ ];
+ if(body){rows.forEach((r,i)=&gt;{const q=Number(r[1]);const tr=document.createElement(&#x27;tr&#x27;);tr.innerHTML=&#x27;&lt;td class=&quot;num&quot;&gt;&#x27;+(i+1)+&#x27;&lt;/td&gt;&lt;td&gt;&lt;input class=&quot;desc&quot;&gt;&lt;/td&gt;&lt;td&gt;&lt;input class=&quot;vol&quot;&gt;&lt;/td&gt;&lt;td&gt;&lt;input class=&quot;unit&quot;&gt;&lt;/td&gt;&lt;td class=&quot;money&quot;&gt;&lt;input class=&quot;amount&quot; type=&quot;number&quot; min=&quot;0&quot; step=&quot;1000&quot; value=&quot;0&quot;&gt;&lt;/td&gt;&lt;td class=&quot;money line-total&quot;&gt;0&lt;/td&gt;&lt;td class=&quot;act&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;remove&quot; title=&quot;Hapus baris&quot;&gt;×&lt;/button&gt;&lt;/td&gt;&#x27;;tr.querySelector(&#x27;.desc&#x27;).value=r[0];tr.querySelector(&#x27;.vol&#x27;).value=Number.isFinite(q)?q.toFixed(2).replace(&#x27;.&#x27;,&#x27;,&#x27;):String(r[1]??&#x27;-&#x27;);tr.querySelector(&#x27;.unit&#x27;).value=r[2];body.appendChild(tr);});}
+ recalc();
+});
 recalc();
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
  </div>
@@ -2351,6 +2418,36 @@ function rabLoadData(){
  }catch(e){}
 }
 
+
+// ===== Sinkronisasi Kalkulator ke Dokumen RAB =====
+function kkSendCalcToRab(){
+ const frame=document.getElementById('presisiRabFrame');
+ if(!frame || !frame.contentWindow){alert('Dokumen RAB belum siap. Buka menu RAB lalu coba lagi.');return;}
+ const l=num('length'), w=num('width');
+ let depthLabel='';
+ if(depthMode==='slope') depthLabel=num('depthShallow')+'–'+num('depthDeep')+' m (landai)';
+ else if(depthMode==='step') depthLabel=num('depthShallow')+' & '+num('depthDeep')+' m (bertingkat)';
+ else depthLabel=num('depth')+' m';
+ const customerName=String($('customer')?.value||'').trim();
+ const location=String($('projectLocation')?.value||'').trim();
+ const system=String($('circulation')?.value||'').replace(/^Sirkulasi\s*/i,'');
+ const data={
+  customer:customerName, location,
+  length:l, width:w, depth:depthLabel,
+  floor:String($('floor')?.textContent||'0 m²'),
+  walls:String($('walls')?.textContent||'0 m²'),
+  area:String($('area')?.textContent||'0 m²'),
+  volume:String($('volume')?.textContent||'0 m³'),
+  total:Number(String($('grand')?.textContent||'').replace(/[^\d]/g,''))||0,
+  system, rate:num('rate'), profit:num('profit'), extra:num('extra'), areaNum:(window.projectTotals?.area||0), finish:'Finishing mengikuti pilihan RAB', material:(window.materialNeedsData||{})
+ };
+ frame.contentWindow.postMessage({type:'KK_CALC_TO_RAB',data},'*');
+ const status=$('calcRabStatus');
+ if(status)status.textContent='Data dikirim ke RAB. Buka menu RAB untuk memeriksa dan mengedit dokumen.';
+
+ if(typeof switchToTab==='function')switchToTab('rab');
+}
+
 // Inisialisasi Semua Modul
 loadCalcState();
 loadMatParams();
@@ -2426,6 +2523,9 @@ function kkCrmRender(){let all=kkCrmLoad(),q=($('kkCrmSearch')?.value||'').toLow
 document.addEventListener('DOMContentLoaded',kkCrmRender);
 </script>
 <script>
+
+function kkUpdateProjectDimensionPreview(){const l=Number(document.getElementById('length')?.value)||0,w=Number(document.getElementById('width')?.value)||0;const el=document.getElementById('projectDimensionPreview');if(el)el.textContent=`${String(l).replace('.',',')} × ${String(w).replace('.',',')} meter`;}
+
 // ===== Dashboard & Manajemen Proyek =====
 const KK_PROJECT_KEY='kk_project_manager_v1';
 function kkProjectsLoad(){try{const x=JSON.parse(localStorage.getItem(KK_PROJECT_KEY)||'[]');return Array.isArray(x)?x:[]}catch(e){return []}}
@@ -2457,6 +2557,7 @@ function kkDashRefresh(){
  const al=$('kkDashAlerts'); const items=[]; if(receivable>0)items.push(`<div class="dash-alert-item"><div class="dash-alert-icon">⚠️</div><div>Perkiraan tagihan yang belum masuk: <b>${kkMoney(receivable)}</b></div></div>`); if(d.out>d.inc&&d.inc>0)items.push(`<div class="dash-alert-item"><div class="dash-alert-icon">📉</div><div>Pengeluaran lebih besar dari pemasukan. Cek laporan proyek.</div></div>`); if(!items.length)items.push(`<div class="dash-alert-item"><div class="dash-alert-icon ok">✅</div><div>Tidak ada peringatan penting saat ini.</div></div>`); al.innerHTML=items.join('');
 }
 
+document.getElementById('length')?.addEventListener('input',kkUpdateProjectDimensionPreview);document.getElementById('width')?.addEventListener('input',kkUpdateProjectDimensionPreview);kkUpdateProjectDimensionPreview();
 kkRenderProjects();kkDashRefresh();
 </script>
 <!-- MULAI KODE KONTAK DEVELOPER -->
@@ -2486,160 +2587,7 @@ kkRenderProjects();kkDashRefresh();
   })();
 </script>
 <!-- SELESAI KODE KONTAK DEVELOPER -->
- <!-- MULAI LOGIN USERNAME + PASSWORD + EXPIRED -->
-<style>
-#layarLogin{
-  position:fixed;inset:0;background:#0f172a;z-index:99999;
-  display:flex;align-items:center;justify-content:center;padding:20px;
-  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
-}
-.login-box{
-  background:#fff;padding:26px 22px;border-radius:18px;width:100%;
-  max-width:360px;box-shadow:0 20px 50px rgba(0,0,0,.28);text-align:center;
-}
-.login-logo{
-  width:58px;height:58px;border-radius:14px;
-  margin:0 auto 10px;display:flex;align-items:center;justify-content:center;
-  border:1px solid #e2e8f0;background:#2563eb;color:#fff;
-  font-size:18px;font-weight:900;letter-spacing:.5px;
-}
-.login-title{margin:0;color:#0f172a;font-size:21px;font-weight:900}
-.login-sub{margin:5px 0 18px;color:#64748b;font-size:13px}
-.login-input{
-  width:100%;box-sizing:border-box;padding:12px 13px;font-size:15px;
-  border:1px solid #cbd5e1;border-radius:10px;margin-bottom:10px;
-  outline:none;background:#f8fafc;
-}
-.login-input:focus{border-color:#2563eb;background:#fff}
-.login-btn{
-  width:100%;background:#2563eb;color:#fff;border:0;padding:13px;
-  font-size:15px;font-weight:800;border-radius:10px;cursor:pointer;
-}
-.login-btn:active{transform:scale(.99)}
-.login-error{color:#dc2626;font-size:13px;margin:12px 0 0;display:none}
-.login-info{color:#64748b;font-size:11px;margin:14px 0 0;line-height:1.5}
-</style>
-
-<div id="layarLogin">
-  <div class="login-box">
-    <div class="login-logo" aria-hidden="true">KK</div>
-    <h2 class="login-title">KK Kontraktor</h2>
-    <p id="infoLogin" class="login-sub">Silakan masuk untuk menggunakan aplikasi</p>
-
-    <input id="userInput" class="login-input" type="text"
-           placeholder="Nama pengguna" autocomplete="username">
-
-    <input id="passInput" class="login-input" type="password"
-           placeholder="Password" autocomplete="current-password"
-           onkeydown="if(event.key==='Enter')loginKK()">
-
-    <button class="login-btn" onclick="loginKK()">Masuk</button>
-
-    <p id="pesanSalah" class="login-error"></p>
-    <p class="login-info">Setiap pengguna dapat memiliki password dan tanggal expired yang berbeda.</p>
-    <button type="button" onclick="bukaDukunganApp()" style="margin-top:12px;width:100%;border:1px solid #bbf7d0;background:#ecfdf5;color:#166534;padding:10px;border-radius:10px;font-weight:800;cursor:pointer;">❤️ Dukung Pengembangan</button>
-  </div>
-</div>
-
-<script>
-/*
-  ============================================================
-  PENGATURAN AKUN
-  ============================================================
-  Setiap kali halaman/aplikasi dibuka, login akan diminta lagi.
-  Password setiap pengguna bisa berbeda dan memiliki tanggal expired.
-
-  GANTI bagian ini untuk membuat/mengubah akun.
-*/
-const AKUN_LOGIN = {
-  "admin": {
-    password: "Admin123",
-    expired: "2027-12-31"
-  },
-
-  "user1": {
-    password: "User123",
-    expired: "2026-12-31"
-  },
-
-  "user2": {
-    password: "User456",
-    expired: "2027-01-31"
-  }
-};
-
-const layarLogin = document.getElementById("layarLogin");
-const pesanLogin = document.getElementById("pesanSalah");
-const infoLogin = document.getElementById("infoLogin");
-
-function batasExpired(tanggal){
-  return new Date(tanggal + "T23:59:59").getTime();
-}
-
-function tampilError(teks){
-  pesanLogin.textContent = teks;
-  pesanLogin.style.display = "block";
-}
-
-function masukKeAplikasi(){
-  layarLogin.style.display = "none";
-}
-
-function tampilkanLogin(){
-  // Tidak menggunakan localStorage/sessionStorage: setiap membuka halaman harus login lagi.
-  layarLogin.style.display = "flex";
-  document.getElementById("userInput").value = "";
-  document.getElementById("passInput").value = "";
-  pesanLogin.style.display = "none";
-  infoLogin.textContent = "Silakan masuk untuk menggunakan aplikasi";
-}
-
-function keluarLogin(){
-  tampilkanLogin();
-}
-
-function loginKK(){
-  const username = document.getElementById("userInput").value.trim().toLowerCase();
-  const password = document.getElementById("passInput").value;
-
-  pesanLogin.style.display = "none";
-
-  if(!username || !password){
-    tampilError("Nama pengguna dan password wajib diisi.");
-    return;
-  }
-
-  const akun = AKUN_LOGIN[username];
-
-  if(!akun){
-    tampilError("Nama pengguna tidak ditemukan.");
-    return;
-  }
-
-  if(password !== akun.password){
-    tampilError("Password salah.");
-    return;
-  }
-
-  if(Date.now() > batasExpired(akun.expired)){
-    tampilError("Password sudah expired pada " + akun.expired + ".");
-    return;
-  }
-
-  /*
-    TIDAK menyimpan status login di localStorage.
-    Jadi saat aplikasi/halaman dibuka kembali, password selalu diminta lagi.
-  */
-  masukKeAplikasi();
-}
-
-/*
-  Jangan pernah memulihkan login dari localStorage.
-  Setiap pembukaan halaman harus melalui login.
-*/
-tampilkanLogin();
-</script>
-<!-- SELESAI LOGIN USERNAME + PASSWORD + EXPIRED -->
+ <!-- LOGIN DIHAPUS: aplikasi langsung terbuka tanpa username/password -->
  
 
 <!-- FITUR TAMBAHAN: DUKUNG PENGEMBANGAN / DONASI -->

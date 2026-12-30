@@ -1778,26 +1778,36 @@ function calcMaterialNeeds(){
  const excD=dAvg+bottomOffset;
  const excVol=excL*excW*excD;
 
- // 2. Kebutuhan Batu Bata / Hebel Begesting (m3)
- const brickPerim=2*(l+2*tWall+tBrick)+2*(w+2*tWall+tBrick);
- const brickHeight=dAvg+tFloor;
- const brickArea=brickPerim*brickHeight;
- const brickVol=brickArea*tBrick*1.05; // +5% cadangan potong
- const hebelPieces=Math.ceil(brickArea/(0.6*0.2)*1.05); // hebel standar 60x20x10 cm
- const redBricks=Math.ceil(brickArea*70*1.05); // standar ~70 bata merah per m2 pasangan 1/2 bata
-
- // 3. Kebutuhan Besi Beton (batang standar 12m)
+ // Luas permukaan aktual mengikuti mode dasar kolam (termasuk kemiringan/undakan).
  const pTotals=window.projectTotals||{floor:l*w,walls:2*(l+w)*dAvg,area:l*w+2*(l+w)*dAvg,vol:l*w*dAvg,dimText:`${l} × ${w} × ${dAvg} m`};
  const netArea=pTotals.area;
+ const floorSurface=pTotals.floor;
+
+ // 2. Kebutuhan pasangan bata/hebel bekisting: luas dinding luar estimasi.
+ const outerPerim=2*((l+2*tWall+tBrick)+(w+2*tWall+tBrick));
+ const brickHeight=dAvg+tFloor;
+ const brickArea=outerPerim*brickHeight;
+ const brickVol=brickArea*tBrick*1.05; // cadangan potongan 5%
+ const hebelPieces=Math.ceil(brickArea/(0.6*0.2)*1.05);
+ const redBricks=Math.ceil(brickArea*70*1.05);
+
+ // 3. Besi beton: estimasi dua arah pada seluruh bidang, semua lapisan + overlap.
  const totalRebarMeters=netArea*(2/rebarSpace)*rebarLayers*1.12;
  const rebarBars=Math.ceil(totalRebarMeters/rebarLen);
 
- // 4. Kebutuhan Coran Beton (m3)
- const floorConcVol=(l+2*tWall)*(w+2*tWall)*tFloor;
- const wallConcPerim=2*(l+tWall)+2*(w+tWall);
- const wallConcVol=wallConcPerim*dAvg*tWall;
+ // 4. Volume beton mengikuti luas bidang aktual. Dinding landai memakai luas trapesium.
+ const floorConcVol=(floorSurface+2*tWall*(l+w)+4*tWall*tWall)*tFloor;
+ let wallConcVol;
+ if(depthMode==='slope'){
+  wallConcVol=(l*(d1+d2)+2*w*dAvg)*tWall;
+ }else if(depthMode==='step'){
+  const ls=Math.min(l,num('shallowLength')), ld=Math.max(0,l-ls);
+  wallConcVol=(2*ls*d1+2*ld*d2+2*w*dAvg+w*Math.abs(d2-d1))*tWall;
+ }else{
+  wallConcVol=(2*l*dAvg+2*w*dAvg)*tWall;
+ }
  const leanConcVol=(l+2*(tWall+tBrick))*(w+2*(tWall+tBrick))*tLean;
- const totalConcVol=(floorConcVol+wallConcVol+leanConcVol)*1.03; // +3% susut/tumpah
+ const totalConcVol=(floorConcVol+wallConcVol+leanConcVol)*1.03; // waste beton 3%
 
  // 5. Kebutuhan Keramik / Mozaik / Batu Alam (m2)
  const tileAreaGross=netArea*(1+tileWastePct/100);

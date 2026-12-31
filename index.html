@@ -846,7 +846,8 @@ main{margin:0 auto 20px!important}
   <div style="display:flex;gap:8px;flex-wrap:wrap">
    <button type="button" id="rabOpt1Btn" onclick="kkShowRabOption(1)">RAB Opsi 1 — Presisi Quality Pool</button>
    <button type="button" id="rabOpt2Btn" onclick="kkShowRabOption(2)">RAB Opsi 2 — Format RAB Klasik</button>
-   <button type="button" id="rabSaveHistoryBtn" class="btn" onclick="rabManualSaveHistory()">💾 Simpan Riwayat RAB</button><div style="font-size:12px;color:#276749;margin:6px 0;width:100%">✓ Draft RAB Opsi 1 &amp; 2 tersimpan otomatis di perangkat dan dipulihkan saat aplikasi dibuka kembali.</div>
+   <button type="button" id="rabOpt3Btn" onclick="kkShowRabOption(3)">RAB Opsi 3 — List Harga Pompa &amp; Aksesoris</button>
+   <button type="button" id="rabSaveHistoryBtn" class="btn" onclick="rabManualSaveHistory()">💾 Simpan Riwayat RAB</button><div style="font-size:12px;color:#276749;margin:6px 0;width:100%">✓ Draft RAB Opsi 1 &amp; 2 tersimpan otomatis. Opsi 3 berisi daftar harga pompa dan aksesoris pendukung.</div>
   </div>
   <p id="rabOptionHint" class="muted" style="margin:8px 0 0">Opsi 1: format RAB Presisi Quality Pool.</p>
  </div>
@@ -1427,6 +1428,211 @@ calc();
 &lt;/body&gt;&lt;/html&gt;"></iframe>
   </div>
  </div>
+<div id="rabOption3" style="display:none"><div class="card" style="padding:0;overflow:hidden"><iframe id="rabOption3Frame" title="RAB Opsi 3 - List Harga Pompa dan Aksesoris" style="display:block;width:100%;height:3000px;border:0;background:#eef2f6" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;id&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;RAB LIST HARGA POMPA &amp; AKSESORIS - PRESISI QUALITY POOL&lt;/title&gt;
+&lt;style&gt;
+:root{--navy:#073b82;--blue:#08a9e8;--pale:#eaf6fc;--line:#d7e1ea;--ink:#1f2937}
+*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:var(--ink);font:13px Arial,sans-serif}
+.toolbar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+button{cursor:pointer;border:1px solid var(--navy);background:var(--navy);color:#fff;padding:7px 10px;border-radius:5px;font-weight:700;font-size:11px}
+button.secondary{background:#fff;color:var(--navy)}button.danger{background:#fff1f0;color:#b42318;border-color:#b42318}
+.sheet{max-width:1100px;margin:18px auto;background:#fff;padding:22px;box-shadow:0 4px 20px #0001}
+.brand{text-align:center;border-bottom:3px solid var(--blue);padding-bottom:10px}
+.brand h1{margin:5px 0;color:var(--navy);font-size:23px}.tag{color:var(--blue);font-weight:bold;font-size:11px;letter-spacing:.7px}
+.brand p{margin:3px;color:#657080;font-size:11px}
+h2{text-align:center;font-size:17px;margin:16px 0 10px}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:var(--pale);padding:10px;border:1px solid var(--line);margin:12px 0}
+.meta label{font-size:10px;color:#5b6573;display:block;margin-bottom:3px}
+input,textarea{font:inherit;color:inherit;background:#fff;border:1px dashed transparent;padding:4px;width:100%;min-width:0}
+input:focus,textarea:focus{border-color:#75bde3;outline:none}
+.note{font-size:11px;line-height:1.5;background:#fff8e8;border:1px solid #f1d99c;padding:9px;margin:10px 0}
+.section-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:16px 0 6px}
+.section-head h3{font-size:12px;color:var(--navy);margin:0;flex:1;min-width:180px}
+table{width:100%;border-collapse:collapse;font-size:10px;table-layout:fixed;margin-bottom:8px}
+th{background:var(--navy);color:#fff;padding:7px 4px;text-align:center;border:1px solid var(--navy)}
+td{border:1px solid var(--line);padding:4px;vertical-align:middle}
+tbody tr:nth-child(even){background:#f7f9fb}
+td input{font-size:10px;padding:4px}
+td.num{text-align:center}
+td .qty,td .unit{text-align:center}
+td .price{text-align:right}
+td.amount{text-align:right;white-space:nowrap;font-weight:600}
+tfoot td{background:var(--pale);font-weight:bold}
+.grand{margin:14px 0;background:var(--navy);color:#fff;padding:13px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.grand strong{font-size:19px}
+.terms{font-size:11px;line-height:1.55;margin-top:14px}
+.terms h3{font-size:12px;color:var(--navy)}
+.sources{font-size:9px;color:#667085;line-height:1.5;margin-top:12px}
+.sign{display:grid;grid-template-columns:1fr 1fr;text-align:center;margin-top:24px;gap:20px;font-size:11px}.sign .space{height:48px}
+@media(max-width:700px){.sheet{margin:0;padding:10px 7px}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:8px}th{padding:5px 2px}td{padding:2px}td input{font-size:8px;padding:2px}.section-head h3{min-width:100%}}
+@media print{body{background:#fff}.toolbar,.add-row,.remove-row,.delete-group,.note-screen{display:none!important}.sheet{box-shadow:none;margin:0;max-width:none;padding:7mm}input,textarea{border:0!important;background:transparent!important;padding:0}.group{break-inside:avoid}button{display:none!important}th{background:var(--navy)!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;toolbar&quot;&gt;
+&lt;button onclick=&quot;window.print()&quot;&gt;Cetak / Simpan PDF&lt;/button&gt;
+&lt;button class=&quot;secondary&quot; onclick=&quot;addGroup()&quot;&gt;+ Tambah Kategori&lt;/button&gt;
+&lt;button class=&quot;secondary&quot; onclick=&quot;addItemToLast()&quot;&gt;+ Tambah Item&lt;/button&gt;
+&lt;button class=&quot;secondary&quot; onclick=&quot;downloadHTML()&quot;&gt;Download HTML&lt;/button&gt;&lt;label style=&quot;font-size:11px;align-self:center&quot;&gt;Ganti logo &lt;input id=&quot;logoFile&quot; type=&quot;file&quot; accept=&quot;image/*&quot; style=&quot;width:150px&quot; onchange=&quot;changeLogo(event)&quot;&gt;&lt;/label&gt;
+&lt;/div&gt;
+&lt;main class=&quot;sheet&quot;&gt;
+&lt;header class=&quot;brand&quot;&gt;
+&lt;div style=&quot;display:flex;align-items:center;justify-content:center;gap:13px;flex-wrap:wrap&quot;&gt;
+&lt;svg width=&quot;76&quot; height=&quot;76&quot; viewBox=&quot;0 0 100 100&quot; role=&quot;img&quot; aria-label=&quot;Logo Presisi Quality Pool&quot;&gt;
+ &lt;path d=&quot;M50 5 91 20v29c0 25-17 39-41 46C26 88 9 74 9 49V20Z&quot; fill=&quot;#073b82&quot;/&gt;
+ &lt;path d=&quot;M22 55c10-10 18-10 28 0s18 10 28 0&quot; fill=&quot;none&quot; stroke=&quot;#08a9e8&quot; stroke-width=&quot;7&quot; stroke-linecap=&quot;round&quot;/&gt;
+ &lt;path d=&quot;M22 69c10-10 18-10 28 0s18 10 28 0&quot; fill=&quot;none&quot; stroke=&quot;#fff&quot; stroke-width=&quot;5&quot; stroke-linecap=&quot;round&quot;/&gt;
+ &lt;text x=&quot;50&quot; y=&quot;42&quot; text-anchor=&quot;middle&quot; font-family=&quot;Arial&quot; font-size=&quot;29&quot; font-weight=&quot;bold&quot; fill=&quot;#fff&quot;&gt;P&lt;/text&gt;
+&lt;/svg&gt;
+&lt;div style=&quot;text-align:left&quot;&gt;
+&lt;div class=&quot;tag&quot;&gt;SWIMMING POOL EQUIPMENT &amp; ACCESSORIES&lt;/div&gt;
+&lt;h1&gt;PRESISI QUALITY POOL&lt;/h1&gt;
+&lt;p contenteditable=&quot;true&quot;&gt;Supplier • Instalasi • Perlengkapan Kolam Renang&lt;/p&gt;
+&lt;p contenteditable=&quot;true&quot;&gt;&lt;b&gt;Alamat:&lt;/b&gt; [Isi alamat perusahaan]&lt;/p&gt;
+&lt;p contenteditable=&quot;true&quot;&gt;&lt;b&gt;WhatsApp:&lt;/b&gt; [Isi nomor WhatsApp] &amp;nbsp; | &amp;nbsp; &lt;b&gt;Email:&lt;/b&gt; [Isi email]&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/header&gt;
+&lt;h2&gt;DAFTAR HARGA POMPA &amp; AKSESORIS PENDUKUNG&lt;/h2&gt;
+&lt;div class=&quot;meta&quot;&gt;
+&lt;div&gt;&lt;label&gt;Nomor Dokumen&lt;/label&gt;&lt;input value=&quot;PQP/PRICE-LIST/001&quot;&gt;&lt;/div&gt;
+&lt;div&gt;&lt;label&gt;Tanggal Daftar Harga&lt;/label&gt;&lt;input value=&quot;31 Desember 2026&quot;&gt;&lt;/div&gt;
+&lt;div&gt;&lt;label&gt;Masa Berlaku&lt;/label&gt;&lt;input value=&quot;Sampai ada perubahan harga&quot;&gt;&lt;/div&gt;
+&lt;div&gt;&lt;label&gt;Kontak / WhatsApp&lt;/label&gt;&lt;input value=&quot;(Isi nomor kontak)&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;note note-screen&quot;&gt;&lt;b&gt;Catatan harga:&lt;/b&gt; Harga satuan merupakan harga referensi/estimasi jual dalam Rupiah dan dapat diedit. Harga model Hayward dan Emaux mengikuti listing pasar yang ditemukan; item tanpa listing harga pasti diberi label ESTIMASI. Konfirmasi stok, tipe sambungan, garansi, ongkir, dan harga distributor sebelum penawaran ke pelanggan.&lt;/div&gt;
+&lt;div id=&quot;groups&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;grand&quot;&gt;&lt;span&gt;TOTAL NILAI DAFTAR HARGA (jumlah item sesuai kuantitas)&lt;/span&gt;&lt;strong id=&quot;grandTotal&quot;&gt;Rp 0&lt;/strong&gt;&lt;/div&gt;
+
+&lt;section class=&quot;bank-transfer&quot; style=&quot;margin:16px 0;border:1px solid #d7e1ea;background:#f8fbfd;padding:12px;border-radius:6px&quot;&gt;
+&lt;h3 style=&quot;margin:0 0 8px;color:#073b82;font-size:13px&quot;&gt;PEMBAYARAN / TRANSFER BANK&lt;/h3&gt;
+&lt;div style=&quot;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px&quot;&gt;
+&lt;div&gt;&lt;label style=&quot;display:block;font-size:10px;color:#5b6573&quot;&gt;Nama Bank&lt;/label&gt;&lt;input value=&quot;BCA&quot; style=&quot;font-weight:700&quot;&gt;&lt;/div&gt;
+&lt;div&gt;&lt;label style=&quot;display:block;font-size:10px;color:#5b6573&quot;&gt;Nomor Rekening&lt;/label&gt;&lt;input value=&quot;6825547014&quot; style=&quot;font-weight:700&quot;&gt;&lt;/div&gt;
+&lt;div style=&quot;grid-column:1/-1&quot;&gt;&lt;label style=&quot;display:block;font-size:10px;color:#5b6573&quot;&gt;Atas Nama&lt;/label&gt;&lt;input value=&quot;KHOERUL UMAM&quot; style=&quot;font-weight:700&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;p style=&quot;font-size:10px;color:#657080;margin:8px 0 0&quot;&gt;Mohon konfirmasi pembayaran dan pastikan nama penerima sesuai sebelum transfer.&lt;/p&gt;
+&lt;/section&gt;
+&lt;div class=&quot;sign&quot;&gt;&lt;div&gt;Disiapkan oleh,&lt;div class=&quot;space&quot;&gt;&lt;/div&gt;&lt;b&gt;PRESISI QUALITY POOL&lt;/b&gt;&lt;/div&gt;&lt;div&gt;Disetujui oleh,&lt;div class=&quot;space&quot;&gt;&lt;/div&gt;&lt;b&gt;________________________&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const initialGroups = [
+{letter:&#x27;A&#x27;,title:&#x27;POMPA KOLAM RENANG — HAYWARD&#x27;,items:[
+[&#x27;Pompa Hayward SwimPro ½ HP&#x27;,&#x27;Hayward SWP-120551&#x27;,&#x27;1&#x27;,&#x27;unit&#x27;,4200000,&#x27;Referensi listing pasar&#x27;],
+[&#x27;Pompa Hayward SwimPro ¾ HP&#x27;,&#x27;Hayward SWP-120751&#x27;,&#x27;1&#x27;,&#x27;unit&#x27;,4600000,&#x27;Referensi listing pasar&#x27;],
+[&#x27;Pompa Hayward SwimPro 1 HP&#x27;,&#x27;Hayward SWP-121051&#x27;,&#x27;1&#x27;,&#x27;unit&#x27;,5050000,&#x27;Referensi listing pasar&#x27;],
+[&#x27;Pompa Hayward SwimPro 1½ HP&#x27;,&#x27;Hayward SWP-121551&#x27;,&#x27;1&#x27;,&#x27;unit&#x27;,5500000,&#x27;Harga indikatif; cek model dan stok&#x27;],
+[&#x27;Pompa Hayward Power-Flo ¾ HP&#x27;,&#x27;Hayward Power-Flo LX&#x27;,&#x27;1&#x27;,&#x27;unit&#x27;,8800000,&#x27;Referensi listing Estetika Pools&#x27;],
+[&#x27;Pompa Hayward Super Pump 1 HP&#x27;,&#x27;Hayward Super Pump&#x27;,&#x27;1&#x27;,&#x27;unit&#x27;,12630000,&#x27;Referensi listing pasar; model dapat berbeda&#x27;]
+]},
+{letter:&#x27;B&#x27;,title:&#x27;POMPA KOLAM RENANG — EMAUX&#x27;,items:[
+[&#x27;Pompa Emaux ½ HP&#x27;,&#x27;Emaux SC050&#x27;,&#x27;1&#x27;,&#x27;unit&#x27;,5100000,&#x27;Referensi listing toko&#x27;],
+[&#x27;Pompa Emaux ¾ HP&#x27;,&#x27;Emaux SC075&#x27;,&#x27;1&#x27;,&#x27;unit&#x27;,5330400,&#x27;Referensi listing toko&#x27;],
+[&#x27;Pompa Emaux 1 HP&#x27;,&#x27;Emaux SC100&#x27;,&#x27;1&#x27;,&#x27;unit&#x27;,5548000,&#x27;Referensi listing toko&#x27;],
+[&#x27;Pompa Emaux 1½ HP&#x27;,&#x27;Emaux CS150 / SC150&#x27;,&#x27;1&#x27;,&#x27;unit&#x27;,6036800,&#x27;Referensi listing toko; cek seri&#x27;],
+[&#x27;Pompa Emaux 2 HP&#x27;,&#x27;Emaux SC200&#x27;,&#x27;1&#x27;,&#x27;unit&#x27;,7061600,&#x27;Referensi listing toko&#x27;]
+]},
+{letter:&#x27;C&#x27;,title:&#x27;SAND FILTER &amp; KOMPONEN FILTER&#x27;,items:[
+[&#x27;Sand Filter Emaux P500&#x27;,&#x27;Emaux P500&#x27;,&#x27;1&#x27;,&#x27;unit&#x27;,5500000,&#x27;Estimasi — konfirmasi harga dan kelengkapan&#x27;],
+[&#x27;Sand Filter Emaux P650&#x27;,&#x27;Emaux P650&#x27;,&#x27;1&#x27;,&#x27;unit&#x27;,7500000,&#x27;Estimasi — konfirmasi harga dan kelengkapan&#x27;],
+[&#x27;Sand Filter Hayward 17 inch&#x27;,&#x27;Hayward S170 / setara&#x27;,&#x27;1&#x27;,&#x27;unit&#x27;,7500000,&#x27;Estimasi — pastikan model&#x27;],
+[&#x27;Multiport valve 1½ inch&#x27;,&#x27;Top / side mount sesuai filter&#x27;,&#x27;1&#x27;,&#x27;unit&#x27;,1250000,&#x27;Estimasi&#x27;],
+[&#x27;Multiport valve 2 inch&#x27;,&#x27;Top / side mount sesuai filter&#x27;,&#x27;1&#x27;,&#x27;unit&#x27;,2500000,&#x27;Estimasi&#x27;],
+[&#x27;Pasir silica filter&#x27;,&#x27;Media filter&#x27;,&#x27;1&#x27;,&#x27;sak&#x27;,180000,&#x27;Estimasi per sak&#x27;]
+]},
+{letter:&#x27;D&#x27;,title:&#x27;VALVE, FITTING &amp; AKSESORIS INSTALASI&#x27;,items:[
+[&#x27;Ball valve PVC 1½ inch&#x27;,&#x27;PVC pressure&#x27;,&#x27;1&#x27;,&#x27;pcs&#x27;,85000,&#x27;Estimasi&#x27;],
+[&#x27;Ball valve PVC 2 inch&#x27;,&#x27;PVC pressure&#x27;,&#x27;1&#x27;,&#x27;pcs&#x27;,145000,&#x27;Estimasi&#x27;],
+[&#x27;Check valve 1½ inch&#x27;,&#x27;PVC / swing type&#x27;,&#x27;1&#x27;,&#x27;pcs&#x27;,150000,&#x27;Estimasi&#x27;],
+[&#x27;Check valve 2 inch&#x27;,&#x27;PVC / swing type&#x27;,&#x27;1&#x27;,&#x27;pcs&#x27;,250000,&#x27;Estimasi&#x27;],
+[&#x27;Union socket 1½ inch&#x27;,&#x27;PVC pressure&#x27;,&#x27;1&#x27;,&#x27;pcs&#x27;,45000,&#x27;Estimasi&#x27;],
+[&#x27;Union socket 2 inch&#x27;,&#x27;PVC pressure&#x27;,&#x27;1&#x27;,&#x27;pcs&#x27;,75000,&#x27;Estimasi&#x27;],
+[&#x27;Knee / elbow PVC 1½ inch&#x27;,&#x27;PVC pressure&#x27;,&#x27;1&#x27;,&#x27;pcs&#x27;,18000,&#x27;Estimasi&#x27;],
+[&#x27;Tee PVC 1½ inch&#x27;,&#x27;PVC pressure&#x27;,&#x27;1&#x27;,&#x27;pcs&#x27;,22000,&#x27;Estimasi&#x27;],
+[&#x27;Socket PVC 1½ inch&#x27;,&#x27;PVC pressure&#x27;,&#x27;1&#x27;,&#x27;pcs&#x27;,10000,&#x27;Estimasi&#x27;],
+[&#x27;Lem PVC&#x27;,&#x27;Kemasan 400 gr&#x27;,&#x27;1&#x27;,&#x27;kaleng&#x27;,45000,&#x27;Estimasi&#x27;]
+]},
+{letter:&#x27;E&#x27;,title:&#x27;FITTING KOLAM — SKIMMER, INLET &amp; VACUUM&#x27;,items:[
+[&#x27;Skimmer box 9.5 L&#x27;,&#x27;Emaux EM0010-RC&#x27;,&#x27;1&#x27;,&#x27;unit&#x27;,810000,&#x27;Referensi Jakarta Pompa&#x27;],
+[&#x27;Skimmer box 15 L&#x27;,&#x27;Emaux EM0130-SC&#x27;,&#x27;1&#x27;,&#x27;unit&#x27;,1075000,&#x27;Referensi Jakarta Pompa&#x27;],
+[&#x27;Skimmer box wide mouth 15 L&#x27;,&#x27;Emaux EM0140-SC&#x27;,&#x27;1&#x27;,&#x27;unit&#x27;,1610000,&#x27;Referensi Jakarta Pompa&#x27;],
+[&#x27;Return inlet 1 inch / 1½ inch&#x27;,&#x27;Emaux&#x27;,&#x27;1&#x27;,&#x27;pcs&#x27;,55000,&#x27;Referensi Bintang Asia Pool&#x27;],
+[&#x27;Return inlet 1½ inch / 2 inch&#x27;,&#x27;Emaux&#x27;,&#x27;1&#x27;,&#x27;pcs&#x27;,85000,&#x27;Referensi Bintang Asia Pool&#x27;],
+[&#x27;Floor inlet 1½ inch&#x27;,&#x27;Emaux EM2862A&#x27;,&#x27;1&#x27;,&#x27;pcs&#x27;,135000,&#x27;Referensi Jakarta Pompa&#x27;],
+[&#x27;Floor inlet 2 inch&#x27;,&#x27;Emaux EM2861A&#x27;,&#x27;1&#x27;,&#x27;pcs&#x27;,105000,&#x27;Referensi Jakarta Pompa&#x27;],
+[&#x27;Vacuum fitting 1½ inch&#x27;,&#x27;Emaux EM2831(A)&#x27;,&#x27;1&#x27;,&#x27;pcs&#x27;,75000,&#x27;Referensi Jakarta Pompa&#x27;],
+[&#x27;Vacuum fitting 1½ / 2 inch&#x27;,&#x27;Emaux EM2848(A)&#x27;,&#x27;1&#x27;,&#x27;pcs&#x27;,80000,&#x27;Referensi Jakarta Pompa&#x27;]
+]},
+{letter:&#x27;F&#x27;,title:&#x27;ALAT VACUUM &amp; PERLENGKAPAN PERAWATAN&#x27;,items:[
+[&#x27;Vacuum head standard&#x27;,&#x27;Emaux CE301&#x27;,&#x27;1&#x27;,&#x27;unit&#x27;,386000,&#x27;Referensi Pusat Teknik&#x27;],
+[&#x27;Vacuum head deluxe brush&#x27;,&#x27;Emaux CE304&#x27;,&#x27;1&#x27;,&#x27;unit&#x27;,489440,&#x27;Referensi Pusat Teknik&#x27;],
+[&#x27;Vacuum head flexible pro&#x27;,&#x27;Emaux CE310&#x27;,&#x27;1&#x27;,&#x27;unit&#x27;,1071000,&#x27;Referensi Pusat Teknik&#x27;],
+[&#x27;Flexible vacuum hose 11 meter&#x27;,&#x27;Emaux CE154 / CE155&#x27;,&#x27;1&#x27;,&#x27;roll&#x27;,775000,&#x27;Referensi Jakarta Pompa / Toko Pompa Online&#x27;],
+[&#x27;Flexible vacuum hose 13 meter&#x27;,&#x27;Emaux CE156&#x27;,&#x27;1&#x27;,&#x27;roll&#x27;,1045000,&#x27;Referensi Jakarta Pompa&#x27;],
+[&#x27;Flexible vacuum hose 15 meter&#x27;,&#x27;Emaux CE157&#x27;,&#x27;1&#x27;,&#x27;roll&#x27;,1150000,&#x27;Referensi Jakarta Pompa&#x27;],
+[&#x27;Telescopic pole 2 × 2.4 m&#x27;,&#x27;Emaux CE132&#x27;,&#x27;1&#x27;,&#x27;unit&#x27;,485000,&#x27;Referensi Toko Pompa Online&#x27;],
+[&#x27;Telescopic pole 2 × 4 m&#x27;,&#x27;Emaux CE135&#x27;,&#x27;1&#x27;,&#x27;unit&#x27;,745000,&#x27;Referensi Toko Pompa Online&#x27;],
+[&#x27;Pool brush 18 inch&#x27;,&#x27;Emaux CE201&#x27;,&#x27;1&#x27;,&#x27;unit&#x27;,255000,&#x27;Referensi Toko Pompa Online&#x27;],
+[&#x27;Leaf skimmer / serok daun&#x27;,&#x27;Emaux CE102 / setara&#x27;,&#x27;1&#x27;,&#x27;unit&#x27;,255000,&#x27;Referensi Toko Pompa Online&#x27;]
+]},
+{letter:&#x27;G&#x27;,title:&#x27;PIPA, KABEL &amp; KELISTRIKAN PENDUKUNG&#x27;,items:[
+[&#x27;Pipa PVC AW 1½ inch&#x27;,&#x27;Batang 4 meter&#x27;,&#x27;1&#x27;,&#x27;btg&#x27;,95000,&#x27;Estimasi — sesuaikan merek dan kelas&#x27;],
+[&#x27;Pipa PVC AW 2 inch&#x27;,&#x27;Batang 4 meter&#x27;,&#x27;1&#x27;,&#x27;btg&#x27;,145000,&#x27;Estimasi — sesuaikan merek dan kelas&#x27;],
+[&#x27;Kabel listrik NYM 3 × 2.5 mm²&#x27;,&#x27;Per meter&#x27;,&#x27;1&#x27;,&#x27;m&#x27;,28000,&#x27;Estimasi&#x27;],
+[&#x27;MCB 1 phase&#x27;,&#x27;Schneider / setara&#x27;,&#x27;1&#x27;,&#x27;pcs&#x27;,95000,&#x27;Estimasi&#x27;],
+[&#x27;Stop kontak box tahan percikan&#x27;,&#x27;Outdoor / IP55 setara&#x27;,&#x27;1&#x27;,&#x27;set&#x27;,175000,&#x27;Estimasi&#x27;],
+[&#x27;Lampu underwater LED&#x27;,&#x27;12V, tipe sesuai niche&#x27;,&#x27;1&#x27;,&#x27;unit&#x27;,1250000,&#x27;Estimasi — pilihan warna dan watt memengaruhi harga&#x27;]
+]},
+{letter:&#x27;H&#x27;,title:&#x27;JASA INSTALASI &amp; PENGUJIAN&#x27;,items:[
+[&#x27;Jasa pemasangan pompa dan filter&#x27;,&#x27;Per unit, termasuk setting dasar&#x27;,&#x27;1&#x27;,&#x27;ls&#x27;,750000,&#x27;Estimasi; belum termasuk material tambahan&#x27;],
+[&#x27;Jasa instalasi pipa ruang mesin&#x27;,&#x27;Pekerjaan standar&#x27;,&#x27;1&#x27;,&#x27;ls&#x27;,1500000,&#x27;Estimasi; survey diperlukan&#x27;],
+[&#x27;Jasa pemasangan fitting kolam&#x27;,&#x27;Per titik&#x27;,&#x27;1&#x27;,&#x27;titik&#x27;,150000,&#x27;Estimasi&#x27;],
+[&#x27;Testing, priming dan commissioning&#x27;,&#x27;Uji kebocoran dan sirkulasi&#x27;,&#x27;1&#x27;,&#x27;ls&#x27;,500000,&#x27;Estimasi&#x27;]
+]}
+];
+let groups=JSON.parse(JSON.stringify(initialGroups));
+const rup=n=&gt;&#x27;Rp &#x27;+(Number(n)||0).toLocaleString(&#x27;id-ID&#x27;);
+const num=v=&gt;Number(String(v).replace(/[^\d,-]/g,&#x27;&#x27;).replace(/\./g,&#x27;&#x27;).replace(&#x27;,&#x27;,&#x27;.&#x27;))||0;
+function esc(s){return String(s??&#x27;&#x27;).replace(/[&amp;&lt;&gt;&quot;&#x27;]/g,c=&gt;({&#x27;&amp;&#x27;:&#x27;&amp;amp;&#x27;,&#x27;&lt;&#x27;:&#x27;&amp;lt;&#x27;,&#x27;&gt;&#x27;:&#x27;&amp;gt;&#x27;,&#x27;&quot;&#x27;:&#x27;&amp;quot;&#x27;,&quot;&#x27;&quot;:&#x27;&amp;#39;&#x27;}[c]));}
+function render(){
+ const root=document.getElementById(&#x27;groups&#x27;);root.innerHTML=&#x27;&#x27;;
+ groups.forEach((g,gi)=&gt;{
+  const sec=document.createElement(&#x27;section&#x27;);sec.className=&#x27;group&#x27;;
+  sec.innerHTML=`&lt;div class=&quot;section-head&quot;&gt;&lt;h3 contenteditable=&quot;true&quot; oninput=&quot;groups[${gi}].title=this.textContent&quot;&gt;${esc(g.letter)}. ${esc(g.title)}&lt;/h3&gt;&lt;button class=&quot;secondary add-row&quot; onclick=&quot;addItem(${gi})&quot;&gt;+ Tambah Baris&lt;/button&gt;&lt;button class=&quot;danger delete-group&quot; onclick=&quot;deleteGroup(${gi})&quot;&gt;Hapus Kategori ${esc(g.letter)}&lt;/button&gt;&lt;/div&gt;
+  &lt;table&gt;&lt;colgroup&gt;&lt;col style=&quot;width:4%&quot;&gt;&lt;col style=&quot;width:28%&quot;&gt;&lt;col style=&quot;width:18%&quot;&gt;&lt;col style=&quot;width:8%&quot;&gt;&lt;col style=&quot;width:7%&quot;&gt;&lt;col style=&quot;width:15%&quot;&gt;&lt;col style=&quot;width:15%&quot;&gt;&lt;col style=&quot;width:5%&quot;&gt;&lt;/colgroup&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th&gt;No.&lt;/th&gt;&lt;th&gt;Uraian pekerjaan / material&lt;/th&gt;&lt;th&gt;Merek / Model / Spesifikasi&lt;/th&gt;&lt;th&gt;Volume&lt;/th&gt;&lt;th&gt;Sat.&lt;/th&gt;&lt;th&gt;Harga satuan (Rp)&lt;/th&gt;&lt;th&gt;Subtotal (Rp)&lt;/th&gt;&lt;th&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;${g.items.map((it,ii)=&gt;`&lt;tr&gt;&lt;td class=&quot;num&quot;&gt;${ii+1}&lt;/td&gt;&lt;td&gt;&lt;input value=&quot;${esc(it[0])}&quot; onchange=&quot;groups[${gi}].items[${ii}][0]=this.value&quot;&gt;&lt;/td&gt;&lt;td&gt;&lt;input value=&quot;${esc(it[1])}&quot; onchange=&quot;groups[${gi}].items[${ii}][1]=this.value&quot;&gt;&lt;div class=&quot;small&quot;&gt;&lt;/div&gt;&lt;/td&gt;&lt;td&gt;&lt;input class=&quot;qty&quot; value=&quot;${esc(it[2])}&quot; onchange=&quot;groups[${gi}].items[${ii}][2]=this.value;calc()&quot;&gt;&lt;/td&gt;&lt;td&gt;&lt;input class=&quot;unit&quot; value=&quot;${esc(it[3])}&quot; onchange=&quot;groups[${gi}].items[${ii}][3]=this.value&quot;&gt;&lt;/td&gt;&lt;td&gt;&lt;input class=&quot;price&quot; value=&quot;${Number(it[4]).toLocaleString(&#x27;id-ID&#x27;)}&quot; onfocus=&quot;this.value=String(num(this.value))&quot; onblur=&quot;groups[${gi}].items[${ii}][4]=num(this.value);this.value=num(this.value).toLocaleString(&#x27;id-ID&#x27;);calc()&quot; inputmode=&quot;numeric&quot;&gt;&lt;/td&gt;&lt;td class=&quot;amount&quot;&gt;${rup(num(it[2])*num(it[4]))}&lt;/td&gt;&lt;td&gt;&lt;button class=&quot;danger remove-row&quot; onclick=&quot;deleteItem(${gi},${ii})&quot;&gt;×&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;)}&lt;/tbody&gt;
+  &lt;tfoot&gt;&lt;tr&gt;&lt;td colspan=&quot;6&quot;&gt;Subtotal Kategori ${esc(g.letter)}&lt;/td&gt;&lt;td class=&quot;amount&quot;&gt;${rup(g.items.reduce((a,it)=&gt;a+num(it[2])*num(it[4]),0))}&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tfoot&gt;&lt;/table&gt;`;
+  root.appendChild(sec);
+ });
+ calc();
+}
+function calc(){
+ let total=0;
+ document.querySelectorAll(&#x27;#groups section&#x27;).forEach((sec,gi)=&gt;{
+  let subtotal=0;sec.querySelectorAll(&#x27;tbody tr&#x27;).forEach((tr,ii)=&gt;{
+   const q=num(tr.querySelector(&#x27;.qty&#x27;)?.value),p=num(tr.querySelector(&#x27;.price&#x27;)?.value);const val=q*p;subtotal+=val;
+   tr.querySelector(&#x27;.amount&#x27;).textContent=rup(val);
+  });
+  sec.querySelector(&#x27;tfoot .amount&#x27;).textContent=rup(subtotal);total+=subtotal;
+ });
+ document.getElementById(&#x27;grandTotal&#x27;).textContent=rup(total);
+}
+function deleteItem(gi,ii){groups[gi].items.splice(ii,1);render()}
+function addItem(gi){groups[gi].items.push([&#x27;Item baru&#x27;,&#x27;&#x27;,&#x27;1&#x27;,&#x27;pcs&#x27;,0,&#x27;&#x27;]);render()}
+function deleteGroup(gi){if(!confirm(&#x27;Hapus seluruh kategori &#x27;+groups[gi].letter+&#x27; beserta itemnya?&#x27;))return;groups.splice(gi,1);groups.forEach((g,i)=&gt;g.letter=String.fromCharCode(65+i));render()}
+function addGroup(){const letter=String.fromCharCode(65+groups.length);groups.push({letter,title:&#x27;KATEGORI BARU&#x27;,items:[[&#x27;Item baru&#x27;,&#x27;&#x27;,&#x27;1&#x27;,&#x27;pcs&#x27;,0,&#x27;&#x27;]]});render()}
+function addItemToLast(){if(!groups.length)addGroup();else addItem(groups.length-1)}
+function changeLogo(e){
+ const file=e.target.files&amp;&amp;e.target.files[0];if(!file)return;
+ const reader=new FileReader();reader.onload=()=&gt;{const old=document.querySelector(&#x27;.brand svg&#x27;);if(old){const img=document.createElement(&#x27;img&#x27;);img.src=reader.result;img.style.width=&#x27;76px&#x27;;img.style.height=&#x27;76px&#x27;;img.style.objectFit=&#x27;contain&#x27;;old.replaceWith(img);} };
+ reader.readAsDataURL(file);
+}
+function downloadHTML(){const blob=new Blob([document.documentElement.outerHTML],{type:&#x27;text/html;charset=utf-8&#x27;});const a=document.createElement(&#x27;a&#x27;);a.href=URL.createObjectURL(blob);a.download=&#x27;RAB_LIST_HARGA_POMPA_PRESISI_QUALITY_POOL.html&#x27;;a.click();setTimeout(()=&gt;URL.revokeObjectURL(a.href),1000)}
+render();
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div></div>
 </section>
 
 <section id="gaji" class="panel gaji-panel">
@@ -2896,13 +3102,13 @@ function rabLoadData(){
 
 // ===== Sinkronisasi Kalkulator ke Dokumen RAB =====
 function kkShowRabOption(n){
- const one=document.getElementById('rabOption1'),two=document.getElementById('rabOption2');
+ const one=document.getElementById('rabOption1'),two=document.getElementById('rabOption2'),three=document.getElementById('rabOption3');
  if(one)one.style.display=n===1?'block':'none';
  if(two)two.style.display=n===2?'block':'none';
+ if(three)three.style.display=n===3?'block':'none';
  const hint=document.getElementById('rabOptionHint');
- if(hint)hint.textContent=n===1?'Opsi 1: format RAB Presisi Quality Pool.':'Opsi 2: format RAB klasik dengan rincian pekerjaan A–F, volume, harga satuan, jumlah otomatis, dan 4 termin.';
- const b1=document.getElementById('rabOpt1Btn'),b2=document.getElementById('rabOpt2Btn');
- if(b1)b1.style.opacity=n===1?'1':'.72'; if(b2)b2.style.opacity=n===2?'1':'.72';
+ if(hint)hint.textContent=n===1?'Opsi 1: format RAB Presisi Quality Pool.':n===2?'Opsi 2: format RAB klasik dengan rincian pekerjaan dan termin.':'Opsi 3: daftar harga pompa, filter, fitting, aksesoris, alat vacuum, dan jasa instalasi.';
+ [1,2,3].forEach(i=>{const b=document.getElementById('rabOpt'+i+'Btn');if(b)b.style.opacity=n===i?'1':'.72';});
 }
 function kkSendCalcToRab(){
  const frame=document.getElementById('presisiRabFrame');

@@ -281,7 +281,14 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
 .more-menu-grid button{border:1px solid var(--line);background:#f9fcfe;border-radius:15px;padding:14px;text-align:left;color:var(--navy);display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center}
 .more-menu-grid button span{grid-row:1/3;font-size:26px;width:40px;height:40px;border-radius:12px;background:#e9f6fc;display:flex;align-items:center;justify-content:center}
 .more-menu-grid button b{font-size:13px}.more-menu-grid button small{font-size:10px;color:var(--muted);margin-top:2px}
-@media(max-width:430px){.more-menu-grid{grid-template-columns:1fr}.more-menu-box{padding:14px}}
+@media(max-width:430px){
+ .more-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .more-menu-grid button{min-width:0;padding:10px 8px;grid-template-columns:30px minmax(0,1fr);column-gap:7px;border-radius:12px}
+ .more-menu-grid button span{width:30px;height:30px;font-size:20px;border-radius:9px}
+ .more-menu-grid button b{font-size:11px;line-height:1.25;overflow-wrap:anywhere}
+ .more-menu-grid button small{font-size:9px;line-height:1.25}
+ .more-menu-box{padding:14px;max-height:82vh;overflow-y:auto}
+}
 
 .sponsor-hero{display:block;padding:0!important;overflow:hidden;background:#f2f7fb!important}
 .dashboard-sponsor-image{display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:18px}
@@ -1793,6 +1800,27 @@ render();
  <div class="card" id="ptElectric"><h2>⑬ Kalkulator Beban Kelistrikan</h2><div class="grid"><div class="field"><label>Tegangan (Volt)</label><input id="ptEVolt" type="number" value="220" min="1" oninput="ptCalcElectric()"></div><div class="field"><label>Total daya beban (Watt)</label><input id="ptEWatt" type="number" value="1500" min="0" oninput="ptCalcElectric()"></div><div class="field"><label>Power factor (0–1)</label><input id="ptEPF" type="number" value="0.85" min="0.1" max="1" step="0.01" oninput="ptCalcElectric()"></div><div class="field"><label>Faktor cadangan (%)</label><input id="ptEReserve" type="number" value="25" min="0" oninput="ptCalcElectric()"></div></div><div class="result"><small>Estimasi arus dan beban desain</small><div class="total" id="ptEOut">0 Ampere</div><div id="ptEDetail">0 Watt desain</div></div><p class="muted">Bukan penentuan ukuran kabel/MCB final. Instalasi kolam wajib memakai proteksi dan bonding/grounding yang sesuai standar keselamatan serta dikerjakan tenaga kompeten.</p></div>
 </section>
 
+
+<section id="customerreply" class="panel">
+ <div class="kk-back-row no-print"><button type="button" class="kk-back-btn" onclick="switchToTab('dashboard')">← Kembali ke Dashboard</button></div>
+ <div class="card">
+  <h2>💬 Panduan Balas Customer</h2>
+  <p>Pilih situasi customer, sesuaikan nama dan detail proyek, lalu salin pesan untuk dikirim melalui WhatsApp.</p>
+  <div class="form-grid">
+   <div class="field"><label>Nama customer</label><input id="crName" placeholder="Contoh: Pak Budi"></div>
+   <div class="field"><label>Nama perusahaan</label><input id="crCompany" value="KK Kalkulator Kontraktor"></div>
+   <div class="field"><label>Jenis kebutuhan</label><select id="crType"><option value="pembuatan kolam renang">Pembuatan kolam renang</option><option value="renovasi kolam renang">Renovasi kolam renang</option><option value="perawatan kolam renang">Perawatan kolam renang</option><option value="pompa dan equipment kolam renang">Pompa dan equipment</option></select></div>
+   <div class="field"><label>Situasi customer</label><select id="crSituation">
+    <option value="new">Customer baru bertanya</option><option value="price">Menanyakan harga</option><option value="survey">Mengajak survey lokasi</option><option value="design">Setelah desain 3D dikirim</option><option value="rab">Setelah RAB dikirim</option><option value="followup">Follow up belum dibalas</option><option value="discount">Meminta diskon</option><option value="doubt">Belum yakin / masih pertimbangan</option><option value="closing">Mengajak closing proyek</option><option value="last">Follow up terakhir</option><option value="old">Menghubungi customer lama</option>
+   </select></div>
+  </div>
+  <div class="actions"><button class="btn" type="button" onclick="kkMakeCustomerReply()">Buat Contoh Balasan</button></div>
+  <div class="field"><label>Pesan WhatsApp (bisa diedit)</label><textarea id="crMessage" rows="9" placeholder="Pilih situasi lalu tekan Buat Contoh Balasan..."></textarea></div>
+  <div class="actions"><button class="btn" type="button" onclick="kkCopyCustomerReply()">📋 Salin Pesan</button><button class="btn btn-secondary" type="button" onclick="kkOpenCustomerWa()">Buka WhatsApp</button></div>
+  <small id="crFeedback" aria-live="polite">Tips: gunakan bahasa ramah, tanyakan kebutuhan customer, dan hindari memaksa.</small>
+ </div>
+</section>
+
 <section id="spk" class="panel">
 <div class="kk-back-row no-print"><button type="button" class="kk-back-btn" onclick="switchToTab('dashboard')">← Kembali ke Dashboard</button></div><div class="card">
  <div class="project-toolbar"><div><h2>📝 SPK & Kontrak Digital</h2><div class="muted">Buat dan cetak draf perintah kerja proyek.</div></div><button class="btn secondary" type="button" onclick="kkSpkPrint()">Cetak / PDF</button></div>
@@ -1878,6 +1906,7 @@ render();
   <div class="more-menu-head"><div><strong>Menu Lainnya</strong><small>Pilih fitur yang ingin dibuka</small></div><button type="button" class="more-close" onclick="closeMoreMenu()">✕</button></div>
   <div class="more-menu-grid">
    <button type="button" onclick="closeMoreMenu();switchToTab('crm')"><span>🤝</span><b>CRM Customer</b><small>Prospek dan follow up pelanggan</small></button>
+   <button type="button" onclick="closeMoreMenu();switchToTab('customerreply')"><span>💬</span><b>Panduan Balas Customer</b><small>Template chat, follow up dan closing</small></button>
    <button type="button" onclick="closeMoreMenu();switchToTab('spk')"><span>📝</span><b>SPK & Kontrak Digital</b><small>Surat perintah kerja dan kontrak</small></button>
    <button type="button" onclick="closeMoreMenu();switchToTab('calendarproj')"><span>🗓️</span><b>Kalender Proyek</b><small>Jadwal pekerjaan dan tenggat</small></button>
    <button type="button" onclick="closeMoreMenu();switchToTab('qualitycheck')"><span>✅</span><b>Checklist Quality Control</b><small>Pemeriksaan kualitas pekerjaan</small></button>
@@ -3660,5 +3689,27 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')tutupDukunga
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
+
+<script id="kk-customer-reply-script">
+(function(){
+ const templates={
+ new:'Terima kasih sudah menghubungi kami, {nama}. Kami siap membantu kebutuhan {jenis}. Agar kami bisa memberikan gambaran yang sesuai, boleh diinformasikan ukuran kolam, lokasi proyek, dan konsep yang diinginkan? Jika ada foto lokasi atau referensi desain, boleh dikirimkan juga ya.',
+ price:'Baik {nama}, untuk harga {jenis} perlu disesuaikan dengan ukuran, kedalaman, sistem sirkulasi, finishing, dan kondisi lokasi. Supaya estimasinya tidak asal, boleh kirim ukuran panjang × lebar, kedalaman, serta lokasi proyek? Setelah itu kami bantu siapkan estimasi awal.',
+ survey:'Baik {nama}, kami bisa bantu jadwalkan survey lokasi agar kondisi lahan, akses kerja, dan kebutuhan teknis dapat diperiksa langsung. Kira-kira hari dan waktu apa yang paling nyaman untuk Bapak/Ibu?',
+ design:'Selamat siang {nama}, apakah desain 3D yang kami kirim sudah sempat dilihat? Kami ingin memastikan bentuk, ukuran, dan konsepnya sudah sesuai harapan. Jika ada bagian yang ingin diubah, silakan sampaikan agar bisa kami sesuaikan.',
+ rab:'Selamat siang {nama}, izin menanyakan apakah RAB {jenis} yang kami kirim sudah sempat dipelajari? Jika ada rincian pekerjaan atau spesifikasi yang ingin ditanyakan, kami siap menjelaskan satu per satu. Bagian mana yang ingin dibahas terlebih dahulu?',
+ followup:'Halo {nama}, izin follow up terkait rencana {jenis} sebelumnya. Apakah masih ingin dilanjutkan atau ada informasi yang perlu kami bantu? Tidak perlu sungkan, kami siap menyesuaikan waktu diskusi dengan Bapak/Ibu.',
+ discount:'Terima kasih atas masukannya, {nama}. Kami memahami Bapak/Ibu ingin menyesuaikan anggaran. Kami bisa cek kembali rincian pekerjaan dan spesifikasi untuk mencari opsi yang lebih efisien, dengan tetap memperhatikan kualitas dan fungsi kolam. Apakah ada target anggaran yang ingin dicapai?',
+ doubt:'Tidak apa-apa {nama}, keputusan pembangunan kolam renang memang perlu dipertimbangkan dengan matang. Kami siap menjelaskan tahapan pekerjaan, material, sistem sirkulasi, garansi sesuai penawaran, serta jadwal pengerjaan agar Bapak/Ibu lebih yakin sebelum memutuskan.',
+ closing:'Baik {nama}, jika desain, spesifikasi, nilai pekerjaan, dan jadwal sudah sesuai, kami siap membantu proses berikutnya. Kita bisa lanjut membahas jadwal mulai pekerjaan dan dokumen kesepakatan agar semuanya jelas bagi kedua pihak. Apakah Bapak/Ibu berkenan kita jadwalkan pembahasannya?',
+ last:'Halo {nama}, ini follow up terakhir dari kami terkait rencana {jenis}. Jika saat ini belum menjadi prioritas, tidak masalah. Kami tidak ingin mengganggu waktu Bapak/Ibu. Apabila nanti membutuhkan bantuan, kami dengan senang hati siap dihubungi kembali. Terima kasih.',
+ old:'Halo {nama}, apa kabar? Kami ingin menyapa kembali dan menanyakan apakah ada kebutuhan terkait kolam renang, seperti renovasi, perawatan, atau equipment. Jika ada yang bisa kami bantu, silakan kabari kami. Terima kasih.'
+ };
+ window.kkMakeCustomerReply=function(){const name=(document.getElementById('crName').value||'Bapak/Ibu').trim();const type=document.getElementById('crType').value;const key=document.getElementById('crSituation').value;const company=(document.getElementById('crCompany').value||'tim kami').trim();let msg=(templates[key]||templates.new).replaceAll('{nama}',name).replaceAll('{jenis}',type);msg+='\n\nSalam,\n'+company;document.getElementById('crMessage').value=msg;document.getElementById('crFeedback').textContent='Contoh balasan berhasil dibuat. Silakan edit sebelum dikirim.';};
+ window.kkCopyCustomerReply=async function(){const el=document.getElementById('crMessage');if(!el.value.trim()){window.kkMakeCustomerReply();}try{await navigator.clipboard.writeText(el.value);document.getElementById('crFeedback').textContent='Pesan berhasil disalin.';}catch(e){el.focus();el.select();try{document.execCommand('copy');document.getElementById('crFeedback').textContent='Pesan disalin.';}catch(_){document.getElementById('crFeedback').textContent='Tekan lama teks lalu pilih Salin.';}}};
+ window.kkOpenCustomerWa=function(){const el=document.getElementById('crMessage');if(!el.value.trim())window.kkMakeCustomerReply();window.open('https://wa.me/?text='+encodeURIComponent(document.getElementById('crMessage').value),'_blank');};
+})();
+</script>
+
 </body>
 </html>

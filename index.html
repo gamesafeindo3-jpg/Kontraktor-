@@ -298,6 +298,12 @@ main{margin:0 auto 20px!important}
 .kk-header-combined{display:block!important;width:100vw!important;max-width:none!important;margin:0 0 0 calc(50% - 50vw)!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden!important;line-height:0!important}
 .kk-header-combined-image{display:block!important;width:100%!important;max-width:none!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;object-fit:fill!important}
 
+
+/* Tombol kembali pada setiap menu */
+.kk-back-row{display:flex;align-items:center;margin:0 0 12px;padding-top:4px}
+.kk-back-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid #cfe2ee;background:#f1f8fc;color:#075985;border-radius:12px;padding:10px 15px;font:700 13px inherit;cursor:pointer;box-shadow:0 3px 10px #0b47700d}
+.kk-back-btn:active{transform:scale(.98)}
+
 </style>
 
 <style id="kk-dashboard-project-css">
@@ -452,13 +458,15 @@ main{margin:0 auto 20px!important}
  <div class="dash-section"><div class="dash-section-head"><h3>🔔 Notifikasi & Pengingat</h3></div><div class="dash-alert" id="kkDashAlerts"></div></div>
 </section>
 
-<section id="crm" class="panel"><div class="card">
+<section id="crm" class="panel">
+<div class="kk-back-row no-print"><button type="button" class="kk-back-btn" onclick="switchToTab('dashboard')">← Kembali ke Dashboard</button></div><div class="card">
 <div class="project-toolbar"><div><h2>🤝 CRM Customer & Follow Up</h2><div class="muted">Kelola prospek, status penawaran, dan jadwal follow up.</div></div><button type="button" class="btn" onclick="kkCrmOpen()">+ Tambah Customer</button></div>
 <div class="grid" style="margin:12px 0"><div class="field"><label>Cari customer</label><input id="kkCrmSearch" placeholder="Nama, telepon, lokasi..." oninput="kkCrmRender()"></div><div class="field"><label>Filter status</label><select id="kkCrmFilter" onchange="kkCrmRender()"><option value="">Semua status</option><option>Prospek Baru</option><option>Follow Up</option><option>Survey</option><option>Penawaran</option><option>Deal</option><option>Batal</option></select></div></div>
 <div id="kkCrmSummary" class="dash-grid"></div><div id="kkCrmList" class="project-list"></div></div></section>
 
 <!-- OPERASIONAL TAMBAHAN KK -->
-<section id="dailylog" class="panel"><div class="card">
+<section id="dailylog" class="panel">
+<div class="kk-back-row no-print"><button type="button" class="kk-back-btn" onclick="switchToTab('dashboard')">← Kembali ke Dashboard</button></div><div class="card">
  <div class="project-toolbar"><div><h2>🦺 Laporan Harian Lapangan</h2><div class="muted">Catat progres, dokumentasi foto, dan material yang digunakan.</div></div></div>
  <div class="grid">
   <div class="field"><label>Proyek</label><select id="dlProject"></select></div>
@@ -474,7 +482,8 @@ main{margin:0 auto 20px!important}
  <h3>Riwayat Laporan</h3><div id="dlList" class="project-list"></div>
 </div></section>
 
-<section id="inventory" class="panel"><div class="card">
+<section id="inventory" class="panel">
+<div class="kk-back-row no-print"><button type="button" class="kk-back-btn" onclick="switchToTab('dashboard')">← Kembali ke Dashboard</button></div><div class="card">
  <h2>📦 Stok Material & Purchase Order</h2><p class="muted">Kelola persediaan material, barang masuk/keluar, dan pesanan pembelian.</p>
  <h3>Tambah / Perbarui Barang</h3><div class="grid">
   <div class="field"><label>Nama material</label><input id="ivName" placeholder="Contoh: Semen 40 kg"></div>
@@ -499,7 +508,8 @@ main{margin:0 auto 20px!important}
  </div><button class="btn" type="button" onclick="kkPoSave()">Simpan PO</button><div id="poList" class="project-list" style="margin-top:12px"></div>
 </div></section>
 
-<section id="billing" class="panel"><div class="card">
+<section id="billing" class="panel">
+<div class="kk-back-row no-print"><button type="button" class="kk-back-btn" onclick="switchToTab('dashboard')">← Kembali ke Dashboard</button></div><div class="card">
  <h2>🧾 Invoice & Kwitansi</h2><p class="muted">Buat tagihan pelanggan dan cetak bukti pembayaran.</p>
  <div class="grid">
   <div class="field"><label>Nomor invoice</label><input id="biNumber" placeholder="Otomatis"></div>
@@ -516,7 +526,8 @@ main{margin:0 auto 20px!important}
  <div id="biPrintArea"></div>
 </div></section>
 
-<section id="waterlog" class="panel"><div class="card">
+<section id="waterlog" class="panel">
+<div class="kk-back-row no-print"><button type="button" class="kk-back-btn" onclick="switchToTab('dashboard')">← Kembali ke Dashboard</button></div><div class="card">
  <h2>💧 Laporan Kualitas Air Kolam</h2><p class="muted">Catat parameter air, chemical yang digunakan, dan kondisi kolam setiap kunjungan.</p>
  <div class="grid">
   <div class="field"><label>Customer / kolam</label><input id="wCustomer" placeholder="Nama pelanggan / kolam"></div>
@@ -530,7 +541,8 @@ main{margin:0 auto 20px!important}
  <h3>Riwayat Pemeriksaan</h3><div id="wList" class="project-list"></div>
 </div></section>
 
-<section id="gpsvisit" class="panel"><div class="card">
+<section id="gpsvisit" class="panel">
+<div class="kk-back-row no-print"><button type="button" class="kk-back-btn" onclick="switchToTab('dashboard')">← Kembali ke Dashboard</button></div><div class="card">
  <h2>📍 Absensi GPS Teknisi</h2><p class="muted">Catat check-in/check-out kunjungan dengan koordinat lokasi dan bukti foto. Izin lokasi harus diaktifkan pada browser.</p>
  <div class="grid">
   <div class="field"><label>Nama teknisi</label><input id="gpsTech" placeholder="Nama teknisi"></div>
@@ -542,7 +554,8 @@ main{margin:0 auto 20px!important}
  <h3>Riwayat Absensi</h3><div id="gpsList" class="project-list"></div>
 </div></section>
 
-<section id="profitloss" class="panel"><div class="card">
+<section id="profitloss" class="panel">
+<div class="kk-back-row no-print"><button type="button" class="kk-back-btn" onclick="switchToTab('dashboard')">← Kembali ke Dashboard</button></div><div class="card">
  <h2>📊 Laba Rugi Per Proyek</h2><p class="muted">Perhitungan berdasarkan transaksi pemasukan dan pengeluaran yang sudah dicatat pada menu Keuangan. Pastikan transaksi dikaitkan dengan proyek yang benar.</p>
  <div class="field"><label>Pilih proyek</label><select id="plProject" onchange="kkPLRender()"></select></div>
  <div id="plSummary" class="dash-grid" style="margin:14px 0"></div>
@@ -551,6 +564,7 @@ main{margin:0 auto 20px!important}
 </div></section>
 <!-- TAB: MANAJEMEN PROYEK -->
 <section id="projects" class="panel">
+<div class="kk-back-row no-print"><button type="button" class="kk-back-btn" onclick="switchToTab('dashboard')">← Kembali ke Dashboard</button></div>
  <div class="card">
   <div class="project-toolbar">
    <div><h2>📋 Manajemen Proyek</h2><div class="muted">Simpan data pelanggan, nilai kontrak, progres, jadwal, dan catatan proyek.</div></div>
@@ -562,6 +576,7 @@ main{margin:0 auto 20px!important}
 
  <!-- TAB 1: KALKULATOR -->
  <section id="calc" class="panel">
+<div class="kk-back-row no-print"><button type="button" class="kk-back-btn" onclick="switchToTab('dashboard')">← Kembali ke Dashboard</button></div>
   <div class="card project-data-card">
    <div class="project-data-head"><div><span class="project-kicker">FORMULIR PERHITUNGAN</span><h2>Data Proyek & Customer</h2><p>Lengkapi identitas pelanggan dan spesifikasi kolam. Data ini menjadi acuan kalkulasi serta dokumen RAB.</p></div><span class="project-head-icon">📋</span></div>
    <div class="project-section-title"><span>01</span><div><b>Identitas Customer</b><small>Informasi pemilik dan lokasi pekerjaan</small></div></div>
@@ -664,6 +679,7 @@ main{margin:0 auto 20px!important}
 
  <!-- TAB 2: KEBUTUHAN MATERIAL KONSTRUKSI -->
  <section id="matneed" class="panel">
+<div class="kk-back-row no-print"><button type="button" class="kk-back-btn" onclick="switchToTab('dashboard')">← Kembali ke Dashboard</button></div>
   <div class="card">
    <div class="mat-banner">
     <div>
@@ -770,6 +786,7 @@ main{margin:0 auto 20px!important}
 
  <!-- TAB 3: KEUANGAN PROYEK (PROYEK A, B, C & PROYEK BARU) -->
  <section id="finance" class="panel">
+<div class="kk-back-row no-print"><button type="button" class="kk-back-btn" onclick="switchToTab('dashboard')">← Kembali ke Dashboard</button></div>
   <div class="card">
    <div class="row">
     <h2>1. Pilih Proyek (A, B, C)</h2>
@@ -844,6 +861,7 @@ main{margin:0 auto 20px!important}
 
  <!-- TAB 5: BUAT RAB PDF -->
  <section id="rab" class="panel">
+<div class="kk-back-row no-print"><button type="button" class="kk-back-btn" onclick="switchToTab('dashboard')">← Kembali ke Dashboard</button></div>
  <div class="card no-print" style="margin-bottom:12px">
   <h3 style="margin:0 0 8px">Pilih format RAB</h3>
   <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -1639,6 +1657,7 @@ render();
 </section>
 
 <section id="gaji" class="panel gaji-panel">
+<div class="kk-back-row no-print"><button type="button" class="kk-back-btn" onclick="switchToTab('dashboard')">← Kembali ke Dashboard</button></div>
     <div class="topbar">
     <h1>Absen &amp; Gaji (7 Hari / Minggu)</h1>
     <div class="week-nav">
@@ -1736,6 +1755,7 @@ render();
 
 
 <section id="pooltools" class="panel">
+<div class="kk-back-row no-print"><button type="button" class="kk-back-btn" onclick="switchToTab('dashboard')">← Kembali ke Dashboard</button></div>
  <div class="card">
   <div class="row"><div><h2 style="margin-bottom:4px">🏊 Pusat Kalkulator Teknis Kolam Renang</h2><div class="muted">13 alat hitung khusus kontraktor. Hasil merupakan estimasi awal dan perlu diverifikasi sesuai gambar kerja, spesifikasi produk, serta kondisi lapangan.</div></div><span class="mat-card-tag">13 MODUL</span></div>
   <div class="mat-grid" style="margin-top:15px">
@@ -1773,7 +1793,8 @@ render();
  <div class="card" id="ptElectric"><h2>⑬ Kalkulator Beban Kelistrikan</h2><div class="grid"><div class="field"><label>Tegangan (Volt)</label><input id="ptEVolt" type="number" value="220" min="1" oninput="ptCalcElectric()"></div><div class="field"><label>Total daya beban (Watt)</label><input id="ptEWatt" type="number" value="1500" min="0" oninput="ptCalcElectric()"></div><div class="field"><label>Power factor (0–1)</label><input id="ptEPF" type="number" value="0.85" min="0.1" max="1" step="0.01" oninput="ptCalcElectric()"></div><div class="field"><label>Faktor cadangan (%)</label><input id="ptEReserve" type="number" value="25" min="0" oninput="ptCalcElectric()"></div></div><div class="result"><small>Estimasi arus dan beban desain</small><div class="total" id="ptEOut">0 Ampere</div><div id="ptEDetail">0 Watt desain</div></div><p class="muted">Bukan penentuan ukuran kabel/MCB final. Instalasi kolam wajib memakai proteksi dan bonding/grounding yang sesuai standar keselamatan serta dikerjakan tenaga kompeten.</p></div>
 </section>
 
-<section id="spk" class="panel"><div class="card">
+<section id="spk" class="panel">
+<div class="kk-back-row no-print"><button type="button" class="kk-back-btn" onclick="switchToTab('dashboard')">← Kembali ke Dashboard</button></div><div class="card">
  <div class="project-toolbar"><div><h2>📝 SPK & Kontrak Digital</h2><div class="muted">Buat dan cetak draf perintah kerja proyek.</div></div><button class="btn secondary" type="button" onclick="kkSpkPrint()">Cetak / PDF</button></div>
  <div class="grid">
   <div class="field"><label>Nomor SPK</label><input id="spkNo" placeholder="SPK/001/2027"></div><div class="field"><label>Tanggal</label><input id="spkDate" type="date"></div>
@@ -1789,7 +1810,8 @@ render();
  <p class="muted">Periksa isi dan ketentuan sebelum dokumen ditandatangani.</p>
 </div></section>
 
-<section id="calendarproj" class="panel"><div class="card">
+<section id="calendarproj" class="panel">
+<div class="kk-back-row no-print"><button type="button" class="kk-back-btn" onclick="switchToTab('dashboard')">← Kembali ke Dashboard</button></div><div class="card">
  <h2>🗓️ Kalender Proyek</h2><div class="muted">Catat agenda dan tenggat pekerjaan.</div>
  <div class="grid" style="margin-top:12px"><div class="field"><label>Nama proyek</label><input id="calProject"></div><div class="field"><label>Tanggal</label><input id="calDate" type="date"></div><div class="field"><label>Waktu</label><input id="calTime" type="time"></div>
  <div class="field"><label>Kategori</label><select id="calCategory"><option>Survey</option><option>Galian</option><option>Pembesian</option><option>Pengecoran</option><option>Plumbing</option><option>Waterproofing</option><option>Finishing</option><option>Instalasi mesin</option><option>Serah terima</option><option>Lainnya</option></select></div>
@@ -1797,7 +1819,8 @@ render();
  <div class="actions"><button class="btn" onclick="kkCalendarSave()">Simpan Jadwal</button></div><h3>Agenda Proyek</h3><div id="calList" class="project-list"></div>
 </div></section>
 
-<section id="qualitycheck" class="panel"><div class="card">
+<section id="qualitycheck" class="panel">
+<div class="kk-back-row no-print"><button type="button" class="kk-back-btn" onclick="switchToTab('dashboard')">← Kembali ke Dashboard</button></div><div class="card">
  <h2>✅ Checklist Quality Control Kolam Renang</h2><div class="muted">Centang hanya setelah pemeriksaan benar-benar dilakukan.</div>
  <div class="grid" style="margin-top:12px"><div class="field"><label>Nama proyek</label><input id="qcProject"></div><div class="field"><label>Tanggal</label><input id="qcDate" type="date"></div><div class="field"><label>Pemeriksa</label><input id="qcInspector"></div>
  <div class="field"><label>Tahap pekerjaan</label><select id="qcStage"><option>Persiapan dan pengukuran</option><option>Pembesian dan bekisting</option><option>Pengecoran struktur</option><option>Plumbing dan pressure test</option><option>Waterproofing dan tes rendam</option><option>Finishing</option><option>Instalasi equipment</option><option>Commissioning dan serah terima</option></select></div></div>
@@ -1805,26 +1828,30 @@ render();
  <div class="actions"><button class="btn" onclick="kkQcSave()">Simpan Checklist QC</button></div><h3>Riwayat Pemeriksaan</h3><div id="qcHistory" class="project-list"></div>
 </div></section>
 
-<section id="backupdata" class="panel"><div class="card">
+<section id="backupdata" class="panel">
+<div class="kk-back-row no-print"><button type="button" class="kk-back-btn" onclick="switchToTab('dashboard')">← Kembali ke Dashboard</button></div><div class="card">
  <h2>💾 Backup & Restore Data</h2><p class="muted">Ekspor data lokal aplikasi ke JSON dan pulihkan dari file backup.</p>
  <div class="card" style="background:#eff8ff"><b>Backup data</b><p class="muted">Simpan file di tempat aman karena dapat berisi informasi customer dan keuangan.</p><button class="btn" onclick="kkBackupExport()">Unduh Backup JSON</button></div>
  <div class="card"><b>Restore data</b><div class="field"><label>Pilih file backup JSON</label><input id="kkBackupFile" type="file" accept=".json,application/json"></div><button class="btn secondary" onclick="kkBackupRestore()">Pulihkan Backup</button></div>
  <div id="backupStatus" class="muted" aria-live="polite"></div><p class="muted">Backup ini berbasis perangkat/browser. Sinkronisasi antar-HP memerlukan backend online.</p>
 </div></section>
 
-<section id="usersaccess" class="panel"><div class="card">
+<section id="usersaccess" class="panel">
+<div class="kk-back-row no-print"><button type="button" class="kk-back-btn" onclick="switchToTab('dashboard')">← Kembali ke Dashboard</button></div><div class="card">
  <h2>👥 Multi User & Hak Akses</h2><div class="muted">Daftar profil dan peran pengguna pada perangkat ini.</div>
  <div class="grid" style="margin-top:12px"><div class="field"><label>Nama pengguna</label><input id="uaName"></div><div class="field"><label>Peran</label><select id="uaRole"><option>Owner</option><option>Admin</option><option>Marketing</option><option>Keuangan</option><option>Mandor</option><option>Teknisi</option></select></div></div>
  <div class="actions"><button class="btn" onclick="kkUserAdd()">Tambah Pengguna</button></div><h3>Daftar Pengguna</h3><div id="uaList" class="project-list"></div>
  <p class="muted">Catatan: ini daftar profil lokal, bukan sistem login aman atau autentikasi multi-perangkat.</p>
 </div></section>
 
-<section id="portfolio" class="panel"><div class="card">
+<section id="portfolio" class="panel">
+<div class="kk-back-row no-print"><button type="button" class="kk-back-btn" onclick="switchToTab('dashboard')">← Kembali ke Dashboard</button></div><div class="card">
  <h2>🏆 Portofolio Proyek</h2><div class="grid" style="margin-top:12px"><div class="field"><label>Nama proyek</label><input id="pfName"></div><div class="field"><label>Lokasi</label><input id="pfLocation"></div><div class="field"><label>Ukuran kolam</label><input id="pfSize"></div><div class="field"><label>Sistem sirkulasi</label><input id="pfSystem"></div><div class="field"><label>Finishing</label><input id="pfFinish"></div><div class="field"><label>Tahun</label><input id="pfYear" type="number"></div><div class="field full"><label>Deskripsi</label><textarea id="pfDesc"></textarea></div><div class="field full"><label>Foto proyek (maks. 1,5 MB)</label><input id="pfPhoto" type="file" accept="image/*"></div></div>
  <div class="actions"><button class="btn" onclick="kkPortfolioSave()">Simpan Portofolio</button></div><div id="pfList" class="project-list"></div>
 </div></section>
 
-<section id="handbook" class="panel"><div class="card">
+<section id="handbook" class="panel">
+<div class="kk-back-row no-print"><button type="button" class="kk-back-btn" onclick="switchToTab('dashboard')">← Kembali ke Dashboard</button></div><div class="card">
  <h2>📚 Buku Panduan Kontraktor Kolam Renang</h2>
  <details open><summary><b>1. Survey dan persiapan</b></summary><p>Verifikasi ukuran lahan, elevasi, akses alat dan material, kondisi tanah, utilitas tertanam, drainase, dan gambar kerja.</p></details>
  <details><summary><b>2. Galian dan struktur beton</b></summary><p>Ikuti gambar struktur yang disetujui perencana. Periksa dimensi, elevasi, bekisting, selimut beton, mutu material dan pemadatan. Detail struktur harus mengikuti perhitungan tenaga ahli.</p></details>
@@ -3483,10 +3510,10 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')tutupDukunga
 #kkRabGate{
   position:absolute;inset:0;z-index:9999;display:flex;align-items:flex-start;
   justify-content:center;padding:34px 14px;box-sizing:border-box;
-  background:rgba(245,248,252,.98);border:1px solid #d5dee8;border-radius:12px;
+  background:linear-gradient(135deg,#e0f2fe 0%,#fef3c7 100%);border:2px solid #60a5fa;border-radius:12px;
 }
 #kkRabGate .kk-rab-lock-card{
-  width:min(100%,390px);margin-top:24px;background:#fff;border:1px solid #d7e0ea;
+  width:min(100%,390px);margin-top:24px;background:#ffffff;border:2px solid #93c5fd;
   border-radius:14px;padding:22px;box-shadow:0 8px 28px rgba(15,23,42,.10);
   text-align:center;color:#1f2937;box-sizing:border-box;
 }
@@ -3496,7 +3523,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')tutupDukunga
   letter-spacing:2px;
 }
 #kkRabGate button{
-  width:100%;padding:12px;border:0;border-radius:8px;background:#1769aa;
+  width:100%;padding:12px;border:0;border-radius:8px;background:#075985;
   color:#fff;font-weight:700;font-size:15px;cursor:pointer;
 }
 #kkRabGate .kk-rab-error{min-height:20px;color:#c62828;font-size:13px;margin-top:9px}
@@ -3513,6 +3540,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')tutupDukunga
     gate.id = 'kkRabGate';
     gate.innerHTML =
       '<div class="kk-rab-lock-card">' +
+      '<button type="button" onclick="switchToTab(\'dashboard\')" style="width:auto;display:block;margin:0 0 14px;padding:9px 14px;background:#334155;color:#fff;border-radius:8px">← Kembali ke Dashboard</button>' +
       '<div style="font-size:38px;line-height:1.3">🔒</div>' +
       '<h2 style="margin:8px 0">RAB Premium Terkunci</h2>' +
       '<p style="margin:0;color:#64748b;font-size:14px">Masukkan kode akses untuk membuka menu RAB.</p>' +
@@ -3608,10 +3636,10 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')tutupDukunga
 <style id="kk-calc-material-lock-style">
 #calc,#matneed{position:relative;min-height:360px}
 #calc.kk-extra-locked > :not(.kk-extra-gate),#matneed.kk-extra-locked > :not(.kk-extra-gate){visibility:hidden!important;pointer-events:none!important;user-select:none!important}
-.kk-extra-gate{position:absolute;inset:0;z-index:9999;display:flex;align-items:flex-start;justify-content:center;padding:34px 14px;box-sizing:border-box;background:rgba(245,248,252,.98);border:1px solid #d5dee8;border-radius:12px}
-.kk-extra-gate .kk-extra-card{width:min(100%,390px);margin-top:24px;background:#fff;border:1px solid #d7e0ea;border-radius:14px;padding:22px;box-shadow:0 8px 28px rgba(15,23,42,.10);text-align:center;color:#1f2937;box-sizing:border-box}
+.kk-extra-gate{position:absolute;inset:0;z-index:9999;display:flex;align-items:flex-start;justify-content:center;padding:24px 14px;box-sizing:border-box;background:linear-gradient(135deg,#dbeafe 0%,#fef3c7 100%);border:2px solid #60a5fa;border-radius:12px}
+.kk-extra-gate .kk-extra-card{width:min(100%,390px);margin-top:24px;background:#ffffff;border:2px solid #93c5fd;border-radius:14px;padding:22px;box-shadow:0 8px 28px rgba(15,23,42,.10);text-align:center;color:#1f2937;box-sizing:border-box}
 .kk-extra-gate input{width:100%;box-sizing:border-box;margin:14px 0 10px;padding:13px 12px;border:1px solid #b8c5d3;border-radius:8px;font-size:16px;text-align:center;letter-spacing:2px}
-.kk-extra-gate button{width:100%;padding:12px;border:0;border-radius:8px;background:#1769aa;color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.kk-extra-gate button{width:100%;padding:12px;border:0;border-radius:8px;background:#075985;color:#fff;font-weight:700;font-size:15px;cursor:pointer}
 .kk-extra-error{min-height:20px;color:#c62828;font-size:13px;margin-top:9px}
 </style>
 <script id="kk-calc-material-lock-script">
@@ -3623,7 +3651,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')tutupDukunga
     if(!panel||panel.querySelector('.kk-extra-gate'))return;
     panel.classList.add('kk-extra-locked');
     var gate=document.createElement('div');gate.className='kk-extra-gate';
-    gate.innerHTML='<div class="kk-extra-card"><div style="font-size:38px;line-height:1.3">🔒</div><h2 style="margin:8px 0">'+label+' Terkunci</h2><p style="margin:0;color:#64748b;font-size:14px">Masukkan kode akses untuk membuka menu '+label+'.</p><input type="password" autocomplete="off" placeholder="Masukkan kode akses" aria-label="Kode akses"><button type="button">Buka Akses '+label+'</button><p style="margin:14px 0 6px;color:#64748b;font-size:13px">Belum punya kode akses? Hubungi Admin KK melalui WhatsApp.</p><a href="https://wa.me/6285135613144?text=Halo%20Admin%20KK%2C%20saya%20ingin%20meminta%20kode%20akses%20aplikasi." target="_blank" rel="noopener" style="display:block;padding:12px;border-radius:8px;background:#16a34a;color:#fff;text-decoration:none;font-weight:700">WhatsApp Admin: 085135613144</a><div class="kk-extra-error" role="alert"></div></div>';
+    gate.innerHTML='<div class="kk-extra-card"><button type="button" class="kk-gate-back" style="width:auto;display:block;margin:0 0 14px;padding:9px 14px;background:#334155;color:#fff;border-radius:8px" onclick="switchToTab(\'dashboard\')">← Kembali ke Dashboard</button><div style="font-size:38px;line-height:1.3">🔒</div><h2 style="margin:8px 0">'+label+' Terkunci</h2><p style="margin:0;color:#64748b;font-size:14px">Masukkan kode akses untuk membuka menu '+label+'.</p><input type="password" autocomplete="off" placeholder="Masukkan kode akses" aria-label="Kode akses"><button type="button">Buka Akses '+label+'</button><p style="margin:14px 0 6px;color:#64748b;font-size:13px">Belum punya kode akses? Hubungi Admin KK melalui WhatsApp.</p><a href="https://wa.me/6285135613144?text=Halo%20Admin%20KK%2C%20saya%20ingin%20meminta%20kode%20akses%20aplikasi." target="_blank" rel="noopener" style="display:block;padding:12px;border-radius:8px;background:#16a34a;color:#fff;text-decoration:none;font-weight:700">WhatsApp Admin: 085135613144</a><div class="kk-extra-error" role="alert"></div></div>';
     panel.appendChild(gate);var field=gate.querySelector('input'),button=gate.querySelector('button'),error=gate.querySelector('.kk-extra-error');
     function unlock(){if(field.value.trim()===ACCESS_CODE){panel.classList.remove('kk-extra-locked');gate.remove()}else{error.textContent='Kode akses salah. Silakan coba lagi.';field.select()}}
     button.addEventListener('click',unlock);field.addEventListener('keydown',function(e){if(e.key==='Enter')unlock()});
